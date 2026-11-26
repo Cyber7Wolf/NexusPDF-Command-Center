@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#071520"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0.22" cy="0.2" r="0.55">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="0.85" cy="0.8" r="0.5">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Background + Tech Grid + Ambient Glows -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glowCyan)"/>
+  <rect width="1200" height="630" fill="url(#glowEmerald)"/>
+
+  <!-- Subtle Outer Frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="url(#accent)" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Left Column: Brand Logo + Headline + Feature Badges -->
+  <g transform="translate(76, 84)">
+    <!-- Logo Mark -->
+    <rect x="0" y="0" width="84" height="84" rx="20" fill="#111827" stroke="url(#accent)" stroke-width="2.5"/>
+    <path d="M26 18h20l14 14v34a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z" fill="#090D16" stroke="url(#accent)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M46 18v10a4 4 0 0 0 4 4h10" fill="none" stroke="url(#accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="30" y="40" width="22" height="4" rx="2" fill="#06B6D4"/>
+    <rect x="30" y="49" width="16" height="4" rx="2" fill="#10B981"/>
+    <rect x="30" y="58" width="19" height="4" rx="2" fill="#38BDF8" fill-opacity="0.8"/>
+
+    <!-- Brand Title next to Logo -->
+    <text x="104" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" fill="#22D3EE" letter-spacing="0.5">
+      NEXUSPDF COMMAND CENTER
+    </text>
+    <text x="104" y="68" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="500" fill="#94A3B8">
+      Zero-Upload Browser Studio &amp; Document AI
+    </text>
+
+    <!-- Main Hero Headline -->
+    <text x="0" y="156" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">
+      Edit, Sign, Redact &amp; Read
+    </text>
+    <text x="0" y="214" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" fill="url(#accent)" letter-spacing="-0.8">
+      100% Offline in Your Browser
+    </text>
+
+    <!-- Supporting Copy -->
+    <text x="0" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#CBD5E1">
+      PDF Studio · Word/Excel Convert · OCR · EPUB Reader · Gemini Citations
+    </text>
+
+    <!-- 4 Key Badges Grid -->
+    <g transform="translate(0, 314)">
+      <!-- Badge 1 -->
+      <rect x="0" y="0" width="270" height="52" rx="12" fill="#111827" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="24" cy="26" r="6" fill="#06B6D4"/>
+      <text x="42" y="31" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">
+        100% Client-Side Privacy
+      </text>
+
+      <!-- Badge 2 -->
+      <rect x="288" y="0" width="224" height="52" rx="12" fill="#111827" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="312" cy="26" r="6" fill="#10B981"/>
+      <text x="330" y="31" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">
+        Works Offline
+      </text>
+
+      <!-- Badge 3 -->
+      <rect x="0" y="68" width="270" height="52" rx="12" fill="#111827" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="24" cy="94" r="6" fill="#10B981"/>
+      <text x="42" y="99" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">
+        Acrobat-Grade Editor
+      </text>
+
+      <!-- Badge 4 -->
+      <rect x="288" y="68" width="224" height="52" rx="12" fill="#111827" stroke="#06B6D4" stroke-opacity="0.55" stroke-width="1.5"/>
+      <circle cx="312" cy="94" r="6" fill="#06B6D4"/>
+      <text x="330" y="99" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">
+        Gemini AI Citations
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Column: Stylized Command Center Workspace Preview Card -->
+  <g transform="translate(730, 88)">
+    <rect x="0" y="0" width="394" height="454" rx="22" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+    <!-- Window Title Bar -->
+    <rect x="0" y="0" width="394" height="44" rx="22" fill="#0F172A"/>
+    <rect x="0" y="24" width="394" height="20" fill="#0F172A"/>
+    <line x1="0" y1="44" x2="394" y2="44" stroke="#1E293B" stroke-width="1"/>
+    <circle cx="24" cy="22" r="5" fill="#EF4444" fill-opacity="0.8"/>
+    <circle cx="42" cy="22" r="5" fill="#F59E0B" fill-opacity="0.8"/>
+    <circle cx="60" cy="22" r="5" fill="#10B981" fill-opacity="0.8"/>
+    <text x="86" y="27" font-family="monospace" font-size="12" fill="#94A3B8">Acrobat Studio · PWA Ready</text>
+
+    <!-- Inner Document Canvas Mockup -->
+    <rect x="24" y="66" width="234" height="316" rx="10" fill="#F8FAFC"/>
+    <rect x="44" y="90" width="128" height="12" rx="4" fill="#0F172A"/>
+    <rect x="44" y="112" width="190" height="7" rx="3" fill="#94A3B8"/>
+    <rect x="44" y="128" width="168" height="7" rx="3" fill="#94A3B8"/>
+    <!-- Highlighted / Editable Text Block -->
+    <rect x="40" y="152" width="198" height="36" rx="5" fill="#06B6D4" fill-opacity="0.16" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="50" y="164" width="150" height="8" rx="3" fill="#0E7490"/>
+    <rect x="50" y="177" width="110" height="6" rx="3" fill="#334155"/>
+    <!-- Redaction Bar -->
+    <rect x="44" y="206" width="188" height="20" rx="3" fill="#090D16"/>
+    <text x="108" y="220" font-family="monospace" font-size="10" font-weight="700" fill="#FB7185">REDACTED</text>
+    <!-- Signature Box -->
+    <rect x="44" y="252" width="188" height="64" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+    <path d="M62 292 C78 266, 94 304, 114 278 C128 260, 138 298, 162 284 C174 276, 186 288, 198 282" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="44" y="334" width="92" height="24" rx="5" fill="none" stroke="#10B981" stroke-width="2"/>
+    <text x="58" y="350" font-family="monospace" font-size="11" font-weight="700" fill="#059669">APPROVED</text>
+
+    <!-- Right Inspector Panel Mockup -->
+    <rect x="272" y="66" width="98" height="316" rx="10" fill="#090D16" stroke="#1E293B" stroke-width="1"/>
+    <rect x="284" y="84" width="74" height="24" rx="6" fill="#06B6D4" fill-opacity="0.2" stroke="#06B6D4" stroke-opacity="0.5"/>
+    <rect x="284" y="122" width="74" height="10" rx="4" fill="#334155"/>
+    <rect x="284" y="142" width="54" height="10" rx="4" fill="#334155"/>
+    <rect x="284" y="170" width="74" height="26" rx="6" fill="#10B981" fill-opacity="0.2" stroke="#10B981" stroke-opacity="0.5"/>
+    <rect x="284" y="210" width="74" height="68" rx="6" fill="#111827" stroke="#1E293B"/>
+    <rect x="284" y="294" width="74" height="72" rx="6" fill="#111827" stroke="#1E293B"/>
+
+    <!-- Bottom Action Bar -->
+    <rect x="24" y="396" width="346" height="38" rx="10" fill="#090D16" stroke="#1E293B"/>
+    <rect x="36" y="406" width="120" height="18" rx="5" fill="#1E293B"/>
+    <rect x="248" y="404" width="110" height="22" rx="6" fill="url(#accent)"/>
+  </g>
+</svg>

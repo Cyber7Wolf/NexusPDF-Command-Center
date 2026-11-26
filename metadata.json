@@ -1,0 +1,10 @@
+{
+  "name": "NexusPDF Command Center",
+  "description": "Dark-mode client-side PDF & file processing studio paired with Gemini-powered document intelligence.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
