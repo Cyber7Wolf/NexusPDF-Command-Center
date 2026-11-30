@@ -14,12 +14,15 @@ import {
   Highlighter,
   KeyRound,
   Lock,
+  LogOut,
+  Mail,
   PenTool,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
   Trash2,
   Upload,
+  UserCheck,
   Workflow,
   X,
   XCircle,
@@ -50,6 +53,15 @@ interface SecurityCheckItem {
   label: string;
   passed: boolean;
   detail: string;
+}
+
+interface ContactInquiryItem {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  receivedAt: string;
 }
 
 interface VaultBackupModalProps {
@@ -92,7 +104,47 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
   const [securityChecks, setSecurityChecks] = useState<SecurityCheckItem[]>([]);
   const [runningChecks, setRunningChecks] = useState(false);
 
+  // Hidden Operator Portal (scrypt + RBAC Bearer token kept strictly in JS memory)
+  const [opsConfigured, setOpsConfigured] = useState<boolean>(false);
+  const [opsToken, setOpsToken] = useState<string | null>(null);
+  const [opsRole, setOpsRole] = useState<'admin' | 'viewer' | null>(null);
+  const [opsPasscode, setOpsPasscode] = useState('');
+  const [opsBusy, setOpsBusy] = useState(false);
+  const [opsInquiries, setOpsInquiries] = useState<ContactInquiryItem[]>([]);
+
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const loadOpsPortalStatusAndData = useCallback(async (tokenOverride?: string | null) => {
+    try {
+      const token = tokenOverride !== undefined ? tokenOverride : opsToken;
+      const headers: Record<string, string> = {};
+      if (token) headers.Authorization = `Bearer ${token}`;
+
+      const statusRes = await fetch('/api/ops-portal/status', { headers });
+      if (statusRes.ok) {
+        const statusData = await statusRes.json();
+        setOpsConfigured(Boolean(statusData.configured));
+        if (statusData.authenticated && token) {
+          setOpsRole(statusData.role || null);
+          if (statusData.role === 'admin') {
+            const inqRes = await fetch('/api/ops-portal/inquiries', {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            if (inqRes.ok) {
+              const inqData = await inqRes.json();
+              setOpsInquiries(Array.isArray(inqData.inquiries) ? inqData.inquiries : []);
+            }
+          }
+        } else {
+          if (token) setOpsToken(null);
+          setOpsRole(null);
+          setOpsInquiries([]);
+        }
+      }
+    } catch {
+      // Offline mode: operator portal status unavailable
+    }
+  }, [opsToken]);
 
   const runSecuritySelfCheck = useCallback(async () => {
     setRunningChecks(true);
@@ -213,8 +265,9 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
       setHasSavedByok(Boolean(savedKey));
       refreshSummary();
       runSecuritySelfCheck();
+      loadOpsPortalStatusAndData();
     }
-  }, [open, initialTab, refreshSummary, runSecuritySelfCheck]);
+  }, [open, initialTab, refreshSummary, runSecuritySelfCheck, loadOpsPortalStatusAndData]);
 
   useEffect(() => {
     if (!open) return;
@@ -568,6 +621,188 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                     All local PDF merge, split, compress, OCR, E-Book Reader, e-sign, redaction, and AES-256 Vault tools run 100% offline with zero API calls.
                   </span>
                 </div>
+              </section>
+
+              {/* Hidden Operator Portal (Scrypt Auth + RBAC) */}
+              <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <UserCheck className="w-4 h-4 text-emerald-400" />
+                    <h3 className="text-sm font-semibold text-slate-100">
+                      Operator Portal &amp; Contact Inbox (RBAC Protected)
+                    </h3>
+                  </div>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-medium ${
+                      opsToken
+                        ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                        : 'bg-slate-900 border-slate-700 text-slate-400'
+                    }`}
+                  >
+                    {opsToken
+                      ? `Signed In (${opsRole || 'admin'})`
+                      : opsConfigured
+                        ? 'Locked (Sign In Required)'
+                        : 'First-Run Admin Claim Ready'}
+                  </span>
+                </div>
+
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Protected by salted <code className="text-cyan-300 font-mono">scrypt</code> hashing,
+                  role-based access control (<code className="text-cyan-300 font-mono">admin</code>), and
+                  memory-only Bearer sessions (never stored in{' '}
+                  <code className="text-cyan-300 font-mono">localStorage</code>).
+                </p>
+
+                {!opsToken ? (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const trimmed = opsPasscode.trim();
+                      if (!trimmed) return;
+                      setOpsBusy(true);
+                      setErrorMsg(null);
+                      try {
+                        const endpoint = opsConfigured
+                          ? '/api/ops-portal/login'
+                          : '/api/ops-portal/bootstrap';
+                        const res = await fetch(endpoint, {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ passcode: trimmed }),
+                        });
+                        const data = await res.json();
+                        if (!res.ok) {
+                          throw new Error(data.error || 'Authentication failed.');
+                        }
+                        setOpsToken(data.token);
+                        setOpsRole(data.role || 'admin');
+                        setOpsConfigured(true);
+                        setOpsPasscode('');
+                        await loadOpsPortalStatusAndData(data.token);
+                        onNotify?.(
+                          'success',
+                          opsConfigured
+                            ? 'Signed in to Operator Portal.'
+                            : 'Admin passcode initialized with scrypt + salt.'
+                        );
+                      } catch (err) {
+                        setErrorMsg(err instanceof Error ? err.message : 'Unable to authenticate.');
+                      } finally {
+                        setOpsBusy(false);
+                      }
+                    }}
+                    className="flex flex-col sm:flex-row gap-2"
+                  >
+                    <input
+                      type="password"
+                      value={opsPasscode}
+                      onChange={(e) => setOpsPasscode(e.target.value)}
+                      placeholder={
+                        opsConfigured
+                          ? 'Enter operator passcode'
+                          : 'Set 12+ char admin passcode (letters + number/symbol)'
+                      }
+                      autoComplete="off"
+                      className="flex-1 px-3 py-2 rounded-xl bg-[#090D16] border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs font-mono text-slate-100 placeholder:text-slate-500"
+                    />
+                    <button
+                      type="submit"
+                      disabled={opsBusy || !opsPasscode.trim()}
+                      className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                    >
+                      {opsBusy
+                        ? 'Verifying...'
+                        : opsConfigured
+                          ? 'Unlock Portal'
+                          : 'Initialize Admin'}
+                    </button>
+                  </form>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs text-slate-300">
+                        Schnellkontakt Inquiries ({opsInquiries.length})
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => loadOpsPortalStatusAndData()}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-300 cursor-pointer"
+                        >
+                          <RefreshCw className="w-3 h-3" />
+                          Refresh
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await fetch('/api/ops-portal/logout', {
+                                method: 'POST',
+                                headers: { Authorization: `Bearer ${opsToken}` },
+                              });
+                            } catch {
+                              // Clear local state regardless
+                            }
+                            setOpsToken(null);
+                            setOpsRole(null);
+                            setOpsInquiries([]);
+                            onNotify?.('info', 'Signed out and revoked session token.');
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-[11px] text-slate-300 hover:text-rose-200 cursor-pointer"
+                        >
+                          <LogOut className="w-3 h-3" />
+                          Sign Out
+                        </button>
+                      </div>
+                    </div>
+
+                    {opsInquiries.length === 0 ? (
+                      <div className="rounded-xl bg-[#090D16]/70 border border-slate-800 p-3 text-xs text-slate-500 flex items-center gap-2">
+                        <Mail className="w-3.5 h-3.5 text-slate-500" />
+                        No Schnellkontakt inquiries recorded in memory during this session.
+                      </div>
+                    ) : (
+                      <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        {opsInquiries.map((inq) => (
+                          <div
+                            key={inq.id}
+                            className="rounded-xl bg-[#090D16] border border-slate-800 p-3 space-y-1"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="text-xs font-semibold text-slate-100 truncate">
+                                {inq.subject} · <span className="text-cyan-300">{inq.name}</span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  const res = await fetch(
+                                    `/api/ops-portal/inquiries/${encodeURIComponent(inq.id)}`,
+                                    {
+                                      method: 'DELETE',
+                                      headers: { Authorization: `Bearer ${opsToken}` },
+                                    }
+                                  );
+                                  if (res.ok) {
+                                    setOpsInquiries((prev) => prev.filter((item) => item.id !== inq.id));
+                                  }
+                                }}
+                                className="text-slate-400 hover:text-rose-300 p-1 cursor-pointer"
+                                aria-label="Delete inquiry"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                            <div className="text-[11px] text-slate-400">
+                              {inq.email} · {new Date(inq.receivedAt).toLocaleString()}
+                            </div>
+                            <p className="text-xs text-slate-300 break-words">{inq.message}</p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </section>
             </div>
           ) : (

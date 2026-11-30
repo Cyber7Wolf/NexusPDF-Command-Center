@@ -43,7 +43,20 @@ export function sanitizeRelativeZipPath(rawPath: string): string {
 export function sanitizeHtml(dirtyHtml: string): string {
   return DOMPurify.sanitize(dirtyHtml, {
     USE_PROFILES: { html: true },
-    FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'base'],
+    FORBID_TAGS: [
+      'script',
+      'style',
+      'iframe',
+      'object',
+      'embed',
+      'form',
+      'base',
+      'svg',
+      'math',
+      'meta',
+      'link',
+      'template',
+    ],
     FORBID_ATTR: [
       'onerror',
       'onload',
@@ -55,6 +68,8 @@ export function sanitizeHtml(dirtyHtml: string): string {
       'onsubmit',
     ],
     ALLOW_DATA_ATTR: false,
+    ALLOW_UNKNOWN_PROTOCOLS: false,
+    ALLOWED_URI_REGEXP: /^(?:(?:https?|mailto|tel):|[^a-z]|[a-z+.-]+(?:[^a-z+.-:]|$))/i,
   });
 }
 
@@ -63,7 +78,7 @@ export function sanitizeHtml(dirtyHtml: string): string {
  * inside an epubjs iframe Document.
  */
 export function sanitizeEpubIframeDocument(doc: Document): void {
-  const dangerousSelectors = 'script, object, embed, iframe, form, base';
+  const dangerousSelectors = 'script, object, embed, iframe, form, base, meta[http-equiv]';
   doc.querySelectorAll(dangerousSelectors).forEach((el) => el.remove());
 
   const allElements = doc.querySelectorAll('*');
@@ -72,6 +87,10 @@ export function sanitizeEpubIframeDocument(doc: Document): void {
       const name = attr.name.toLowerCase();
       const val = attr.value.trim().toLowerCase();
       if (name.startsWith('on')) {
+        el.removeAttribute(attr.name);
+        continue;
+      }
+      if (name === 'style' && /(expression\s*\(|javascript:|vbscript:|url\s*\(\s*["']?\s*javascript:)/i.test(val)) {
         el.removeAttribute(attr.name);
         continue;
       }

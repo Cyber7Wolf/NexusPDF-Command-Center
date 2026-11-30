@@ -560,7 +560,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
 
     const container = epubContainerRef.current;
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
 
     const book = ePub(activeBook.fileBuffer.slice(0));
     epubBookRef.current = book;

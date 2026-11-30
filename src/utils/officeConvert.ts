@@ -1,6 +1,6 @@
 import mammoth from 'mammoth';
 import { Document, HeadingLevel, Packer, PageBreak, Paragraph, TextRun } from 'docx';
-import * as XLSX from 'xlsx';
+import ExcelJS from 'exceljs';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
@@ -215,19 +215,118 @@ export interface ParsedSpreadsheet {
   sheets: Record<string, string[][]>;
 }
 
-export async function parseSpreadsheetFile(file: File): Promise<ParsedSpreadsheet> {
-  const buffer = await file.arrayBuffer();
-  const workbook = XLSX.read(buffer, { type: 'array' });
-  const sheets: Record<string, string[][]> = {};
+function parseCsvRows(csvText: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let inQuotes = false;
 
-  for (const name of workbook.SheetNames) {
-    const ws = workbook.Sheets[name];
-    const rows = XLSX.utils.sheet_to_json<unknown[]>(ws, {
-      header: 1,
-      defval: '',
-      raw: false,
+  for (let i = 0; i < csvText.length; i++) {
+    const ch = csvText[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (csvText[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        cell += ch;
+      }
+    } else if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(cell);
+      cell = '';
+    } else if (ch === '\r') {
+      if (csvText[i + 1] === '\n') i++;
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else if (ch === '\n') {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function formatExcelCellValue(value: ExcelJS.CellValue): string {
+  if (value === null || value === undefined) return '';
+  if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+    return String(value);
+  }
+  if (value instanceof Date) {
+    return value.toISOString().split('T')[0];
+  }
+  if (typeof value === 'object') {
+    if ('text' in value && typeof value.text === 'string') return value.text;
+    if ('result' in value && value.result !== undefined && value.result !== null) {
+      return String(value.result);
+    }
+    if ('richText' in value && Array.isArray(value.richText)) {
+      return value.richText.map((part) => part.text || '').join('');
+    }
+  }
+  return String(value);
+}
+
+export async function parseSpreadsheetFile(file: File): Promise<ParsedSpreadsheet> {
+  const safeName = sanitizeFileName(file.name, 'spreadsheet');
+  const lower = safeName.toLowerCase();
+
+  if (lower.endsWith('.xls')) {
+    throw new Error(
+      'Legacy binary .xls spreadsheets are disabled for security reasons. Please export as .xlsx or .csv and upload again.'
+    );
+  }
+
+  const sheets: Record<string, string[][]> = {};
+  const sheetNames: string[] = [];
+
+  if (lower.endsWith('.csv')) {
+    const rawRows = parseCsvRows(await file.text());
+    const maxCols = rawRows.reduce((m, r) => Math.max(m, r.length), 0);
+    sheets['Sheet1'] = rawRows.map((r) => {
+      const normalized: string[] = [];
+      for (let c = 0; c < maxCols; c++) normalized.push(String(r[c] ?? ''));
+      return normalized;
     });
-    const maxCols = rows.reduce((m, r) => Math.max(m, r.length), 0);
+    sheetNames.push('Sheet1');
+    return { fileName: safeName, sheetNames, sheets };
+  }
+
+  const buffer = await file.arrayBuffer();
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(buffer);
+
+  workbook.worksheets.forEach((ws, idx) => {
+    const name = ws.name || `Sheet${idx + 1}`;
+    sheetNames.push(name);
+    const rows: string[][] = [];
+    let maxCols = 0;
+
+    ws.eachRow({ includeEmpty: false }, (row) => {
+      const vals: string[] = [];
+      const rowLen = Math.max(row.cellCount, row.actualCellCount);
+      for (let c = 1; c <= rowLen; c++) {
+        const cell = row.getCell(c);
+        vals.push(cell.text || formatExcelCellValue(cell.value));
+      }
+      maxCols = Math.max(maxCols, vals.length);
+      rows.push(vals);
+    });
+
     sheets[name] = rows.map((r) => {
       const normalized: string[] = [];
       for (let c = 0; c < maxCols; c++) {
@@ -235,13 +334,49 @@ export async function parseSpreadsheetFile(file: File): Promise<ParsedSpreadshee
       }
       return normalized;
     });
-  }
+  });
 
   return {
-    fileName: sanitizeFileName(file.name, 'spreadsheet'),
-    sheetNames: workbook.SheetNames,
+    fileName: safeName,
+    sheetNames,
     sheets,
   };
+}
+
+export async function exportTablesToXlsxBytes(
+  tables: Array<{ tableName?: string; headers: string[]; rows: string[][] }>
+): Promise<Uint8Array> {
+  const wb = new ExcelJS.Workbook();
+  const usedNames = new Set<string>();
+
+  if (tables.length === 0) {
+    const ws = wb.addWorksheet('Summary');
+    ws.addRow(['No tables found']);
+  } else {
+    tables.forEach((tbl, idx) => {
+      let baseName =
+        (tbl.tableName || `Table_${idx + 1}`)
+          .replace(/[\\/?*[\]:]/g, '')
+          .trim()
+          .slice(0, 28) || `Table_${idx + 1}`;
+      if (usedNames.has(baseName)) {
+        baseName = `${baseName.slice(0, 24)}_${idx + 1}`;
+      }
+      usedNames.add(baseName);
+
+      const ws = wb.addWorksheet(baseName);
+      if (tbl.headers.length > 0) {
+        const headerRow = ws.addRow(tbl.headers);
+        headerRow.font = { bold: true };
+      }
+      tbl.rows.forEach((row) => {
+        ws.addRow(row);
+      });
+    });
+  }
+
+  const buffer = await wb.xlsx.writeBuffer();
+  return new Uint8Array(buffer);
 }
 
 export async function buildStyledTablePdfFromSheet(

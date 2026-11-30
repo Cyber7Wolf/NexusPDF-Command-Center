@@ -9,7 +9,7 @@ import type {
   WorkflowPipeline,
 } from '../types';
 import { buildPdfFromImages, buildPdfFromTextOrMarkdown } from './pdfClient';
-import { buildStyledTablePdfFromSheet, parseDocxToHtmlAndText, parseSpreadsheetFile } from './officeConvert';
+import { buildStyledTablePdfFromSheet, exportTablesToXlsxBytes, parseDocxToHtmlAndText, parseSpreadsheetFile } from './officeConvert';
 import { buildSearchablePdfFromOcr, runClientOcrOnFiles } from './ocrEngine';
 import {
   compressPdfBytes,
@@ -21,7 +21,6 @@ import { arrayBufferToBase64 } from './fileHelpers';
 import { getAiRequestHeaders } from './customAiKey';
 import { sanitizeFileName, sanitizeRelativeZipPath } from './securitySanitizers';
 import { saveStudyDeck } from './studyDeckDb';
-import * as XLSX from 'xlsx';
 
 const PIPELINES_STORAGE_KEY = 'nexus_workflow_pipelines_v1';
 
@@ -427,24 +426,20 @@ export async function runPipelineOnSingleFile(
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'AI Tables step failed.');
         const extracted = data as TablesExtractionResult;
-        const wb = XLSX.utils.book_new();
-        if (extracted.tables.length === 0) {
-          const ws = XLSX.utils.aoa_to_sheet([[extracted.summaryNote || 'No tables found']]);
-          XLSX.utils.book_append_sheet(wb, ws, 'Summary');
-        } else {
-          extracted.tables.forEach((tbl, tIdx) => {
-            const aoa = [tbl.headers, ...tbl.rows];
-            const ws = XLSX.utils.aoa_to_sheet(aoa);
-            const safeSheet = (tbl.tableName || `Table_${tIdx + 1}`)
-              .replace(/[\\/?*[\]:]/g, '')
-              .slice(0, 28) || `Table_${tIdx + 1}`;
-            XLSX.utils.book_append_sheet(wb, ws, safeSheet);
-          });
-        }
-        const xlsxArray = XLSX.write(wb, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer;
+        const xlsxBytes = await exportTablesToXlsxBytes(
+          extracted.tables.length === 0
+            ? [
+                {
+                  tableName: 'Summary',
+                  headers: [],
+                  rows: [[extracted.summaryNote || 'No tables found']],
+                },
+              ]
+            : extracted.tables
+        );
         sidecarArtifacts.push({
           name: `${baseName}_tables.xlsx`,
-          data: new Uint8Array(xlsxArray),
+          data: xlsxBytes,
         });
         break;
       }

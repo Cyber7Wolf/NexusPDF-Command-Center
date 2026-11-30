@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import * as XLSX from 'xlsx';
+import { exportTablesToXlsxBytes } from '../utils/officeConvert';
 import {
   Upload,
   FileSpreadsheet,
@@ -376,19 +376,10 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
     }
   };
 
-  const exportTablesToXlsx = (tablesToExport: TablesExtractionResult['tables'], fileName: string) => {
-    const wb = XLSX.utils.book_new();
-    tablesToExport.forEach((tbl, idx) => {
-      const aoa = [tbl.headers, ...tbl.rows];
-      const ws = XLSX.utils.aoa_to_sheet(aoa);
-      const sheetName =
-        (tbl.tableName || `Table_${idx + 1}`).replace(/[\\/?*[\]:]/g, '').slice(0, 28) ||
-        `Table_${idx + 1}`;
-      XLSX.utils.book_append_sheet(wb, ws, sheetName);
-    });
-    const buffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer;
+  const exportTablesToXlsx = async (tablesToExport: TablesExtractionResult['tables'], fileName: string) => {
+    const buffer = await exportTablesToXlsxBytes(tablesToExport);
     triggerDownload(
-      new Uint8Array(buffer),
+      buffer,
       sanitizeFileName(fileName, 'tables.xlsx'),
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     );
