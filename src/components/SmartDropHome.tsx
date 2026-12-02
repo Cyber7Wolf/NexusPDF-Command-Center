@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Upload,
   Minimize2,
@@ -27,10 +27,12 @@ import {
   Workflow,
   Bot,
   Scale,
+  Clock,
 } from 'lucide-react';
-import type { BookRecord, WorkspaceId } from '../types';
+import type { BookRecord, StudyDeckRecord, WorkspaceId } from '../types';
 import { formatBytes } from '../utils/fileHelpers';
-import { importBookFromBuffer } from '../utils/bookshelfDb';
+import { getAllBooks, importBookFromBuffer } from '../utils/bookshelfDb';
+import { getAllStudyDecks } from '../utils/studyDeckDb';
 import {
   buildPdfFromStudioPages,
   ingestFilesToStudioPages,
@@ -38,6 +40,10 @@ import {
 } from '../utils/pdfClient';
 import { SampleDemoBar, type SampleDemoAction } from './SampleDemoBar';
 import { openLegalModal } from '../utils/aiConsent';
+import {
+  getRecentWorkspaceItems,
+  type RecentWorkspaceItem,
+} from '../utils/recentWorkspace';
 
 interface SmartDropHomeProps {
   onLaunchToolWithFiles: (tool: WorkspaceId, files: File[]) => void;
@@ -58,6 +64,8 @@ type DetectedBatchKind =
   | 'word-text'
   | 'spreadsheet'
   | 'mixed';
+
+type BentoToolFilter = 'all' | 'pdf' | 'convert' | 'vault-ai';
 
 function classifyFiles(files: File[]): DetectedBatchKind {
   if (files.length === 0) return 'empty';
@@ -96,6 +104,17 @@ function classifyFiles(files: File[]): DetectedBatchKind {
   return 'mixed';
 }
 
+function formatRelativeTime(timestamp: number): string {
+  const diffSec = Math.max(1, Math.floor((Date.now() - timestamp) / 1000));
+  if (diffSec < 60) return 'Just now';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDay = Math.floor(diffHr / 24);
+  return `${diffDay}d ago`;
+}
+
 export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
   onLaunchToolWithFiles,
   onOpenBookInReader,
@@ -109,9 +128,36 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const [isMergingNow, setIsMergingNow] = useState(false);
   const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [toolFilter, setToolFilter] = useState<BentoToolFilter>('all');
+
+  const [recentBooks, setRecentBooks] = useState<BookRecord[]>([]);
+  const [recentDecks, setRecentDecks] = useState<StudyDeckRecord[]>([]);
+  const [recentActions, setRecentActions] = useState<RecentWorkspaceItem[]>([]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const detectedKind = useMemo(() => classifyFiles(droppedFiles), [droppedFiles]);
+
+  useEffect(() => {
+    let active = true;
+    const loadRecents = async () => {
+      setRecentActions(getRecentWorkspaceItems());
+      try {
+        const [books, decks] = await Promise.all([
+          getAllBooks().catch(() => [] as BookRecord[]),
+          getAllStudyDecks().catch(() => [] as StudyDeckRecord[]),
+        ]);
+        if (!active) return;
+        setRecentBooks(books.slice(0, 3));
+        setRecentDecks(decks.slice(0, 2));
+      } catch {
+        // IndexedDB unavailable in private sandbox
+      }
+    };
+    loadRecents();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleAcceptFiles = async (fileList: FileList | File[]) => {
     const incoming = Array.from(fileList);
@@ -131,6 +177,7 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
           saved.push(rec);
         }
         setImportedBooks(saved);
+        setRecentBooks((prev) => [...saved, ...prev].slice(0, 3));
         onNotify(
           'success',
           `Auto-imported "${saved[0]?.title || epubs[0].name}" into offline IndexedDB Bookshelf.`
@@ -195,16 +242,173 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
     }
   };
 
+  const quickTools = useMemo(
+    () => [
+      {
+        id: 'annotate' as WorkspaceId,
+        group: 'pdf' as const,
+        title: 'Acrobat Pro PDF Studio',
+        category: 'Edit, Sign, Crop, Redact & Forms',
+        icon: <PenTool className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'pdf-merge' as WorkspaceId,
+        group: 'pdf' as const,
+        title: 'Merge & Reorder PDFs',
+        category: 'PDF Core',
+        icon: <Layers className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'pdf-split' as WorkspaceId,
+        group: 'pdf' as const,
+        title: 'Split & Extract Pages',
+        category: 'PDF Core',
+        icon: <Scissors className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'pdf-compress' as WorkspaceId,
+        group: 'pdf' as const,
+        title: 'Compress & Optimize',
+        category: 'PDF Core',
+        icon: <Minimize2 className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'pdf-watermark' as WorkspaceId,
+        group: 'pdf' as const,
+        title: 'Watermark & Page Numbers',
+        category: 'PDF Core',
+        icon: <Droplets className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'reader' as WorkspaceId,
+        group: 'pdf' as const,
+        title: 'Offline Book Reader Studio',
+        category: 'EPUB · PDF · MD · TXT',
+        icon: <BookOpen className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'convert-docx-to-pdf' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'DOCX / MD / TXT to PDF',
+        category: 'Office & Image Convert',
+        icon: <FileText className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'convert-pdf-to-docx' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'PDF to Word (.docx)',
+        category: 'Office & Image Convert',
+        icon: <FileText className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'convert-xlsx-to-pdf' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'XLSX / CSV to PDF',
+        category: 'Office & Image Convert',
+        icon: <FileSpreadsheet className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'convert-pdf-to-images' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'PDF to PNG / JPG',
+        category: 'Office & Image Convert',
+        icon: <ImageIcon className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'ocr' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'OCR & Searchable PDF',
+        category: 'Tesseract Worker · Local',
+        icon: <ScanText className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'hub-zip' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'ZIP Explorer & Bundler',
+        category: 'ZIP & Scan',
+        icon: <Archive className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'hub-camera' as WorkspaceId,
+        group: 'convert' as const,
+        title: 'Camera Scanner to PDF',
+        category: 'ZIP & Scan',
+        icon: <Camera className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'vault-redact' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'Black-Box Redaction',
+        category: 'Privacy & Vault',
+        icon: <ShieldAlert className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'vault-metadata' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'Metadata Scrubber',
+        category: 'Privacy & Vault',
+        icon: <FileX2 className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'vault-encrypt' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'AES-256 File Locker (.vault)',
+        category: 'Web Crypto AES-GCM',
+        icon: <Lock className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'intelligence' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'AI Co-Pilot & Table X-Ray',
+        category: 'AI Intelligence · Citations',
+        icon: <Sparkles className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'ai-study' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'AI Study, Flashcards & Quiz',
+        category: 'Spaced Repetition Lab',
+        icon: <GraduationCap className="w-4 h-4 text-[var(--accent-secondary)]" />,
+      },
+      {
+        id: 'ai-chat' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'Gemini AI Multi-Turn Chat',
+        category: 'Custom Roles & Threads',
+        icon: <Bot className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+      {
+        id: 'pipelines' as WorkspaceId,
+        group: 'vault-ai' as const,
+        title: 'Batch Workflow Pipelines',
+        category: 'Multi-Step Automation · 1–20 Files',
+        icon: <Workflow className="w-4 h-4 text-[var(--accent-primary)]" />,
+      },
+    ],
+    []
+  );
+
+  const visibleQuickTools = useMemo(() => {
+    if (toolFilter === 'all') return quickTools;
+    return quickTools.filter((t) => t.group === toolFilter);
+  }, [quickTools, toolFilter]);
+
+  const hasRecentItems =
+    recentBooks.length > 0 || recentDecks.length > 0 || recentActions.length > 0;
+
   return (
-    <div className="px-5 lg:px-8 py-7 max-w-[1380px] w-full mx-auto space-y-8">
-      {/* Hero Intro + Glowing Smart Auto-Detect Dropzone */}
-      <section className="space-y-4">
-        <div className="max-w-2xl space-y-1.5">
-          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-slate-50">
-            Universal File Command Center
+    <div className="px-5 lg:px-8 py-8 max-w-[1380px] w-full mx-auto space-y-7">
+      {/* Hero Intro + Glassmorphism 2.0 Universal Dropzone */}
+      <section className="space-y-5">
+        <div className="max-w-2xl space-y-2">
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text-primary)] [text-wrap:balance]">
+            Universal Document{' '}
+            <span className="nx-gradient-text">Command Center</span>
           </h1>
-          <p className="text-sm text-slate-400 leading-relaxed">
-            Drop any PDF, EPUB book, image, Word/Markdown/TXT, Excel/CSV, ZIP archive, or `.vault` file below. Everything is auto-detected and processed 100% offline in your browser.
+          <p className="text-sm sm:text-[15px] text-[var(--text-secondary)] leading-relaxed">
+            Drop any PDF, EPUB book, image, Word/Markdown/TXT, Excel/CSV, ZIP archive, or{' '}
+            <code className="font-mono text-xs text-[var(--accent-primary)]">.vault</code> file
+            below. Everything is auto-detected and processed 100% offline in your browser.
           </p>
         </div>
 
@@ -230,19 +434,22 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
               fileInputRef.current?.click();
             }
           }}
-          className={`relative cursor-pointer rounded-2xl border-2 border-dashed p-10 sm:p-12 text-center transition-all duration-200 ${
+          className={`relative cursor-pointer rounded-[20px] nx-glass border p-9 sm:p-12 text-center nx-pressable ${
             isDragging
-              ? 'border-cyan-400 bg-[#111827] shadow-[0_0_50px_-10px_rgba(6,182,212,0.55)] scale-[1.005]'
-              : 'border-cyan-500/35 bg-[#111827]/85 hover:border-cyan-400/70 shadow-[0_0_40px_-18px_rgba(6,182,212,0.4)]'
+              ? 'border-[var(--accent-primary)] scale-[1.005] shadow-[0_24px_60px_-18px_var(--accent-soft)]'
+              : 'border-dashed border-[var(--border-strong)] hover:border-[var(--accent-border)] shadow-[var(--card-shadow)] hover:shadow-[var(--card-shadow-hover)]'
           }`}
         >
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300 mb-4">
-            <Upload className="w-7 h-7" />
+          <div
+            className="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-4 shadow-md"
+            style={{ background: 'var(--accent-gradient)', color: 'var(--accent-on-gradient)' }}
+          >
+            <Upload className="w-6 h-6" />
           </div>
-          <p className="font-display text-lg font-semibold text-slate-50">
+          <p className="font-display text-lg font-semibold text-[var(--text-primary)]">
             Drop any file or batch of files to auto-detect actions
           </p>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1.5">
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5">
             Supports PDF, EPUB, PNG/JPG/WEBP, Word (.docx), Excel (.xlsx), CSV, Markdown (.md), TXT, ZIP, and .vault
           </p>
           <input
@@ -256,19 +463,17 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
             }}
           />
         </div>
-
-        <SampleDemoBar onSelectDemo={onSelectSampleDemo} />
       </section>
 
-      {/* Auto-Detected Smart Action Cards */}
+      {/* Auto-Detected Smart Action Cards (Shown when user drops files) */}
       {droppedFiles.length > 0 && (
-        <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-5 sm:p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+        <section className="rounded-[20px] nx-card p-5 sm:p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-hairline)]">
             <div>
-              <div className="text-xs font-medium text-emerald-400">
+              <div className="text-xs font-semibold text-[var(--accent-status)]">
                 Auto-Detected Input
               </div>
-              <h2 className="font-display text-base sm:text-lg font-semibold text-slate-50 mt-0.5">
+              <h2 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] mt-0.5">
                 {detectedKind === 'epub' &&
                   (isImportingEpub
                     ? 'Importing EPUB into IndexedDB Bookshelf...'
@@ -293,18 +498,17 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                 setDroppedFiles([]);
                 setImportedBooks([]);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:text-rose-300 text-xs text-slate-300"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:text-rose-400 text-xs text-[var(--text-secondary)] nx-pressable cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
               Clear Selection
             </button>
           </div>
 
-          {/* EPUB AUTO-IMPORTED TO INDEXEDDB */}
           {detectedKind === 'epub' && (
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl bg-[#090D16] border border-cyan-500/35 p-5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--accent-border)] p-5">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-12 h-16 rounded-lg bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                <div className="w-12 h-16 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] overflow-hidden flex items-center justify-center shrink-0">
                   {importedBooks[0]?.coverUrl ? (
                     <img
                       src={importedBooks[0].coverUrl}
@@ -312,22 +516,21 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <BookOpen className="w-6 h-6 text-cyan-400" />
+                    <BookOpen className="w-6 h-6 text-[var(--accent-primary)]" />
                   )}
                 </div>
                 <div className="min-w-0 space-y-1">
-                  <div className="inline-flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/35 text-[10px] font-mono uppercase text-cyan-300">
-                      EPUB
-                    </span>
-                    <span className="text-[11px] font-mono text-slate-400">
-                      {formatBytes(droppedFiles[0].size)} · Stored in IndexedDB
-                    </span>
+                  <div className="flex items-center gap-2 text-[11px] font-mono tabular-nums text-[var(--text-secondary)]">
+                    <span className="font-semibold text-[var(--accent-primary)]">EPUB</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatBytes(droppedFiles[0].size)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Stored in IndexedDB</span>
                   </div>
-                  <div className="text-sm font-semibold text-slate-100 truncate">
+                  <div className="text-sm font-semibold text-[var(--text-primary)] truncate">
                     {importedBooks[0]?.title || droppedFiles[0].name}
                   </div>
-                  <div className="text-xs text-slate-400 truncate">
+                  <div className="text-xs text-[var(--text-secondary)] truncate">
                     {importedBooks[0]?.author || 'Imported for offline reading'}
                   </div>
                 </div>
@@ -340,7 +543,7 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                   if (importedBooks[0]) onOpenBookInReader(importedBooks[0].id);
                   else onNavigateTool('reader');
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold shrink-0 transition-colors"
+                className="nx-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-xl disabled:opacity-45 text-xs font-semibold shrink-0 cursor-pointer"
               >
                 <BookOpen className="w-4 h-4" />
                 {isImportingEpub ? 'Importing EPUB...' : 'Open in Book Reader'}
@@ -348,63 +551,60 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
             </div>
           )}
 
-          {/* ZIP DROPPED */}
           {detectedKind === 'zip' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <SmartActionCard
                 title="Explore Folder Tree & Preview Contents"
                 description="Browse files inside the .zip archive and preview PDFs, images, or text without extracting to disk"
-                icon={<Archive className="w-4 h-4 text-cyan-400" />}
+                icon={<Archive className="w-4 h-4 text-[var(--accent-primary)]" />}
                 onClick={() => onLaunchToolWithFiles('hub-zip', droppedFiles)}
               />
               <SmartActionCard
                 title="Encrypt Archive with AES-256 (.vault)"
                 description="Lock this archive locally using native browser Web Crypto AES-256-GCM"
-                icon={<Lock className="w-4 h-4 text-emerald-400" />}
+                icon={<Lock className="w-4 h-4 text-[var(--accent-secondary)]" />}
                 onClick={() => onLaunchToolWithFiles('vault-encrypt', droppedFiles)}
               />
             </div>
           )}
 
-          {/* VAULT ENCRYPTED FILE DROPPED */}
           {detectedKind === 'vault' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <SmartActionCard
                 title="Decrypt & Unlock Offline (.vault)"
                 description="Enter your passphrase to verify integrity and restore the original file locally"
-                icon={<Lock className="w-4 h-4 text-emerald-400" />}
+                icon={<Lock className="w-4 h-4 text-[var(--accent-secondary)]" />}
                 onClick={() => onLaunchToolWithFiles('vault-encrypt', droppedFiles)}
               />
             </div>
           )}
 
-          {/* 1 PDF DROPPED */}
           {detectedKind === 'single-pdf' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {[
                 {
+                  tool: 'annotate' as WorkspaceId,
+                  title: 'Open in Acrobat Pro PDF Studio',
+                  desc: 'Inline edit PDF text, AI rewrite, E-sign, sticky notes, crop, redact, Bates & AcroForms',
+                  icon: <PenTool className="w-4 h-4 text-[var(--accent-secondary)]" />,
+                },
+                {
                   tool: 'pdf-compress' as WorkspaceId,
                   title: 'Compress PDF',
                   desc: 'Reduce file size with Low / Balanced / High presets',
-                  icon: <Minimize2 className="w-4 h-4 text-emerald-400" />,
+                  icon: <Minimize2 className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
                 {
                   tool: 'pdf-split' as WorkspaceId,
                   title: 'Split Pages',
                   desc: 'Extract ranges (1-3, 5) or burst every page',
-                  icon: <Scissors className="w-4 h-4 text-cyan-400" />,
+                  icon: <Scissors className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
                 {
                   tool: 'pdf-watermark' as WorkspaceId,
                   title: 'Add Watermark & Page Numbers',
                   desc: 'Apply diagonal text stamp and Page X of Y footers',
-                  icon: <Droplets className="w-4 h-4 text-emerald-400" />,
-                },
-                {
-                  tool: 'annotate' as WorkspaceId,
-                  title: 'Open in Acrobat Pro PDF Studio',
-                  desc: 'Inline edit PDF text, AI rewrite, E-sign, sticky notes, crop, redact, Bates & AcroForms',
-                  icon: <PenTool className="w-4 h-4 text-emerald-400" />,
+                  icon: <Droplets className="w-4 h-4 text-[var(--accent-secondary)]" />,
                 },
                 {
                   tool: 'vault-redact' as WorkspaceId,
@@ -416,43 +616,43 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                   tool: 'vault-metadata' as WorkspaceId,
                   title: 'Scrub Metadata',
                   desc: 'Inspect & strip hidden Author, Creator, Dates & XMP tags',
-                  icon: <FileX2 className="w-4 h-4 text-cyan-400" />,
+                  icon: <FileX2 className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
                 {
                   tool: 'convert-pdf-to-docx' as WorkspaceId,
                   title: 'Convert to Word (.docx)',
                   desc: 'Extract document text into an editable .docx file',
-                  icon: <FileText className="w-4 h-4 text-cyan-400" />,
+                  icon: <FileText className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
                 {
                   tool: 'convert-pdf-to-images' as WorkspaceId,
                   title: 'Export as PNG / JPG',
                   desc: 'Render crisp pages as downloadable images',
-                  icon: <ImageIcon className="w-4 h-4 text-cyan-400" />,
+                  icon: <ImageIcon className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
                 {
                   tool: 'ocr' as WorkspaceId,
                   title: 'Run OCR',
                   desc: 'Recognize text or build a searchable PDF locally',
-                  icon: <ScanText className="w-4 h-4 text-emerald-400" />,
+                  icon: <ScanText className="w-4 h-4 text-[var(--accent-secondary)]" />,
                 },
                 {
                   tool: 'intelligence' as WorkspaceId,
                   title: 'AI Intelligence & Citations',
                   desc: 'Summarize, extract XLSX/CSV tables, compare contracts & verify quotes',
-                  icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
+                  icon: <Sparkles className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
                 {
                   tool: 'ai-study' as WorkspaceId,
                   title: 'Generate Study Flashcards & Quiz',
                   desc: 'Build active-recall flip cards and an auto-graded practice exam',
-                  icon: <GraduationCap className="w-4 h-4 text-emerald-400" />,
+                  icon: <GraduationCap className="w-4 h-4 text-[var(--accent-secondary)]" />,
                 },
                 {
                   tool: 'pipelines' as WorkspaceId,
                   title: 'Run in Workflow Pipeline',
                   desc: 'Chain OCR, metadata scrub, watermark, compression & AI into a ZIP',
-                  icon: <Workflow className="w-4 h-4 text-cyan-400" />,
+                  icon: <Workflow className="w-4 h-4 text-[var(--accent-primary)]" />,
                 },
               ].map((card) => (
                 <SmartActionCard
@@ -466,11 +666,10 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
             </div>
           )}
 
-          {/* MULTIPLE PDFs DROPPED */}
           {detectedKind === 'multi-pdf' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
               <div className="lg:col-span-7 space-y-2">
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[var(--text-secondary)]">
                   Drag files or use arrows to set merge order:
                 </div>
                 <div className="space-y-2">
@@ -481,17 +680,17 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                       onDragStart={() => setDragIdx(idx)}
                       onDragOver={(e) => e.preventDefault()}
                       onDrop={() => handleDropReorder(idx)}
-                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#090D16] border border-slate-800 hover:border-cyan-500/40"
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] nx-ease"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <GripVertical className="w-4 h-4 text-slate-500 cursor-grab shrink-0" />
-                        <span className="text-xs font-mono tabular-nums text-cyan-400">
+                        <GripVertical className="w-4 h-4 text-[var(--text-muted)] cursor-grab shrink-0" />
+                        <span className="text-xs font-mono tabular-nums text-[var(--accent-primary)]">
                           #{idx + 1}
                         </span>
-                        <span className="text-xs font-medium text-slate-200 truncate">
+                        <span className="text-xs font-medium text-[var(--text-primary)] truncate">
                           {file.name}
                         </span>
-                        <span className="text-[11px] font-mono tabular-nums text-slate-500 shrink-0">
+                        <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] shrink-0">
                           {formatBytes(file.size)}
                         </span>
                       </div>
@@ -501,7 +700,7 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                           type="button"
                           disabled={idx === 0}
                           onClick={() => moveFile(idx, -1)}
-                          className="p-1 text-slate-400 hover:text-slate-100 disabled:opacity-25"
+                          className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-25 cursor-pointer"
                           aria-label="Move up"
                         >
                           <ArrowUp className="w-3.5 h-3.5" />
@@ -510,7 +709,7 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                           type="button"
                           disabled={idx === droppedFiles.length - 1}
                           onClick={() => moveFile(idx, 1)}
-                          className="p-1 text-slate-400 hover:text-slate-100 disabled:opacity-25"
+                          className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] disabled:opacity-25 cursor-pointer"
                           aria-label="Move down"
                         >
                           <ArrowDown className="w-3.5 h-3.5" />
@@ -521,11 +720,11 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 rounded-xl bg-[#090D16] border border-slate-800 p-4 space-y-3">
-                <h3 className="font-display text-sm font-semibold text-slate-100">
+              <div className="lg:col-span-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-4 space-y-3">
+                <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                   Merge into Single PDF
                 </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   Download the merged PDF right away or open all pages in the visual thumbnail studio to rotate or remove individual pages.
                 </p>
                 <div className="space-y-2 pt-1">
@@ -533,7 +732,7 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                     type="button"
                     disabled={isMergingNow}
                     onClick={handleQuickMergeDownload}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold transition-colors"
+                    className="nx-btn-primary w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     {isMergingNow ? 'Merging PDFs...' : 'Merge & Download Single PDF'}
@@ -541,27 +740,27 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                   <button
                     type="button"
                     onClick={() => onLaunchToolWithFiles('pdf-merge', droppedFiles)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable cursor-pointer"
                   >
-                    <Layers className="w-3.5 h-3.5 text-cyan-400" />
+                    <Layers className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                     Open in Visual Page Studio
                   </button>
                   {droppedFiles.length <= 5 && (
                     <button
                       type="button"
                       onClick={() => onLaunchToolWithFiles('intelligence', droppedFiles)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-xs font-medium text-emerald-200"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:brightness-110 text-xs font-medium text-[var(--text-primary)] nx-pressable cursor-pointer"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                       Analyze Batch in AI Intelligence
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => onLaunchToolWithFiles('pipelines', droppedFiles)}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable cursor-pointer"
                   >
-                    <Workflow className="w-3.5 h-3.5 text-cyan-400" />
+                    <Workflow className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
                     Run Batch Workflow Pipeline
                   </button>
                 </div>
@@ -569,13 +768,12 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
             </div>
           )}
 
-          {/* IMAGES DROPPED */}
           {detectedKind === 'images' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <SmartActionCard
                 title="Combine into PDF"
                 description="Pack all dropped images into a single A4, Letter, or Fit-to-Image PDF"
-                icon={<ImageIcon className="w-4 h-4 text-cyan-400" />}
+                icon={<ImageIcon className="w-4 h-4 text-[var(--accent-primary)]" />}
                 onClick={() =>
                   onLaunchToolWithFiles('convert-images-to-pdf', droppedFiles)
                 }
@@ -583,31 +781,30 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
               <SmartActionCard
                 title="Extract Text (OCR)"
                 description="Recognize text across images via Tesseract.js and export TXT, DOCX, or Searchable PDF"
-                icon={<ScanText className="w-4 h-4 text-emerald-400" />}
+                icon={<ScanText className="w-4 h-4 text-[var(--accent-secondary)]" />}
                 onClick={() => onLaunchToolWithFiles('ocr', droppedFiles)}
               />
               <SmartActionCard
                 title="AI Receipt / Table X-Ray"
                 description="Extract line items from scanned receipts or tables into XLSX/CSV/JSON"
-                icon={<Sparkles className="w-4 h-4 text-cyan-400" />}
+                icon={<Sparkles className="w-4 h-4 text-[var(--accent-primary)]" />}
                 onClick={() => onLaunchToolWithFiles('intelligence', droppedFiles)}
               />
               <SmartActionCard
                 title="Bundle into .ZIP Archive"
                 description="Package selected images into a compressed downloadable .zip"
-                icon={<Archive className="w-4 h-4 text-emerald-400" />}
+                icon={<Archive className="w-4 h-4 text-[var(--accent-secondary)]" />}
                 onClick={() => onLaunchToolWithFiles('hub-zip', droppedFiles)}
               />
             </div>
           )}
 
-          {/* WORD / MARKDOWN / TXT DROPPED */}
           {detectedKind === 'word-text' && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <SmartActionCard
                 title="Convert to Formatted PDF"
                 description="Parse Word .docx, Markdown, or TXT into a live document preview and export PDF"
-                icon={<FileText className="w-4 h-4 text-cyan-400" />}
+                icon={<FileText className="w-4 h-4 text-[var(--accent-primary)]" />}
                 onClick={() =>
                   onLaunchToolWithFiles('convert-docx-to-pdf', droppedFiles)
                 }
@@ -617,13 +814,13 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
                   <SmartActionCard
                     title="Save to Book Reader Studio"
                     description="Store Markdown or TXT in IndexedDB for Bionic Reading, highlights & Read-Aloud"
-                    icon={<BookOpen className="w-4 h-4 text-emerald-400" />}
+                    icon={<BookOpen className="w-4 h-4 text-[var(--accent-secondary)]" />}
                     onClick={() => onLaunchToolWithFiles('reader', droppedFiles)}
                   />
                   <SmartActionCard
                     title="AI Study Flashcards & Quiz"
                     description="Generate flip cards and a practice exam from this text via Gemini"
-                    icon={<GraduationCap className="w-4 h-4 text-cyan-400" />}
+                    icon={<GraduationCap className="w-4 h-4 text-[var(--accent-primary)]" />}
                     onClick={() => onLaunchToolWithFiles('ai-study', droppedFiles)}
                   />
                 </>
@@ -631,13 +828,12 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
             </div>
           )}
 
-          {/* EXCEL / CSV DROPPED */}
           {detectedKind === 'spreadsheet' && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <SmartActionCard
                 title="Preview Table & Export to PDF"
                 description="Select spreadsheet sheets, inspect rows, and render a styled table PDF"
-                icon={<FileSpreadsheet className="w-4 h-4 text-emerald-400" />}
+                icon={<FileSpreadsheet className="w-4 h-4 text-[var(--accent-secondary)]" />}
                 onClick={() =>
                   onLaunchToolWithFiles('convert-xlsx-to-pdf', droppedFiles)
                 }
@@ -645,25 +841,24 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
             </div>
           )}
 
-          {/* MIXED BATCH */}
           {detectedKind === 'mixed' && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <SmartActionCard
                 title="Run Batch Workflow Pipeline"
                 description="Execute multi-step normalization, scrubbing, watermark, compression & AI export"
-                icon={<Workflow className="w-4 h-4 text-cyan-400" />}
+                icon={<Workflow className="w-4 h-4 text-[var(--accent-primary)]" />}
                 onClick={() => onLaunchToolWithFiles('pipelines', droppedFiles)}
               />
               <SmartActionCard
                 title="Combine All into Unified PDF Studio"
                 description="Convert PDFs, images, and text files into unified pages to reorder and merge"
-                icon={<Layers className="w-4 h-4 text-emerald-400" />}
+                icon={<Layers className="w-4 h-4 text-[var(--accent-secondary)]" />}
                 onClick={() => onLaunchToolWithFiles('pdf-merge', droppedFiles)}
               />
               <SmartActionCard
                 title="Bundle Mixed Files into .ZIP"
                 description="Pack all dropped files into a compressed archive client-side"
-                icon={<Archive className="w-4 h-4 text-cyan-400" />}
+                icon={<Archive className="w-4 h-4 text-[var(--accent-primary)]" />}
                 onClick={() => onLaunchToolWithFiles('hub-zip', droppedFiles)}
               />
             </div>
@@ -671,173 +866,232 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
         </section>
       )}
 
-      {/* Stage 1 & Stage 2 Quick Launch Tool Directory */}
-      <section className="space-y-3.5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-sm font-semibold text-slate-300">
-            All Client-Side Studios & Vault Tools
-          </h2>
-          <span className="text-xs text-slate-500">
-            Press Ctrl+K / Cmd+K anytime to jump anywhere
-          </span>
+      {/* Asymmetrical Bento Grid Home Dashboard */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        {/* Bento Left (7 Cols): Quick Tools Directory */}
+        <div className="lg:col-span-7 rounded-[20px] nx-card p-5 sm:p-6 flex flex-col justify-between gap-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                Quick Studios &amp; Vault Tools
+              </h2>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                20 client-side modules · Press{' '}
+                <span className="font-mono text-[var(--text-primary)]">Ctrl+K</span> anytime
+              </p>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter studios by category"
+              className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] self-start sm:self-auto"
+            >
+              {(
+                [
+                  { id: 'all', label: 'All' },
+                  { id: 'pdf', label: 'PDF & Reader' },
+                  { id: 'convert', label: 'Convert & OCR' },
+                  { id: 'vault-ai', label: 'Vault & AI' },
+                ] as const
+              ).map((tab) => {
+                const active = toolFilter === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setToolFilter(tab.id)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer nx-pressable ${
+                      active
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm border border-[var(--border-strong)]'
+                        : 'border border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {visibleQuickTools.map((tool) => (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => onNavigateTool(tool.id)}
+                className="group text-left rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] p-3.5 flex items-center justify-between gap-3 nx-pressable cursor-pointer"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0">
+                    {tool.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[13px] font-semibold text-[var(--text-primary)] truncate">
+                      {tool.title}
+                    </div>
+                    <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                      {tool.category}
+                    </div>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all shrink-0" />
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {[
-            {
-              id: 'pdf-merge' as WorkspaceId,
-              title: 'Merge & Reorder PDFs',
-              category: 'PDF Core',
-              icon: <Layers className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'pdf-split' as WorkspaceId,
-              title: 'Split & Extract Pages',
-              category: 'PDF Core',
-              icon: <Scissors className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'pdf-compress' as WorkspaceId,
-              title: 'Compress & Optimize',
-              category: 'PDF Core',
-              icon: <Minimize2 className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'pdf-watermark' as WorkspaceId,
-              title: 'Watermark & Page Numbers',
-              category: 'PDF Core',
-              icon: <Droplets className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'convert-docx-to-pdf' as WorkspaceId,
-              title: 'DOCX / MD / TXT to PDF',
-              category: 'Office & Image Convert',
-              icon: <FileText className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'convert-pdf-to-docx' as WorkspaceId,
-              title: 'PDF to Word (.docx)',
-              category: 'Office & Image Convert',
-              icon: <FileText className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'convert-xlsx-to-pdf' as WorkspaceId,
-              title: 'XLSX / CSV to PDF',
-              category: 'Office & Image Convert',
-              icon: <FileSpreadsheet className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'convert-pdf-to-images' as WorkspaceId,
-              title: 'PDF to PNG / JPG',
-              category: 'Office & Image Convert',
-              icon: <ImageIcon className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'ocr' as WorkspaceId,
-              title: 'OCR & Searchable PDF',
-              category: 'OCR & Extract',
-              icon: <ScanText className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'reader' as WorkspaceId,
-              title: 'Offline Book Reader Studio',
-              category: 'Book Reader · EPUB / PDF / MD / TXT',
-              icon: <BookOpen className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'annotate' as WorkspaceId,
-              title: 'Acrobat Pro PDF Studio',
-              category: 'Edit, Sign, Crop, Redact & Forms',
-              icon: <PenTool className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'vault-redact' as WorkspaceId,
-              title: 'Black-Box Redaction',
-              category: 'Privacy & Vault',
-              icon: <ShieldAlert className="w-4 h-4 text-rose-400" />,
-            },
-            {
-              id: 'vault-metadata' as WorkspaceId,
-              title: 'Metadata Scrubber',
-              category: 'Privacy & Vault',
-              icon: <FileX2 className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'vault-encrypt' as WorkspaceId,
-              title: 'AES-256 File Locker (.vault)',
-              category: 'Privacy & Vault',
-              icon: <Lock className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'hub-zip' as WorkspaceId,
-              title: 'ZIP Explorer & Bundler',
-              category: 'ZIP & Scan',
-              icon: <Archive className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'hub-camera' as WorkspaceId,
-              title: 'Camera Scanner to PDF',
-              category: 'ZIP & Scan',
-              icon: <Camera className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'intelligence' as WorkspaceId,
-              title: 'AI Co-Pilot & Table X-Ray',
-              category: 'AI Intelligence · Gemini',
-              icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'ai-study' as WorkspaceId,
-              title: 'AI Study, Flashcards & Quiz Lab',
-              category: 'AI Intelligence · Spaced Repetition',
-              icon: <GraduationCap className="w-4 h-4 text-emerald-400" />,
-            },
-            {
-              id: 'ai-chat' as WorkspaceId,
-              title: 'Gemini AI Multi-Turn Chatbot',
-              category: 'AI Intelligence · Custom Roles',
-              icon: <Bot className="w-4 h-4 text-cyan-400" />,
-            },
-            {
-              id: 'pipelines' as WorkspaceId,
-              title: 'Custom Batch Workflow Pipelines',
-              category: 'Workflow Pipelines · 1–20 Files',
-              icon: <Workflow className="w-4 h-4 text-cyan-400" />,
-            },
-          ].map((tool) => (
-            <button
-              key={tool.id}
-              type="button"
-              onClick={() => onNavigateTool(tool.id)}
-              className="group text-left rounded-xl bg-[#111827]/85 hover:bg-[#111827] border border-slate-800 hover:border-cyan-500/45 p-4 flex items-center justify-between gap-3 transition-all"
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-lg bg-[#090D16] border border-slate-800 flex items-center justify-center shrink-0">
-                  {tool.icon}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-medium text-slate-100 truncate">
-                    {tool.title}
-                  </div>
-                  <div className="text-xs text-slate-400 truncate">{tool.category}</div>
-                </div>
+        {/* Bento Right (5 Cols): Sample Demos + Recent Workspace Items */}
+        <div className="lg:col-span-5 flex flex-col gap-5">
+          {/* Card 2: Interactive Sample Demos */}
+          <div className="rounded-[20px] nx-card p-5 sm:p-6 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                  Instant Sample Demos
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                  One-click generated files ready to edit, read, or inspect
+                </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-cyan-400 transition-colors shrink-0" />
-            </button>
-          ))}
+              <Sparkles className="w-4 h-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
+            </div>
+
+            <SampleDemoBar layout="bento" onSelectDemo={onSelectSampleDemo} />
+          </div>
+
+          {/* Card 3: Recent Workspace Items */}
+          <div className="flex-1 rounded-[20px] nx-card p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
+                  Recent Workspace
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                  Local IndexedDB books, study decks &amp; recent tools
+                </p>
+              </div>
+              <Clock className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" aria-hidden="true" />
+            </div>
+
+            {!hasRecentItems ? (
+              <div className="flex-1 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-5 flex flex-col items-start justify-center gap-3">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  No local files or sessions recorded yet. Open a studio or load a sample book to pin quick-resume entries here.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTool('annotate')}
+                  className="nx-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer"
+                >
+                  <PenTool className="w-3.5 h-3.5" />
+                  Launch Acrobat PDF Studio
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {recentBooks.map((book) => (
+                  <button
+                    key={book.id}
+                    type="button"
+                    onClick={() => onOpenBookInReader(book.id)}
+                    className="w-full text-left rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] p-3 flex items-center justify-between gap-3 nx-pressable cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center shrink-0">
+                        <BookOpen className="w-4 h-4 text-[var(--accent-primary)]" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                          {book.title}
+                        </div>
+                        <div className="text-[11px] text-[var(--text-secondary)] font-mono tabular-nums truncate">
+                          {book.format.toUpperCase()} · {formatBytes(book.sizeBytes)} ·{' '}
+                          {book.progress ?? 0}% read
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-medium text-[var(--accent-primary)] shrink-0">
+                      Resume
+                    </span>
+                  </button>
+                ))}
+
+                {recentDecks.map((deck) => (
+                  <button
+                    key={deck.id}
+                    type="button"
+                    onClick={() => onNavigateTool('ai-study')}
+                    className="w-full text-left rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] p-3 flex items-center justify-between gap-3 nx-pressable cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft-alt)] border border-[var(--accent-border)] flex items-center justify-center shrink-0">
+                        <GraduationCap className="w-4 h-4 text-[var(--accent-secondary)]" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                          {deck.title}
+                        </div>
+                        <div className="text-[11px] text-[var(--text-secondary)] font-mono tabular-nums truncate">
+                          Study Deck · {deck.cards.length} cards
+                        </div>
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-medium text-[var(--accent-secondary)] shrink-0">
+                      Study
+                    </span>
+                  </button>
+                ))}
+
+                {recentActions.slice(0, 3).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onNavigateTool(item.workspaceId)}
+                    className="w-full text-left rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] p-3 flex items-center justify-between gap-3 nx-pressable cursor-pointer"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-8 h-8 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0">
+                        <Clock className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                          {item.title}
+                        </div>
+                        <div className="text-[11px] text-[var(--text-secondary)] font-mono tabular-nums truncate">
+                          {item.subtitle}
+                          {typeof item.fileSizeBytes === 'number'
+                            ? ` · ${formatBytes(item.fileSizeBytes)}`
+                            : ''}{' '}
+                          · {formatRelativeTime(item.updatedAt)}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Permanent Legal & Regulatory Compliance Footer (DDG / DSGVO / JMStV / EU AI Act) */}
       <footer
-        className="rounded-2xl bg-[#0B101D] border border-slate-800/90 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-300"
+        className="rounded-[20px] nx-card px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[var(--text-secondary)]"
         aria-label="Home legal footer"
       >
         <div className="flex items-center gap-2.5">
-          <Scale className="w-4 h-4 text-cyan-400 shrink-0" aria-hidden="true" />
+          <Scale className="w-4 h-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
           <span>
-            <strong className="text-slate-100 font-semibold">NexusPDF Command Center</strong>
-            <span className="text-slate-400"> · Langenfeld, Germany · § 5 DDG · DSGVO · 18+ AI Policy</span>
+            <strong className="text-[var(--text-primary)] font-semibold">
+              NexusPDF Command Center
+            </strong>
+            <span className="text-[var(--text-secondary)]">
+              {' '}
+              · Langenfeld, Germany · § 5 DDG · DSGVO · 18+ AI Policy
+            </span>
           </span>
         </div>
 
@@ -845,21 +1099,21 @@ export const SmartDropHome: React.FC<SmartDropHomeProps> = ({
           <button
             type="button"
             onClick={() => openLegalModal('impressum')}
-            className="px-2.5 py-1 rounded-lg border border-slate-700/80 bg-[#111827] hover:border-cyan-500/50 text-slate-200 hover:text-cyan-200 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-[var(--text-primary)] nx-pressable cursor-pointer whitespace-nowrap"
           >
             Impressum (§ 5 DDG)
           </button>
           <button
             type="button"
             onClick={() => openLegalModal('privacy')}
-            className="px-2.5 py-1 rounded-lg border border-slate-700/80 bg-[#111827] hover:border-emerald-500/50 text-slate-200 hover:text-emerald-200 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-[var(--text-primary)] nx-pressable cursor-pointer whitespace-nowrap"
           >
             Datenschutz (Privacy)
           </button>
           <button
             type="button"
             onClick={() => openLegalModal('agb')}
-            className="px-2.5 py-1 rounded-lg border border-slate-700/80 bg-[#111827] hover:border-cyan-500/50 text-slate-200 hover:text-cyan-200 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-[var(--text-primary)] nx-pressable cursor-pointer whitespace-nowrap"
           >
             AGB (Terms · 18+)
           </button>
@@ -878,17 +1132,19 @@ const SmartActionCard: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className="group text-left rounded-xl bg-[#090D16] hover:bg-slate-900/90 border border-slate-800 hover:border-cyan-400/60 p-4 flex flex-col justify-between gap-3 transition-all"
+    className="group text-left rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] p-4 flex flex-col justify-between gap-3 nx-pressable cursor-pointer"
   >
     <div className="flex items-center justify-between gap-2">
-      <div className="w-8 h-8 rounded-lg bg-[#111827] border border-slate-800 flex items-center justify-center">
+      <div className="w-8 h-8 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)] flex items-center justify-center">
         {icon}
       </div>
-      <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-cyan-400 transition-colors" />
+      <ArrowRight className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors" />
     </div>
     <div>
-      <div className="text-sm font-semibold text-slate-100">{title}</div>
-      <div className="text-xs text-slate-400 mt-1 leading-relaxed">{description}</div>
+      <div className="text-sm font-semibold text-[var(--text-primary)]">{title}</div>
+      <div className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
+        {description}
+      </div>
     </div>
   </button>
 );

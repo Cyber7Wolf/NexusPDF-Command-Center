@@ -136,10 +136,10 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
     <div className="px-5 lg:px-8 py-6 max-w-[1440px] w-full mx-auto space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-slate-50">
-            OCR Text & Searchable PDF Extractor
+          <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+            OCR Text &amp; Searchable PDF Extractor
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Client-side Tesseract.js OCR running in a cached Web Worker with live page progress.
           </p>
         </div>
@@ -149,7 +149,7 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
             value={lang}
             onChange={(e) => setLang(e.target.value)}
             aria-label="OCR Language"
-            className="px-3 py-2 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-200"
+            className="px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
           >
             <option value="eng">English (eng)</option>
             <option value="deu">German (deu)</option>
@@ -161,7 +161,7 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
             type="button"
             disabled={isRunning}
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold disabled:opacity-45 disabled:cursor-not-allowed"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload Scanned PDF / Images
@@ -192,37 +192,40 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
           }
         }}
         onClick={() => !isRunning && fileInputRef.current?.click()}
-        className={`cursor-pointer rounded-2xl border-2 border-dashed transition-colors ${
+        className={`cursor-pointer rounded-[20px] border-2 border-dashed nx-ease ${
           results.length === 0 ? 'py-14 px-6' : 'py-5 px-6'
-        } border-slate-700/80 bg-[#111827]/75 hover:border-emerald-500/50 text-center`}
+        } border-[var(--border-strong)] bg-[var(--bg-surface)]/75 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] text-center`}
       >
-        <ScanText className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
-        <p className="text-sm font-semibold text-slate-100">
+        <ScanText className="w-8 h-8 text-[var(--accent-primary)] mx-auto mb-2" />
+        <p className="text-sm font-semibold text-[var(--text-primary)]">
           {stagedFiles.length > 0
             ? `Loaded: ${stagedFiles.map((f) => f.name).join(', ')}`
             : 'Drop scanned PDFs or PNG/JPG images to run client-side OCR'}
         </p>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[var(--text-secondary)] mt-1">
           Export extracted text to .txt, .docx, or a multi-page Searchable PDF
         </p>
       </div>
 
       {/* Live Progress Bar */}
       {isRunning && (
-        <div className="rounded-2xl bg-[#111827] border border-cyan-500/40 p-5 space-y-3">
+        <div className="rounded-[20px] nx-card border-[var(--accent-border)] p-5 space-y-3">
           <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 text-cyan-300 font-medium">
+            <div className="flex items-center gap-2 text-[var(--accent-primary)] font-medium">
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>{progress.status}</span>
             </div>
-            <div className="font-mono tabular-nums text-slate-300">
+            <div className="font-mono tabular-nums text-[var(--text-secondary)]">
               Page {progress.currentPage} of {progress.totalPages} · {progress.percent}%
             </div>
           </div>
-          <div className="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+          <div className="h-2 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-200"
-              style={{ width: `${progress.percent}%` }}
+              className="h-full transition-all duration-200"
+              style={{
+                width: `${progress.percent}%`,
+                background: 'var(--accent-gradient)',
+              }}
             />
           </div>
         </div>
@@ -231,11 +234,14 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
       {/* Results & Export Actions */}
       {results.length > 0 && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#111827] border border-slate-800 p-4">
-            <div className="text-xs text-slate-300 tabular-nums">
-              Recognized <span className="font-semibold text-slate-100">{results.length}</span>{' '}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] nx-card p-4">
+            <div className="text-xs text-[var(--text-secondary)] tabular-nums">
+              Recognized{' '}
+              <span className="font-semibold text-[var(--text-primary)]">
+                {results.length}
+              </span>{' '}
               page(s) · Average confidence{' '}
-              <span className="font-mono text-emerald-300">
+              <span className="font-mono font-semibold text-[var(--accent-primary)]">
                 {Math.round(
                   results.reduce((s, r) => s + r.confidence, 0) / results.length
                 )}
@@ -251,12 +257,12 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
                   setCopiedAll(true);
                   setTimeout(() => setCopiedAll(false), 1800);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-[#090D16] text-xs font-medium text-slate-200 hover:border-cyan-500/50"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-border)] nx-pressable"
               >
                 {copiedAll ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                 )}
                 {copiedAll ? 'Copied' : 'Copy Text'}
               </button>
@@ -264,25 +270,25 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleDownloadTxt}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-700 bg-[#090D16] hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
               >
-                <FileText className="w-3.5 h-3.5 text-cyan-400" />
+                <FileText className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 Download .TXT
               </button>
 
               <button
                 type="button"
                 onClick={handleDownloadDocx}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-700 bg-[#090D16] hover:border-emerald-500/50 text-xs font-medium text-slate-200"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
               >
-                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <Download className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
                 Download .DOCX
               </button>
 
               <button
                 type="button"
                 onClick={handleDownloadSearchablePdf}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Searchable PDF
@@ -294,9 +300,9 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
             {results.map((page) => (
               <div
                 key={page.pageNumber}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-2xl bg-[#111827] border border-slate-800 p-4"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-4 rounded-[20px] nx-card p-4"
               >
-                <div className="lg:col-span-4 rounded-xl bg-[#090D16] border border-slate-800 p-2 flex items-center justify-center">
+                <div className="lg:col-span-4 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-2 flex items-center justify-center">
                   <img
                     src={page.imageDataUrl}
                     alt={`Scanned Page ${page.pageNumber}`}
@@ -305,10 +311,10 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
                 </div>
                 <div className="lg:col-span-8 flex flex-col gap-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-cyan-300">
+                    <span className="font-mono font-medium text-[var(--accent-primary)]">
                       Page {page.pageNumber}
                     </span>
-                    <span className="font-mono tabular-nums text-slate-400">
+                    <span className="font-mono tabular-nums text-[var(--text-muted)]">
                       Confidence: {page.confidence}% · {page.words.length} words
                     </span>
                   </div>
@@ -323,7 +329,7 @@ export const OcrExtractWorkspace: React.FC<OcrExtractWorkspaceProps> = ({
                       );
                     }}
                     rows={10}
-                    className="flex-1 w-full rounded-xl bg-[#090D16] border border-slate-800 p-3 font-mono text-xs text-slate-200 leading-relaxed focus:outline-none focus:border-emerald-400"
+                    className="flex-1 w-full rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3 font-mono text-xs text-[var(--text-primary)] leading-relaxed focus:outline-none focus:border-[var(--accent-primary)]"
                   />
                 </div>
               </div>

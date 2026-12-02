@@ -220,17 +220,17 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-xl font-semibold text-slate-50">
+              <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 DOCX / Markdown / TXT to PDF
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Parses Word .docx via Mammoth.js or Markdown/TXT into a clean live preview and multi-page PDF.
               </p>
             </div>
             <button
               type="button"
               onClick={() => docxInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
             >
               <Upload className="w-3.5 h-3.5" />
               Upload .docx / .md / .txt
@@ -250,8 +250,8 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <div className="lg:col-span-6 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-300">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-medium text-[var(--text-secondary)]">
                   Source Content (Editable)
                 </span>
                 <input
@@ -259,7 +259,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                   value={docTitle}
                   onChange={(e) => setDocTitle(e.target.value)}
                   placeholder="Document title"
-                  className="px-3 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-100"
+                  className="px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
               <div
@@ -274,7 +274,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                   value={docMarkdown}
                   onChange={(e) => setDocMarkdown(e.target.value)}
                   rows={19}
-                  className="w-full rounded-2xl bg-[#111827] border border-slate-800 p-4 font-mono text-xs text-slate-100 leading-relaxed focus:outline-none focus:border-cyan-500/60"
+                  className="w-full rounded-[20px] nx-card p-4 font-mono text-xs text-[var(--text-primary)] leading-relaxed focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
             </div>
@@ -282,18 +282,18 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
             <div className="lg:col-span-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-slate-300">
+                  <span className="text-xs font-medium text-[var(--text-secondary)]">
                     Live Formatted Preview
                   </span>
                   {docSanitizedHtml && (
-                    <div className="inline-flex p-0.5 rounded-lg bg-[#111827] border border-slate-800 text-[11px]">
+                    <div className="inline-flex p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px]">
                       <button
                         type="button"
                         onClick={() => setDocPreviewMode('html')}
-                        className={`px-2 py-0.5 rounded ${
+                        className={`px-2 py-0.5 rounded-lg ${
                           docPreviewMode === 'html'
-                            ? 'bg-cyan-500/20 text-cyan-300'
-                            : 'text-slate-400 hover:text-slate-200'
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         Sanitized DOCX
@@ -301,10 +301,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={() => setDocPreviewMode('markdown')}
-                        className={`px-2 py-0.5 rounded ${
+                        className={`px-2 py-0.5 rounded-lg ${
                           docPreviewMode === 'markdown'
-                            ? 'bg-cyan-500/20 text-cyan-300'
-                            : 'text-slate-400 hover:text-slate-200'
+                            ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         Markdown
@@ -318,7 +318,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     onChange={(e) =>
                       setDocPageSize(e.target.value as 'a4' | 'letter')
                     }
-                    className="px-2.5 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-xs text-slate-200"
+                    className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                   >
                     <option value="a4">A4</option>
                     <option value="letter">US Letter</option>
@@ -326,7 +326,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                   <select
                     value={docFontSize}
                     onChange={(e) => setDocFontSize(parseInt(e.target.value, 10))}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#111827] border border-slate-700 text-xs font-mono text-slate-200"
+                    className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                   >
                     {[10, 11, 12, 13].map((sz) => (
                       <option key={sz} value={sz}>
@@ -361,7 +361,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                         setIsBusy(false);
                       }
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Export PDF
@@ -369,7 +369,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white text-slate-900 p-6 sm:p-8 shadow-xl max-h-[500px] overflow-y-auto space-y-2.5">
+              <div className="rounded-[20px] bg-white text-slate-900 p-6 sm:p-8 shadow-xl max-h-[500px] overflow-y-auto space-y-2.5 border border-[var(--border-hairline)]">
                 {docTitle && (
                   <h2 className="text-lg font-bold border-b border-slate-200 pb-2">
                     {docTitle}
@@ -427,10 +427,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-xl font-semibold text-slate-50">
+              <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 PDF to Word (.docx)
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Extracts text line-by-line via pdfjs-dist and builds an editable .docx file using the docx library.
               </p>
             </div>
@@ -438,9 +438,9 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => pdfToDocxInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-[#111827] hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
               >
-                <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                <Upload className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 Select PDF
               </button>
               <button
@@ -473,7 +473,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     setIsBusy(false);
                   }
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download .DOCX
@@ -501,13 +501,13 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                 if (f) handlePdfToDocxUpload(f);
               }}
               onClick={() => pdfToDocxInputRef.current?.click()}
-              className="cursor-pointer rounded-2xl border-2 border-dashed border-slate-700/80 bg-[#111827]/70 hover:border-cyan-500/50 py-16 px-6 text-center space-y-2"
+              className="cursor-pointer rounded-[20px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/70 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] py-16 px-6 text-center space-y-2 nx-ease"
             >
-              <FileText className="w-8 h-8 text-emerald-400 mx-auto" />
-              <p className="text-sm font-semibold text-slate-100">
+              <FileText className="w-8 h-8 text-[var(--accent-primary)] mx-auto" />
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
                 Drop a PDF here to extract text and convert to .DOCX
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Preview extracted page text before downloading the Word document
               </p>
             </div>
@@ -516,15 +516,15 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
               {extractedPages.map((pg) => (
                 <div
                   key={pg.pageNumber}
-                  className="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-2"
+                  className="rounded-[20px] nx-card p-5 space-y-2"
                 >
-                  <div className="text-xs font-mono text-cyan-400">
+                  <div className="text-xs font-mono font-medium text-[var(--accent-primary)]">
                     Page {pg.pageNumber} · {pg.lines.length} lines
                   </div>
-                  <div className="text-xs text-slate-200 leading-relaxed space-y-1 max-h-56 overflow-y-auto">
+                  <div className="text-xs text-[var(--text-primary)] leading-relaxed space-y-1 max-h-56 overflow-y-auto">
                     {pg.lines.length === 0 ? (
-                      <span className="text-slate-500">
-                        (No selectable text detected on this page — try OCR & Extract for scanned PDFs.)
+                      <span className="text-[var(--text-muted)]">
+                        (No selectable text detected on this page — try OCR &amp; Extract for scanned PDFs.)
                       </span>
                     ) : (
                       pg.lines.map((line, lIdx) => <p key={lIdx}>{line}</p>)
@@ -542,10 +542,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-xl font-semibold text-slate-50">
+              <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 Excel (XLSX) / CSV to PDF
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Parses workbooks locally with SheetJS, lets you choose any sheet, preview rows, and export a styled table PDF.
               </p>
             </div>
@@ -553,9 +553,9 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => xlsxInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-[#111827] hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
               >
-                <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                <Upload className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 Upload .XLSX / .CSV
               </button>
               <button
@@ -587,7 +587,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     setIsBusy(false);
                   }
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
               >
                 <Download className="w-3.5 h-3.5" />
                 Export Table PDF
@@ -615,13 +615,13 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                 if (f) handleSpreadsheetUpload(f);
               }}
               onClick={() => xlsxInputRef.current?.click()}
-              className="cursor-pointer rounded-2xl border-2 border-dashed border-slate-700/80 bg-[#111827]/70 hover:border-emerald-500/50 py-16 px-6 text-center space-y-2"
+              className="cursor-pointer rounded-[20px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/70 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] py-16 px-6 text-center space-y-2 nx-ease"
             >
-              <FileSpreadsheet className="w-8 h-8 text-emerald-400 mx-auto" />
-              <p className="text-sm font-semibold text-slate-100">
+              <FileSpreadsheet className="w-8 h-8 text-[var(--accent-primary)] mx-auto" />
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
                 Drop an Excel (.xlsx / .xls) or .CSV spreadsheet here
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Pick sheets, inspect table rows, and export a formatted landscape or portrait PDF
               </p>
             </div>
@@ -634,10 +634,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                       key={name}
                       type="button"
                       onClick={() => setSelectedSheet(name)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-medium border nx-ease ${
                         selectedSheet === name
-                          ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                          : 'border-slate-800 bg-[#111827] text-slate-400 hover:text-slate-200'
+                          ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {name}
@@ -645,16 +645,16 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                   ))}
                 </div>
 
-                <div className="inline-flex p-0.5 rounded-lg bg-[#111827] border border-slate-800 text-xs">
+                <div className="inline-flex p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs">
                   {(['landscape', 'portrait'] as const).map((ori) => (
                     <button
                       key={ori}
                       type="button"
                       onClick={() => setSheetOrientation(ori)}
-                      className={`px-3 py-1 rounded capitalize ${
+                      className={`px-3 py-1 rounded-lg capitalize nx-ease ${
                         sheetOrientation === ori
-                          ? 'bg-cyan-500/20 text-cyan-300'
-                          : 'text-slate-400'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                          : 'text-[var(--text-secondary)]'
                       }`}
                     >
                       {ori}
@@ -663,7 +663,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-800 bg-[#111827] overflow-auto max-h-[520px]">
+              <div className="rounded-[20px] nx-card overflow-auto max-h-[520px]">
                 <table className="w-full text-left border-collapse text-xs">
                   <tbody>
                     {(spreadsheet.sheets[selectedSheet] || []).slice(0, 200).map((row, rIdx) => (
@@ -671,14 +671,14 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                         key={rIdx}
                         className={
                           rIdx === 0
-                            ? 'bg-slate-900 font-semibold text-cyan-200 border-b border-slate-700'
-                            : 'border-b border-slate-800/70 hover:bg-slate-800/35'
+                            ? 'bg-[var(--bg-subtle)] font-semibold text-[var(--accent-primary)] border-b border-[var(--border-strong)]'
+                            : 'border-b border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)]/60'
                         }
                       >
                         {row.map((cell, cIdx) => (
                           <td
                             key={cIdx}
-                            className="px-3.5 py-2 font-mono tabular-nums whitespace-nowrap text-slate-200"
+                            className="px-3.5 py-2 font-mono tabular-nums whitespace-nowrap text-[var(--text-primary)]"
                           >
                             {cell}
                           </td>
@@ -698,15 +698,15 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-xl font-semibold text-slate-50">
+              <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 PDF to PNG / JPG Exporter
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Render every PDF page via pdfjs-dist canvas into lossless PNG or compact JPG images.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex p-0.5 rounded-lg bg-[#111827] border border-slate-800 text-xs">
+              <div className="inline-flex p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs">
                 {(['png', 'jpg'] as const).map((fmt) => (
                   <button
                     key={fmt}
@@ -723,17 +723,17 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                         setRasterPages(rendered);
                       }
                     }}
-                    className={`px-3 py-1 rounded uppercase ${
+                    className={`px-3 py-1 rounded-lg uppercase nx-ease ${
                       rasterFormat === fmt
-                        ? 'bg-cyan-500/20 text-cyan-300'
-                        : 'text-slate-400'
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                        : 'text-[var(--text-secondary)]'
                     }`}
                   >
                     {fmt}
                   </button>
                 ))}
               </div>
-              <div className="inline-flex p-0.5 rounded-lg bg-[#111827] border border-slate-800 text-xs font-mono">
+              <div className="inline-flex p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-mono">
                 {([1, 2, 3] as const).map((sc) => (
                   <button
                     key={sc}
@@ -750,10 +750,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                         setRasterPages(rendered);
                       }
                     }}
-                    className={`px-2.5 py-1 rounded ${
+                    className={`px-2.5 py-1 rounded-lg nx-ease ${
                       rasterScale === sc
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'text-slate-400'
+                        ? 'bg-[var(--accent-soft-alt)] text-[var(--accent-secondary)] font-medium'
+                        : 'text-[var(--text-secondary)]'
                     }`}
                   >
                     {sc}x
@@ -763,7 +763,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => rasterInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
               >
                 <Upload className="w-3.5 h-3.5" />
                 Select PDF
@@ -791,17 +791,17 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                 if (f) handleRasterPdfUpload(f);
               }}
               onClick={() => rasterInputRef.current?.click()}
-              className="cursor-pointer rounded-2xl border-2 border-dashed border-slate-700/80 bg-[#111827]/70 hover:border-cyan-500/50 py-16 px-6 text-center space-y-2"
+              className="cursor-pointer rounded-[20px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/70 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] py-16 px-6 text-center space-y-2 nx-ease"
             >
-              <ImageIcon className="w-8 h-8 text-cyan-400 mx-auto" />
-              <p className="text-sm font-semibold text-slate-100">
+              <ImageIcon className="w-8 h-8 text-[var(--accent-primary)] mx-auto" />
+              <p className="text-sm font-semibold text-[var(--text-primary)]">
                 Drop a PDF here to render pages as PNG or JPG
               </p>
             </div>
           ) : (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs text-slate-400 tabular-nums">
+                <span className="text-xs text-[var(--text-secondary)] tabular-nums">
                   {rasterPages.length} {rasterFormat.toUpperCase()} image(s) rendered
                 </span>
                 <button
@@ -817,7 +817,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     );
                     onNotify('success', 'Downloaded all rendered pages as ZIP.');
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Download All ({rasterFormat.toUpperCase()} ZIP)
@@ -828,16 +828,16 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                 {rasterPages.map((pg) => (
                   <div
                     key={pg.pageNumber}
-                    className="rounded-xl bg-[#111827] border border-slate-800 p-2.5 flex flex-col gap-2"
+                    className="rounded-[20px] nx-card p-2.5 flex flex-col gap-2"
                   >
-                    <div className="aspect-[3/4] rounded-lg bg-[#090D16] border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+                    <div className="aspect-[3/4] rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] overflow-hidden flex items-center justify-center p-1">
                       <img
                         src={pg.dataUrl}
                         alt={pg.fileName}
                         className="max-w-full max-h-full object-contain"
                       />
                     </div>
-                    <div className="flex justify-between text-[11px] font-mono tabular-nums text-slate-400">
+                    <div className="flex justify-between text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                       <span>p.{pg.pageNumber}</span>
                       <span>
                         {pg.width}×{pg.height}
@@ -846,7 +846,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={() => triggerDownload(pg.blob, pg.fileName)}
-                      className="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-xs font-medium text-slate-200 transition-colors"
+                      className="w-full py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] hover:text-[var(--accent-primary)] text-xs font-medium text-[var(--text-primary)] nx-ease"
                     >
                       Download {rasterFormat.toUpperCase()}
                     </button>
@@ -863,17 +863,17 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-xl font-semibold text-slate-50">
+              <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 Images to PDF
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Combine PNG, JPG, and WEBP images into a single formatted PDF document.
               </p>
             </div>
             <button
               type="button"
               onClick={() => imagesInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
             >
               <Upload className="w-3.5 h-3.5" />
               Add Images
@@ -902,10 +902,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                   }
                 }}
                 onClick={() => imagesInputRef.current?.click()}
-                className="cursor-pointer rounded-2xl border-2 border-dashed border-slate-700/80 bg-[#111827]/70 hover:border-cyan-500/50 py-10 px-6 text-center"
+                className="cursor-pointer rounded-[20px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/70 hover:border-[var(--accent-border)] hover:bg-[var(--accent-soft)] py-10 px-6 text-center nx-ease"
               >
-                <ImageIcon className="w-7 h-7 text-emerald-400 mx-auto mb-2" />
-                <p className="text-sm font-medium text-slate-100">
+                <ImageIcon className="w-7 h-7 text-[var(--accent-primary)] mx-auto mb-2" />
+                <p className="text-sm font-medium text-[var(--text-primary)]">
                   Drop PNG, JPG, or WEBP images here
                 </p>
               </div>
@@ -915,9 +915,9 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                   {imageItems.map((item, idx) => (
                     <div
                       key={item.id}
-                      className="rounded-xl bg-[#111827] border border-slate-800 p-2.5 flex flex-col gap-2"
+                      className="rounded-[20px] nx-card p-2.5 flex flex-col gap-2"
                     >
-                      <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                      <div className="flex items-center justify-between text-xs font-mono text-[var(--text-muted)]">
                         <span>#{idx + 1}</span>
                         <div className="flex items-center gap-1">
                           <button
@@ -931,7 +931,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                                 return cp;
                               })
                             }
-                            className="p-0.5 hover:text-slate-100 disabled:opacity-25"
+                            className="p-0.5 hover:text-[var(--text-primary)] disabled:opacity-25"
                             aria-label="Move earlier"
                           >
                             <ArrowUp className="w-3 h-3" />
@@ -947,7 +947,7 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                                 return cp;
                               })
                             }
-                            className="p-0.5 hover:text-slate-100 disabled:opacity-25"
+                            className="p-0.5 hover:text-[var(--text-primary)] disabled:opacity-25"
                             aria-label="Move later"
                           >
                             <ArrowDown className="w-3 h-3" />
@@ -959,21 +959,21 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                                 prev.filter((x) => x.id !== item.id)
                               )
                             }
-                            className="p-0.5 hover:text-rose-400"
+                            className="p-0.5 hover:text-rose-500"
                             aria-label="Remove image"
                           >
                             <Trash2 className="w-3 h-3" />
                           </button>
                         </div>
                       </div>
-                      <div className="aspect-square rounded-lg bg-[#090D16] border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+                      <div className="aspect-square rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] overflow-hidden flex items-center justify-center p-1">
                         <img
                           src={item.previewUrl}
                           alt={item.file.name}
                           className="max-w-full max-h-full object-contain"
                         />
                       </div>
-                      <div className="text-[11px] text-slate-300 truncate">
+                      <div className="text-[11px] text-[var(--text-secondary)] truncate">
                         {item.file.name} · {formatBytes(item.file.size)}
                       </div>
                     </div>
@@ -982,8 +982,8 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
               )}
             </div>
 
-            <aside className="lg:col-span-4 rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
-              <h2 className="font-display text-sm font-semibold text-slate-100">
+            <aside className="lg:col-span-4 rounded-[20px] nx-card p-5 space-y-4">
+              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                 Page Settings
               </h2>
               <div className="grid grid-cols-3 gap-1.5 text-xs">
@@ -992,10 +992,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     key={sz}
                     type="button"
                     onClick={() => setImgOptions((o) => ({ ...o, pageSize: sz }))}
-                    className={`py-2 rounded-lg border capitalize ${
+                    className={`py-2 rounded-xl border capitalize nx-ease ${
                       imgOptions.pageSize === sz
-                        ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                        : 'border-slate-800 bg-[#090D16] text-slate-400'
+                        ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                     }`}
                   >
                     {sz}
@@ -1023,10 +1023,10 @@ export const OfficeConvertWorkspace: React.FC<OfficeConvertWorkspaceProps> = ({
                     setIsBusy(false);
                   }
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
               >
                 <Download className="w-4 h-4" />
-                Combine & Download PDF ({imageItems.length})
+                Combine &amp; Download PDF ({imageItems.length})
               </button>
             </aside>
           </div>

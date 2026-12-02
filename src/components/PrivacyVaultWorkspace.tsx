@@ -374,21 +374,21 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
   const pageRedactions = redactions.filter((r) => r.pageNumber === redactPage);
 
   return (
-    <div className="flex flex-col min-h-full bg-[#090D16]">
+    <div className="flex flex-col min-h-full bg-[var(--bg-canvas)]">
       {/* Header */}
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 bg-[#080d18]/90 backdrop-blur-md border-b border-slate-800/80">
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 nx-glass border-b border-[var(--border-hairline)]">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-medium text-slate-200 whitespace-nowrap"
+            className="lg:hidden px-2.5 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap"
           >
             Menu
           </button>
-          <h1 className="font-display text-base sm:text-lg font-semibold text-slate-50 truncate">
-            Privacy, Redaction & Compression Vault
+          <h1 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] truncate">
+            Privacy, Redaction &amp; Compression Vault
           </h1>
-          <div className="hidden md:flex items-center gap-2 text-xs text-slate-400 whitespace-nowrap">
+          <div className="hidden md:flex items-center gap-2 text-xs text-[var(--text-muted)] whitespace-nowrap">
             <span aria-hidden="true">·</span>
             <span>Zero-Upload Security</span>
             <span aria-hidden="true">·</span>
@@ -400,7 +400,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
       <div className="flex-1 px-5 lg:px-7 py-5 space-y-5 max-w-[1440px] w-full mx-auto">
         {/* Segmented Vault Tools */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-900/90 border border-slate-800 overflow-x-auto max-w-full">
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] overflow-x-auto max-w-full">
             {[
               { id: 'redact' as VaultTab, label: 'Black-Box Redaction', icon: ShieldAlert },
               { id: 'metadata' as VaultTab, label: 'Strip Metadata', icon: FileX2 },
@@ -418,10 +418,10 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                     setErrorMsg(null);
                     setStatusMsg(null);
                   }}
-                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium nx-ease whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-slate-800 text-emerald-300 border border-emerald-500/35'
-                      : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-transparent'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -433,10 +433,10 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
 
           {(statusMsg || errorMsg) && (
             <div
-              className={`px-3.5 py-2 rounded-lg text-xs font-medium border ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium border ${
                 errorMsg
-                  ? 'bg-rose-950/40 border-rose-500/40 text-rose-200'
-                  : 'bg-emerald-950/30 border-emerald-500/35 text-emerald-200'
+                  ? 'bg-rose-500/12 border-rose-500/35 text-rose-500'
+                  : 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
               }`}
             >
               {errorMsg || statusMsg}
@@ -449,13 +449,13 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
             <div className="xl:col-span-8 space-y-4">
               {!redactPdfBytes ? (
-                <div className="rounded-2xl border-2 border-dashed border-slate-700/80 bg-slate-900/45 py-16 px-6 text-center space-y-4">
-                  <ShieldAlert className="w-9 h-9 text-rose-400 mx-auto" />
+                <div className="rounded-[20px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)]/70 py-16 px-6 text-center space-y-4">
+                  <ShieldAlert className="w-9 h-9 text-rose-500 mx-auto" />
                   <div className="space-y-1">
-                    <h2 className="font-display text-base font-semibold text-slate-100">
+                    <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                       Permanent Pixel-Flattened Redaction
                     </h2>
-                    <p className="text-xs text-slate-400 max-w-md mx-auto">
+                    <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto">
                       Draw solid black boxes over sensitive text or numbers. Exporting rasterizes and flattens every page so redacted text cannot be copied or recovered.
                     </p>
                   </div>
@@ -463,7 +463,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                     <button
                       type="button"
                       onClick={() => redactInputRef.current?.click()}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                     >
                       <Upload className="w-3.5 h-3.5" />
                       Select PDF to Redact
@@ -471,17 +471,17 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                     <button
                       type="button"
                       onClick={handleLoadSampleConfidentialPdf}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                       Load Sample Confidential PDF
                     </button>
                   </div>
                 </div>
               ) : (
                 <>
-                  <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800">
-                    <span className="text-xs text-slate-300">
+                  <div className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-[20px] nx-card">
+                    <span className="text-xs text-[var(--text-secondary)]">
                       Click and drag on the document to draw permanent black-box redactions.
                     </span>
                     <div className="flex items-center gap-2">
@@ -489,19 +489,19 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                         type="button"
                         disabled={redactPage <= 1}
                         onClick={() => setRedactPage((p) => Math.max(1, p - 1))}
-                        className="p-1.5 rounded bg-slate-950 border border-slate-800 text-slate-300 disabled:opacity-35"
+                        className="p-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] disabled:opacity-35"
                         aria-label="Previous page"
                       >
                         <ChevronLeft className="w-3.5 h-3.5" />
                       </button>
-                      <span className="text-xs font-mono tabular-nums text-slate-200">
+                      <span className="text-xs font-mono tabular-nums text-[var(--text-primary)]">
                         {redactPage} / {redactNumPages}
                       </span>
                       <button
                         type="button"
                         disabled={redactPage >= redactNumPages}
                         onClick={() => setRedactPage((p) => Math.min(redactNumPages, p + 1))}
-                        className="p-1.5 rounded bg-slate-950 border border-slate-800 text-slate-300 disabled:opacity-35"
+                        className="p-1.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] disabled:opacity-35"
                         aria-label="Next page"
                       >
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -509,7 +509,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                     </div>
                   </div>
 
-                  <div className="overflow-auto rounded-2xl border border-slate-800 bg-[#060a14] p-4 flex justify-center">
+                  <div className="overflow-auto rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 flex justify-center">
                     <div className="relative inline-block shadow-2xl select-none">
                       <canvas ref={redactCanvasRef} className="block bg-white rounded-sm" />
                       <div
@@ -603,24 +603,24 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
               />
             </div>
 
-            <aside className="xl:col-span-4 rounded-2xl bg-slate-900/75 border border-slate-800 p-5 space-y-4">
-              <h2 className="font-display text-sm font-semibold text-slate-100">
+            <aside className="xl:col-span-4 rounded-[20px] nx-card p-5 space-y-4">
+              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                 Redaction Queue ({redactions.length})
               </h2>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Flattening converts every page into rasterized images with burned-in black boxes and zero metadata, guaranteeing redacted text is permanently destroyed.
               </p>
 
               <div className="space-y-2 max-h-56 overflow-y-auto">
                 {redactions.length === 0 ? (
-                  <p className="text-xs text-slate-500">No redaction regions drawn yet.</p>
+                  <p className="text-xs text-[var(--text-muted)]">No redaction regions drawn yet.</p>
                 ) : (
                   redactions.map((box, idx) => (
                     <div
                       key={box.id}
-                      className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs"
+                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs"
                     >
-                      <span className="font-mono tabular-nums text-slate-300">
+                      <span className="font-mono tabular-nums text-[var(--text-primary)]">
                         Box #{idx + 1} · Page {box.pageNumber}
                       </span>
                       <button
@@ -628,7 +628,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                         onClick={() =>
                           setRedactions((prev) => prev.filter((r) => r.id !== box.id))
                         }
-                        className="text-slate-500 hover:text-rose-400"
+                        className="text-[var(--text-muted)] hover:text-rose-500"
                         aria-label="Delete redaction"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -640,13 +640,13 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
 
               {redactProgress && (
                 <div className="space-y-1.5">
-                  <div className="flex justify-between text-[11px] font-mono text-slate-300 tabular-nums">
+                  <div className="flex justify-between text-[11px] font-mono text-[var(--text-secondary)] tabular-nums">
                     <span>Flattening page pixels...</span>
                     <span>
                       Page {redactProgress.cur} of {redactProgress.total}
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                     <div
                       className="h-full bg-rose-500 transition-all"
                       style={{
@@ -662,7 +662,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                   type="button"
                   disabled={!redactPdfBytes || redactions.length === 0 || isBusy}
                   onClick={handleFlattenRedactions}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold nx-pressable"
                 >
                   <Download className="w-4 h-4" />
                   {isBusy ? 'Flattening Redactions...' : 'Flatten & Download Redacted PDF'}
@@ -671,7 +671,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                   <button
                     type="button"
                     onClick={() => redactInputRef.current?.click()}
-                    className="w-full py-2 rounded-lg border border-slate-700 bg-slate-950/70 text-xs text-slate-300 hover:border-cyan-500/50"
+                    className="w-full py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-border)]"
                   >
                     Choose Different PDF
                   </button>
@@ -684,23 +684,23 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
         {/* TAB B: STRIP ALL PDF METADATA */}
         {tab === 'metadata' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-5 rounded-2xl bg-slate-900/75 border border-slate-800 p-6 space-y-4">
+            <div className="lg:col-span-5 rounded-[20px] nx-card p-6 space-y-4">
               <div className="flex items-center gap-2">
-                <FileX2 className="w-5 h-5 text-cyan-400" />
-                <h2 className="font-display text-base font-semibold text-slate-100">
+                <FileX2 className="w-5 h-5 text-[var(--accent-primary)]" />
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                   PDF Metadata Sanitizer
                 </h2>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Inspect and permanently remove Author, Creator, Producer, Title, Keywords, Creation/Modification timestamps, and hidden XMP XML streams before sharing files.
               </p>
 
               <button
                 type="button"
                 onClick={() => metaInputRef.current?.click()}
-                className="w-full py-8 rounded-xl border-2 border-dashed border-slate-700 hover:border-cyan-500/50 bg-slate-950/60 flex flex-col items-center gap-2 text-xs text-slate-300 transition-colors"
+                className="w-full py-8 rounded-xl border-2 border-dashed border-[var(--border-strong)] hover:border-[var(--accent-border)] bg-[var(--bg-subtle)] flex flex-col items-center gap-2 text-xs text-[var(--text-primary)] nx-ease"
               >
-                <Upload className="w-6 h-6 text-cyan-400" />
+                <Upload className="w-6 h-6 text-[var(--accent-primary)]" />
                 <span>{metaFileName || 'Click to upload a PDF to inspect metadata'}</span>
               </button>
               <input
@@ -719,20 +719,20 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                 type="button"
                 disabled={!metaPdfBytes || isBusy}
                 onClick={handleStripMetadata}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
               >
                 <Download className="w-4 h-4" />
-                Scrub & Download Clean PDF
+                Scrub &amp; Download Clean PDF
               </button>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl bg-slate-900/75 border border-slate-800 overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
-                <h3 className="font-display text-sm font-semibold text-slate-100">
+            <div className="lg:col-span-7 rounded-[20px] nx-card overflow-hidden">
+              <div className="px-5 py-3.5 border-b border-[var(--border-hairline)] flex items-center justify-between">
+                <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                   Embedded Metadata Audit
                 </h3>
                 {strippedInfo && (
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-primary)]">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Sanitized
                   </span>
@@ -740,23 +740,23 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
               </div>
 
               {!metaInfo ? (
-                <div className="p-10 text-center text-xs text-slate-500">
+                <div className="p-10 text-center text-xs text-[var(--text-muted)]">
                   Upload a PDF on the left to inspect its embedded Info dictionary and XMP stream.
                 </div>
               ) : (
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-800 bg-slate-950/60 text-slate-400">
+                    <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
                       <th className="px-4 py-2.5 font-medium">Property</th>
                       <th className="px-4 py-2.5 font-medium">Original Value</th>
                       {strippedInfo && (
-                        <th className="px-4 py-2.5 font-medium text-emerald-300">
+                        <th className="px-4 py-2.5 font-medium text-[var(--accent-primary)]">
                           After Stripping
                         </th>
                       )}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/70 font-mono">
+                  <tbody className="divide-y divide-[var(--border-hairline)] font-mono">
                     {(
                       [
                         ['Title', metaInfo.title, strippedInfo?.title],
@@ -778,13 +778,13 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                         ],
                       ] as const
                     ).map(([label, origVal, cleanVal]) => (
-                      <tr key={label} className="hover:bg-slate-800/30">
-                        <td className="px-4 py-2.5 text-slate-400">{label}</td>
-                        <td className="px-4 py-2.5 text-slate-200 break-all">
-                          {origVal || <span className="text-slate-600">—</span>}
+                      <tr key={label} className="hover:bg-[var(--bg-subtle)]/60">
+                        <td className="px-4 py-2.5 text-[var(--text-secondary)]">{label}</td>
+                        <td className="px-4 py-2.5 text-[var(--text-primary)] break-all">
+                          {origVal || <span className="text-[var(--text-muted)]">—</span>}
                         </td>
                         {strippedInfo && (
-                          <td className="px-4 py-2.5 text-emerald-300">
+                          <td className="px-4 py-2.5 text-[var(--accent-primary)]">
                             {cleanVal || 'Cleared'}
                           </td>
                         )}
@@ -800,10 +800,10 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
         {/* TAB C: COMPRESS PDF */}
         {tab === 'compress' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-6 rounded-2xl bg-slate-900/75 border border-slate-800 p-6 space-y-5">
+            <div className="lg:col-span-6 rounded-[20px] nx-card p-6 space-y-5">
               <div className="flex items-center gap-2">
-                <Minimize2 className="w-5 h-5 text-cyan-400" />
-                <h2 className="font-display text-base font-semibold text-slate-100">
+                <Minimize2 className="w-5 h-5 text-[var(--accent-primary)]" />
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                   Client-Side PDF Size Optimizer
                 </h2>
               </div>
@@ -811,9 +811,9 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
               <button
                 type="button"
                 onClick={() => compInputRef.current?.click()}
-                className="w-full py-10 rounded-xl border-2 border-dashed border-slate-700 hover:border-cyan-500/50 bg-slate-950/60 flex flex-col items-center gap-2 text-xs text-slate-300"
+                className="w-full py-10 rounded-xl border-2 border-dashed border-[var(--border-strong)] hover:border-[var(--accent-border)] bg-[var(--bg-subtle)] flex flex-col items-center gap-2 text-xs text-[var(--text-primary)] nx-ease"
               >
-                <Upload className="w-6 h-6 text-cyan-400" />
+                <Upload className="w-6 h-6 text-[var(--accent-primary)]" />
                 <span>
                   {compFileName
                     ? `${compFileName} (${formatBytes(compPdfBytes?.byteLength || 0)})`
@@ -838,9 +838,9 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
 
               <div className="space-y-4">
                 <div>
-                  <div className="flex justify-between text-xs text-slate-300 mb-1.5 tabular-nums">
+                  <div className="flex justify-between text-xs text-[var(--text-secondary)] mb-1.5 tabular-nums">
                     <span>Embedded Image JPEG Quality</span>
-                    <span className="font-mono text-cyan-300">
+                    <span className="font-mono font-semibold text-[var(--accent-primary)]">
                       {Math.round(compQuality * 100)}%
                     </span>
                   </div>
@@ -851,12 +851,12 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                     step={0.05}
                     value={compQuality}
                     onChange={(e) => setCompQuality(parseFloat(e.target.value))}
-                    className="w-full accent-cyan-400"
+                    className="w-full accent-[var(--accent-primary)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1.5">
                     Raster Target Resolution
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -869,10 +869,10 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                         key={opt.scale}
                         type="button"
                         onClick={() => setCompScale(opt.scale)}
-                        className={`py-2 rounded-lg border text-xs font-medium ${
+                        className={`py-2 rounded-xl border text-xs font-medium nx-ease ${
                           compScale === opt.scale
-                            ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                            : 'border-slate-800 bg-slate-950 text-slate-400'
+                            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         {opt.label}
@@ -886,39 +886,39 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                 type="button"
                 disabled={!compPdfBytes || isBusy}
                 onClick={handleRunCompression}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
               >
                 <Minimize2 className="w-4 h-4" />
                 {isBusy ? 'Compressing Pages...' : 'Compress PDF Now'}
               </button>
             </div>
 
-            <div className="lg:col-span-6 rounded-2xl bg-slate-900/75 border border-slate-800 p-6 space-y-4">
-              <h3 className="font-display text-sm font-semibold text-slate-100">
+            <div className="lg:col-span-6 rounded-[20px] nx-card p-6 space-y-4">
+              <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                 Compression Summary
               </h3>
               {!compStats ? (
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   Select a PDF and click Compress PDF Now to re-encode embedded visual pages and optimize object streams locally.
                 </p>
               ) : (
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5">
-                      <div className="text-[11px] text-slate-400">Original Size</div>
-                      <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-200">
+                    <div className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3.5">
+                      <div className="text-[11px] text-[var(--text-muted)]">Original Size</div>
+                      <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-[var(--text-primary)]">
                         {formatBytes(compStats.originalSize)}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5">
-                      <div className="text-[11px] text-slate-400">Compressed</div>
-                      <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-emerald-300">
+                    <div className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3.5">
+                      <div className="text-[11px] text-[var(--text-muted)]">Compressed</div>
+                      <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-[var(--accent-primary)]">
                         {formatBytes(compStats.compressedSize)}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-slate-950 border border-slate-800 p-3.5">
-                      <div className="text-[11px] text-slate-400">Reduction</div>
-                      <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-cyan-300">
+                    <div className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3.5">
+                      <div className="text-[11px] text-[var(--text-muted)]">Reduction</div>
+                      <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-[var(--accent-secondary)]">
                         {Math.round(
                           ((compStats.originalSize - compStats.compressedSize) /
                             Math.max(1, compStats.originalSize)) *
@@ -938,7 +938,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                         'application/pdf'
                       )
                     }
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                   >
                     <Download className="w-4 h-4" />
                     Download Compressed PDF
@@ -951,24 +951,24 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
 
         {/* TAB D: WEB CRYPTO FILE ENCRYPT / DECRYPT */}
         {tab === 'encrypt' && (
-          <div className="max-w-2xl mx-auto rounded-2xl bg-slate-900/75 border border-slate-800 p-6 space-y-5">
-            <div className="flex items-center justify-between gap-3">
+          <div className="max-w-2xl mx-auto rounded-[20px] nx-card p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-base font-semibold text-slate-100">
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                   Browser Web Crypto AES-256-GCM Vault
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   PBKDF2-SHA256 key derivation (250,000 rounds) + authenticated AES-256-GCM encryption.
                 </p>
               </div>
-              <div className="inline-flex p-1 rounded-lg bg-slate-950 border border-slate-800">
+              <div className="inline-flex p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
                 <button
                   type="button"
                   onClick={() => setCryptoMode('encrypt')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium nx-ease ${
                     cryptoMode === 'encrypt'
-                      ? 'bg-emerald-500/20 text-emerald-300'
-                      : 'text-slate-400'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Lock className="w-3.5 h-3.5" />
@@ -977,10 +977,10 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                 <button
                   type="button"
                   onClick={() => setCryptoMode('decrypt')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-medium ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium nx-ease ${
                     cryptoMode === 'decrypt'
-                      ? 'bg-cyan-500/20 text-cyan-300'
-                      : 'text-slate-400'
+                      ? 'bg-[var(--accent-soft-alt)] text-[var(--accent-secondary)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <Unlock className="w-3.5 h-3.5" />
@@ -992,9 +992,9 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
             <button
               type="button"
               onClick={() => cryptoInputRef.current?.click()}
-              className="w-full py-9 rounded-xl border-2 border-dashed border-slate-700 hover:border-emerald-500/50 bg-slate-950/60 flex flex-col items-center gap-2 text-xs text-slate-300"
+              className="w-full py-9 rounded-xl border-2 border-dashed border-[var(--border-strong)] hover:border-[var(--accent-border)] bg-[var(--bg-subtle)] flex flex-col items-center gap-2 text-xs text-[var(--text-primary)] nx-ease"
             >
-              <Upload className="w-6 h-6 text-emerald-400" />
+              <Upload className="w-6 h-6 text-[var(--accent-primary)]" />
               <span>
                 {cryptoFile
                   ? `${cryptoFile.name} (${formatBytes(cryptoFile.bytes.byteLength)})`
@@ -1024,7 +1024,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
 
             <div className="space-y-3">
               <div>
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-[var(--text-secondary)] mb-1">
                   Vault Passphrase
                 </label>
                 <input
@@ -1032,13 +1032,13 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter strong passphrase (min 4 chars)..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-emerald-400"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
 
               {cryptoMode === 'encrypt' && (
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1">
                     Confirm Passphrase
                   </label>
                   <input
@@ -1046,7 +1046,7 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter passphrase..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-emerald-400"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
                   />
                 </div>
               )}
@@ -1056,21 +1056,17 @@ Internal Vault Token: NX-LIVE-9940-REDACTED-TEST
               type="button"
               disabled={!cryptoFile || !password || isBusy}
               onClick={handleRunCrypto}
-              className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-slate-950 text-xs font-semibold transition-colors disabled:bg-slate-800 disabled:text-slate-500 ${
-                cryptoMode === 'encrypt'
-                  ? 'bg-emerald-500 hover:bg-emerald-400'
-                  : 'bg-cyan-500 hover:bg-cyan-400'
-              }`}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
             >
               {cryptoMode === 'encrypt' ? (
                 <>
                   <Lock className="w-4 h-4" />
-                  Encrypt & Download .vault
+                  Encrypt &amp; Download .vault
                 </>
               ) : (
                 <>
                   <Unlock className="w-4 h-4" />
-                  Decrypt & Restore Original File
+                  Decrypt &amp; Restore Original File
                 </>
               )}
             </button>

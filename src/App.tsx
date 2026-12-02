@@ -17,6 +17,7 @@ import {
   WifiOff,
   X,
   Bot,
+  Palette,
 } from 'lucide-react';
 import type {
   AiDocumentFile,
@@ -66,9 +67,17 @@ import {
   createSampleTechEpubFile,
 } from './utils/sampleDemoFiles';
 import { importBookFromBuffer } from './utils/bookshelfDb';
+import {
+  APP_THEMES,
+  applyAppTheme,
+  getSavedTheme,
+  type AppThemeId,
+} from './utils/theme';
+import { recordRecentWorkspaceItem } from './utils/recentWorkspace';
 
 export default function App() {
   const [activeWorkspace, setActiveWorkspace] = useState<WorkspaceId>('home');
+  const [activeTheme, setActiveTheme] = useState<AppThemeId>(() => getSavedTheme());
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
@@ -94,6 +103,10 @@ export default function App() {
     []
   );
 
+  useEffect(() => {
+    applyAppTheme(activeTheme, true);
+  }, [activeTheme]);
+
   const notify = useCallback(
     (kind: ToastItem['kind'], message: string) => {
       const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -109,9 +122,35 @@ export default function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
+  const navigateWorkspace = useCallback((tool: WorkspaceId, customLabel?: string) => {
+    setActiveWorkspace(tool);
+    if (tool !== 'home') {
+      const meta = COMMAND_TOOLS.find((t) => t.id === tool);
+      if (meta) {
+        recordRecentWorkspaceItem({
+          workspaceId: tool,
+          title: customLabel || meta.title,
+          subtitle: meta.category,
+        });
+      }
+    }
+  }, []);
+
   const handleLaunchToolWithFiles = useCallback(
     (tool: WorkspaceId, files: File[]) => {
       setPendingFiles(files);
+      const first = files[0];
+      const meta = COMMAND_TOOLS.find((t) => t.id === tool);
+      recordRecentWorkspaceItem({
+        workspaceId: tool,
+        title: first
+          ? files.length > 1
+            ? `${first.name} (+${files.length - 1})`
+            : first.name
+          : meta?.title || tool,
+        subtitle: meta?.title || tool,
+        fileSizeBytes: files.reduce((sum, f) => sum + f.size, 0),
+      });
       setActiveWorkspace(tool);
     },
     []
@@ -259,10 +298,12 @@ export default function App() {
         : null;
 
   return (
-    <div className="h-screen flex overflow-hidden bg-[#090D16] text-slate-100">
+    <div
+      className="h-screen flex overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] nx-ease"
+    >
       <Sidebar
         activeWorkspace={activeWorkspace}
-        onSelectWorkspace={setActiveWorkspace}
+        onSelectWorkspace={(tool) => navigateWorkspace(tool)}
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         studioPageCount={studioPages.length}
@@ -271,49 +312,93 @@ export default function App() {
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
-      <main className="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
-        {/* Global Top Header Bar */}
-        <header className="shrink-0 h-14 px-4 lg:px-6 bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800/90 flex items-center justify-between gap-3">
+      <main className="relative flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        {/* Ambient Mesh Glow behind hero/workspace top edge */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] overflow-hidden z-0"
+        >
+          <div className="nx-ambient-orb-primary absolute -top-44 left-[12%] w-[640px] h-[380px] rounded-full" />
+          <div className="nx-ambient-orb-secondary absolute -top-36 right-[8%] w-[520px] h-[340px] rounded-full" />
+        </div>
+
+        {/* Global Top Header Bar (Glassmorphism 2.0) */}
+        <header className="relative z-20 shrink-0 h-14 px-4 lg:px-6 nx-glass border-b border-[var(--border-hairline)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors"
+              className="lg:hidden p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] nx-pressable"
               aria-label="Open navigation menu"
             >
               <Menu className="w-4 h-4" />
             </button>
 
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 min-w-0">
-              <span className="text-slate-500 truncate">
-                {activeToolMeta.category}
-              </span>
-              <span className="text-slate-600">/</span>
-              <span className="font-medium text-slate-100 truncate">
+            <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--text-muted)] min-w-0">
+              <span className="truncate">{activeToolMeta.category}</span>
+              <span aria-hidden="true">/</span>
+              <span className="font-medium text-[var(--text-primary)] truncate">
                 {activeToolMeta.title}
               </span>
             </div>
-            <span className="sm:hidden text-xs font-medium text-slate-100 truncate">
+            <span className="sm:hidden text-xs font-medium text-[var(--text-primary)] truncate">
               {activeToolMeta.title}
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {/* Multi-Theme Switcher Pill */}
+            <div
+              role="radiogroup"
+              aria-label="Color theme switcher"
+              className="inline-flex items-center gap-0.5 p-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-hairline)] shrink-0"
+            >
+              <Palette className="w-3.5 h-3.5 text-[var(--text-muted)] ml-1.5 mr-1 hidden xl:block shrink-0" aria-hidden="true" />
+              {APP_THEMES.map((theme) => {
+                const active = activeTheme === theme.id;
+                return (
+                  <button
+                    key={theme.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setActiveTheme(theme.id)}
+                    title={`${theme.label} — ${theme.description}`}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer nx-pressable ${
+                      active
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-primary)] shadow-sm border border-[var(--border-strong)]'
+                        : 'border border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{
+                        background: `linear-gradient(135deg, ${theme.swatchStart}, ${theme.swatchEnd})`,
+                      }}
+                    />
+                    <span className="hidden 2xl:inline">{theme.label}</span>
+                    <span className="2xl:hidden">{theme.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             {!isInstalled && isInstallable && (
               <button
                 type="button"
                 onClick={async () => {
                   const accepted = await install();
                   if (accepted) {
-                    notify('success', 'OmniDoc Command Center installed for offline desktop/mobile use.');
+                    notify('success', 'NexusPDF Command Center installed for offline desktop/mobile use.');
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 hover:from-cyan-500/30 hover:to-emerald-500/30 border border-cyan-400/45 text-[11px] font-semibold text-cyan-200 shadow-[0_0_16px_rgba(6,182,212,0.18)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                title="Install OmniDoc as a standalone offline app"
+                className="nx-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                title="Install NexusPDF as a standalone offline app"
               >
-                <Download className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
-                <span className="hidden xl:inline">Install Desktop/Mobile App</span>
-                <span className="xl:hidden">Install App</span>
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden xl:inline">Install App</span>
+                <span className="xl:hidden">Install</span>
               </button>
             )}
 
@@ -321,9 +406,9 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowIosInstallGuide(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-[11px] font-semibold text-cyan-200 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[11px] font-semibold text-[var(--text-primary)] whitespace-nowrap shrink-0 nx-pressable"
               >
-                <Download className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+                <Download className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 <span>Install App</span>
               </button>
             )}
@@ -331,30 +416,28 @@ export default function App() {
             <button
               type="button"
               onClick={() => setCommandOpen(true)}
-              className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-slate-700/80 hover:border-cyan-500/50 text-xs text-slate-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 nx-pressable cursor-pointer"
             >
-              <Search className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-              <span className="hidden md:inline text-slate-300">
-                Search tools & actions...
-              </span>
-              <span className="md:hidden text-slate-300">Tools</span>
-              <kbd className="px-1.5 py-0.5 rounded bg-[#090D16] border border-slate-700 text-[10px] font-mono text-slate-400">
+              <Search className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
+              <span className="hidden md:inline">Search tools...</span>
+              <span className="md:hidden">Tools</span>
+              <kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[10px] font-mono tabular-nums text-[var(--text-muted)]">
                 {isMac ? '⌘K' : 'Ctrl+K'}
               </kbd>
             </button>
 
             <button
               type="button"
-              onClick={() => setActiveWorkspace('ai-chat')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              onClick={() => navigateWorkspace('ai-chat')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer nx-pressable ${
                 activeWorkspace === 'ai-chat'
-                  ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200'
-                  : 'bg-[#111827] hover:bg-slate-800/90 border-slate-700/80 hover:border-cyan-500/50 text-slate-200'
+                  ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
+                  : 'bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border-[var(--border-hairline)] hover:border-[var(--accent-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
               title="Open Multi-Turn Gemini AI Chatbot"
               aria-label="Open Gemini AI Chat"
             >
-              <Bot className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <Bot className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
               <span className="hidden lg:inline">AI Chat</span>
             </button>
 
@@ -364,11 +447,11 @@ export default function App() {
                 setBackupModalTab('backup');
                 setBackupModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-slate-700/80 hover:border-emerald-500/50 text-[11px] font-medium text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 cursor-pointer nx-pressable"
               title="Vault Backup & Storage Manager"
               aria-label="Open Vault Backup and Storage Manager"
             >
-              <Database className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <Database className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" />
               <span className="hidden lg:inline">Vault Backup</span>
             </button>
 
@@ -378,33 +461,33 @@ export default function App() {
                 setBackupModalTab('security');
                 setBackupModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#111827] hover:bg-slate-800/90 border border-slate-700/80 hover:border-cyan-500/50 text-[11px] font-medium text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0 cursor-pointer nx-pressable"
               title="Security & Privacy Self-Check (BYOK)"
               aria-label="Open Security and Privacy Self-Check"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
               <span className="hidden xl:inline">Security Audit</span>
             </button>
 
             <div
-              className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-medium whitespace-nowrap shrink-0 nx-ease ${
                 isOnline
-                  ? 'bg-emerald-500/12 border-emerald-500/35 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.16)]'
-                  : 'bg-amber-500/12 border-amber-500/40 text-amber-300 shadow-[0_0_16px_rgba(245,158,11,0.14)]'
+                  ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--text-primary)]'
+                  : 'bg-amber-500/15 border-amber-500/40 text-amber-500'
               }`}
               title={
                 isOnline
                   ? 'Online: Gemini AI Document Intelligence and all local browser tools are active'
-                  : 'Offline Mode: All Stage 1 & Stage 2 local PDF, Reader, Sign & Vault tools remain active'
+                  : 'Offline Mode: All local PDF, Reader, Sign & Vault tools remain active'
               }
             >
               {isOnline ? (
-                <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)] animate-pulse shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-status)] shrink-0" aria-hidden="true" />
               ) : (
-                <WifiOff className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                <WifiOff className="w-3.5 h-3.5 text-amber-500 shrink-0" aria-hidden="true" />
               )}
               <span className="hidden sm:inline">
-                {isOnline ? 'Online • Full AI + Local' : 'Offline Mode • Local Tools Active'}
+                {isOnline ? 'Online · AI + Local' : 'Offline · Local Active'}
               </span>
               <span className="sm:hidden">
                 {isOnline ? 'Online' : 'Offline'}
@@ -414,12 +497,12 @@ export default function App() {
         </header>
 
         {/* Active Workspace Viewport */}
-        <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto">
           {activeWorkspace === 'home' && (
             <SmartDropHome
               onLaunchToolWithFiles={handleLaunchToolWithFiles}
               onOpenBookInReader={handleOpenBookInReader}
-              onNavigateTool={setActiveWorkspace}
+              onNavigateTool={(tool) => navigateWorkspace(tool)}
               onSelectSampleDemo={handleSelectSampleDemo}
               onNotify={notify}
             />
@@ -523,13 +606,13 @@ export default function App() {
 
         {/* Permanent 1-Click Legal Compliance Footer Bar (Accessible Across Every View) */}
         <footer
-          className="shrink-0 h-8 px-4 lg:px-6 bg-[#070B13] border-t border-slate-800/90 flex items-center justify-between gap-3 text-[11px] text-slate-300"
+          className="relative z-20 shrink-0 h-8 px-4 lg:px-6 bg-[var(--bg-sidebar)] border-t border-[var(--border-hairline)] flex items-center justify-between gap-3 text-[11px] text-[var(--text-secondary)]"
           aria-label="Global legal compliance footer"
         >
-          <span className="hidden sm:inline truncate text-slate-400">
+          <span className="hidden sm:inline truncate text-[var(--text-muted)]">
             NexusPDF Command Center · 100% Client-Side Local Tools · EU AI Act &amp; DSGVO Compliant
           </span>
-          <span className="sm:hidden truncate text-slate-400">
+          <span className="sm:hidden truncate text-[var(--text-muted)]">
             NexusPDF Legal
           </span>
           <div className="flex items-center gap-3 shrink-0">
@@ -540,11 +623,11 @@ export default function App() {
                 setLegalModalLang(undefined);
                 setLegalModalOpen(true);
               }}
-              className="hover:text-cyan-300 underline-offset-2 hover:underline cursor-pointer"
+              className="hover:text-[var(--accent-primary)] underline-offset-2 hover:underline cursor-pointer whitespace-nowrap"
             >
               Impressum
             </button>
-            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
             <button
               type="button"
               onClick={() => {
@@ -552,11 +635,11 @@ export default function App() {
                 setLegalModalLang(undefined);
                 setLegalModalOpen(true);
               }}
-              className="hover:text-emerald-300 underline-offset-2 hover:underline cursor-pointer"
+              className="hover:text-[var(--accent-secondary)] underline-offset-2 hover:underline cursor-pointer whitespace-nowrap"
             >
               Datenschutz (Privacy)
             </button>
-            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
             <button
               type="button"
               onClick={() => {
@@ -564,7 +647,7 @@ export default function App() {
                 setLegalModalLang(undefined);
                 setLegalModalOpen(true);
               }}
-              className="hover:text-cyan-300 underline-offset-2 hover:underline cursor-pointer"
+              className="hover:text-[var(--accent-primary)] underline-offset-2 hover:underline cursor-pointer whitespace-nowrap"
             >
               AGB (Terms)
             </button>
@@ -576,7 +659,7 @@ export default function App() {
       <CommandPalette
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
-        onSelectTool={(toolId) => setActiveWorkspace(toolId)}
+        onSelectTool={(toolId) => navigateWorkspace(toolId)}
         onOpenVaultBackup={(tab) => {
           setBackupModalTab(tab === 'security' ? 'security' : 'backup');
           setBackupModalOpen(true);
@@ -606,41 +689,41 @@ export default function App() {
       {/* iOS Safari Add-to-Home-Screen Guide */}
       {showIosInstallGuide && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setShowIosInstallGuide(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Install OmniDoc on iOS"
+          aria-label="Install NexusPDF on iOS"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-2xl bg-[#111827] border border-slate-700 p-5 shadow-2xl space-y-3"
+            className="w-full max-w-sm rounded-[20px] nx-card p-5 shadow-2xl space-y-3"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-slate-100">
-                Install OmniDoc on iPhone / iPad
+              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                Install NexusPDF on iPhone / iPad
               </h3>
               <button
                 type="button"
                 onClick={() => setShowIosInstallGuide(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-100"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] nx-pressable"
                 aria-label="Close iOS install instructions"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <ol className="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <ol className="text-xs text-[var(--text-secondary)] space-y-2 leading-relaxed">
               <li className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono text-[11px] flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[var(--accent-soft)] text-[var(--accent-primary)] font-mono tabular-nums text-[11px] flex items-center justify-center shrink-0">
                   1
                 </span>
                 <span>
-                  Tap the <Share className="w-3.5 h-3.5 inline text-cyan-400 mx-0.5" />{' '}
+                  Tap the <Share className="w-3.5 h-3.5 inline text-[var(--accent-primary)] mx-0.5" />{' '}
                   <strong>Share</strong> button in Safari&apos;s toolbar.
                 </span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[11px] flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-[var(--accent-soft-alt)] text-[var(--accent-secondary)] font-mono tabular-nums text-[11px] flex items-center justify-center shrink-0">
                   2
                 </span>
                 <span>
@@ -651,7 +734,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowIosInstallGuide(false)}
-              className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-100 transition-colors"
+              className="w-full py-2 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--border-hairline)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
             >
               Got it
             </button>
@@ -662,34 +745,34 @@ export default function App() {
       {/* Toast Notification Stack */}
       {toasts.length > 0 && (
         <div
-          className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
+          className="fixed bottom-10 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"
           aria-live="polite"
         >
           {toasts.map((toast) => (
             <div
               key={toast.id}
-              className={`pointer-events-auto flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border bg-[#111827]/95 backdrop-blur-md shadow-xl text-xs ${
+              className={`pointer-events-auto flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border nx-glass shadow-xl text-xs nx-ease ${
                 toast.kind === 'success'
-                  ? 'border-emerald-500/45 text-emerald-100'
+                  ? 'border-[var(--accent-status-border)] text-[var(--text-primary)]'
                   : toast.kind === 'error'
-                    ? 'border-rose-500/45 text-rose-100'
-                    : 'border-cyan-500/45 text-cyan-100'
+                    ? 'border-rose-500/45 text-[var(--text-primary)]'
+                    : 'border-[var(--accent-border)] text-[var(--text-primary)]'
               }`}
             >
               {toast.kind === 'success' && (
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[var(--accent-status)] shrink-0 mt-0.5" />
               )}
               {toast.kind === 'error' && (
-                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
               )}
               {toast.kind === 'info' && (
-                <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                <Info className="w-4 h-4 text-[var(--accent-primary)] shrink-0 mt-0.5" />
               )}
               <span className="flex-1 leading-relaxed">{toast.message}</span>
               <button
                 type="button"
                 onClick={() => dismissToast(toast.id)}
-                className="p-0.5 rounded text-slate-400 hover:text-slate-100"
+                className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 aria-label="Dismiss notification"
               >
                 <X className="w-3.5 h-3.5" />

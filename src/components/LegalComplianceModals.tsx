@@ -199,25 +199,25 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
       id: 'impressum',
       labelDe: 'Impressum (§ 5 DDG)',
       labelEn: 'Legal Notice (§ 5 DDG)',
-      icon: <FileText className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />,
+      icon: <FileText className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />,
     },
     {
       id: 'privacy',
       labelDe: 'Datenschutz (DSGVO)',
       labelEn: 'Privacy Policy (GDPR)',
-      icon: <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />,
+      icon: <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-status)] shrink-0" aria-hidden="true" />,
     },
     {
       id: 'agb',
       labelDe: 'AGB (18+ / Bedingungen)',
       labelEn: 'AGB / Terms (18+)',
-      icon: <Scale className="w-3.5 h-3.5 text-cyan-400 shrink-0" aria-hidden="true" />,
+      icon: <Scale className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" aria-hidden="true" />,
     },
   ];
 
   return (
     <div
-      className="fixed inset-0 z-[65] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5"
+      className="fixed inset-0 z-[65] bg-[var(--bg-backdrop)] backdrop-blur-md flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -225,21 +225,21 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-[#0B101D] border border-slate-700/90 shadow-[0_28px_90px_-16px_rgba(6,182,212,0.35)] overflow-hidden text-slate-100"
+        className="w-full max-w-4xl max-h-[92vh] flex flex-col rounded-[20px] bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-[var(--card-shadow-hover)] overflow-hidden text-[var(--text-primary)] nx-ease"
       >
         {/* Header + EN / DE Language Toggle */}
-        <div className="shrink-0 px-5 py-4 bg-[#111827]/95 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="shrink-0 px-5 py-4 bg-[var(--bg-elevated)] border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-primary)] shrink-0">
               <Scale className="w-4 h-4" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <h2 id="legal-modal-title" className="font-display text-sm sm:text-base font-semibold text-slate-50 truncate">
+              <h2 id="legal-modal-title" className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)] truncate">
                 {lang === 'de'
                   ? 'Rechtliche Hinweise, Datenschutz & AGB'
                   : 'Legal Notice, Privacy Policy & Terms of Use'}
               </h2>
-              <p className="text-[11px] text-slate-400 truncate">
+              <p className="text-[11px] text-[var(--text-muted)] truncate">
                 NexusPDF Command Center · DDG · DSGVO · TDDDG · JMStV · EU AI Act
               </p>
             </div>
@@ -247,19 +247,19 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
 
           <div className="flex items-center gap-2.5 shrink-0">
             <div
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-[#090D16] p-1 text-xs"
+              className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1 text-xs"
               role="group"
               aria-label="Legal document language"
             >
-              <Globe className="w-3.5 h-3.5 text-cyan-400 ml-1.5 mr-0.5" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 text-[var(--accent-primary)] ml-1.5 mr-0.5" aria-hidden="true" />
               <button
                 type="button"
                 onClick={() => handleToggleLang('de')}
                 aria-pressed={lang === 'de'}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   lang === 'de'
-                    ? 'bg-cyan-500/20 border border-cyan-400/50 text-cyan-200'
-                    : 'text-slate-300 hover:text-white border border-transparent'
+                    ? 'bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
                 }`}
               >
                 DE
@@ -270,8 +270,8 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 aria-pressed={lang === 'en'}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
                   lang === 'en'
-                    ? 'bg-cyan-500/20 border border-cyan-400/50 text-cyan-200'
-                    : 'text-slate-300 hover:text-white border border-transparent'
+                    ? 'bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
                 }`}
               >
                 EN
@@ -281,7 +281,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
               aria-label="Close legal modal"
             >
               <X className="w-4 h-4" />
@@ -291,7 +291,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
 
         {/* Navigation Tabs */}
         <div
-          className="shrink-0 px-5 py-2.5 bg-[#090D16] border-b border-slate-800 flex flex-wrap gap-2"
+          className="shrink-0 px-5 py-2.5 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] flex flex-wrap gap-2"
           role="tablist"
           aria-label="Legal sections"
         >
@@ -304,10 +304,10 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-100'
-                    : 'bg-[#111827]/70 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
+                    : 'bg-[var(--bg-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {tab.icon}
@@ -318,52 +318,52 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
         </div>
 
         {/* Scrollable Legal Content */}
-        <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 space-y-5 text-xs sm:text-[13px] leading-relaxed text-slate-300">
+        <div className="flex-1 min-h-0 overflow-y-auto p-5 sm:p-6 space-y-5 text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
           {/* ================= IMPRESSUM (§ 5 DDG) ================= */}
           {activeTab === 'impressum' && (
             <div className="space-y-6">
-              <div className="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
-                <h3 className="font-display text-base font-semibold text-slate-50">
+              <div className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-5 space-y-4">
+                <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
                   {lang === 'de' ? 'Impressum — Angaben gemäß § 5 DDG' : 'Legal Notice — Information pursuant to § 5 DDG'}
                 </h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="rounded-xl bg-[#090D16] border border-cyan-500/35 p-4 space-y-1.5">
-                    <div className="text-[11px] font-mono uppercase tracking-wide text-cyan-300">
+                  <div className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-border)] p-4 space-y-1.5">
+                    <div className="text-[11px] font-mono uppercase tracking-wide text-[var(--accent-primary)]">
                       {lang === 'de' ? 'Diensteanbieter / Betreiber' : 'Service Provider / Operator'}
                     </div>
-                    <p className="text-slate-100 font-medium">
+                    <p className="text-[var(--text-primary)] font-medium">
                       Angaben gemäß § 5 DDG: Muhammad Kashif
                     </p>
-                    <p className="text-slate-200">Marktplatz 3</p>
-                    <p className="text-slate-200">40764 Langenfeld, GERMANY</p>
-                    <p className="text-[11px] text-amber-300/90 pt-1 border-t border-slate-800 mt-2">
+                    <p className="text-[var(--text-secondary)]">Marktplatz 3</p>
+                    <p className="text-[var(--text-secondary)]">40764 Langenfeld, GERMANY</p>
+                    <p className="text-[11px] text-[var(--accent-status)] pt-1 border-t border-[var(--border-hairline)] mt-2">
                       {lang === 'de'
                         ? '[Editierbarer Platzhalter: Optional Rechtsform / Einzelunternehmen ergänzen]'
                         : '[Editable Placeholder: Add legal entity form if applicable]'}
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-[#090D16] border border-emerald-500/35 p-4 space-y-1.5">
-                    <div className="text-[11px] font-mono uppercase tracking-wide text-emerald-300">
+                  <div className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-status-border)] p-4 space-y-1.5">
+                    <div className="text-[11px] font-mono uppercase tracking-wide text-[var(--accent-status)]">
                       {lang === 'de' ? 'Kontakt & Kommunikation' : 'Contact & Rapid Communication'}
                     </div>
-                    <p className="text-slate-100">
-                      <span className="text-slate-400">E-Mail: </span>
+                    <p className="text-[var(--text-primary)]">
+                      <span className="text-[var(--text-muted)]">E-Mail: </span>
                       <a
                         href="mailto:Offiziellwork@gmail.com"
-                        className="text-cyan-300 hover:text-cyan-200 underline underline-offset-2 font-medium"
+                        className="text-[var(--accent-primary)] hover:underline underline-offset-2 font-medium"
                       >
                         Offiziellwork@gmail.com
                       </a>
                     </p>
-                    <p className="text-slate-300">
+                    <p className="text-[var(--text-secondary)]">
                       {lang === 'de' ? 'Elektronische Schnellkontakt-Maske:' : 'Electronic Rapid Contact Form:'}{' '}
-                      <span className="text-emerald-300">
+                      <span className="text-[var(--accent-status)]">
                         {lang === 'de' ? 'direkt unten verfügbar' : 'available directly below'}
                       </span>
                     </p>
-                    <p className="text-[11px] text-amber-300/90 pt-1 border-t border-slate-800 mt-2">
+                    <p className="text-[11px] text-[var(--accent-status)] pt-1 border-t border-[var(--border-hairline)] mt-2">
                       {lang === 'de'
                         ? '[Editierbarer Platzhalter: Optional Telefonnummer / USt-IdNr. gemäß § 27a UStG falls vorhanden]'
                         : '[Editable Placeholder: Optional phone number / VAT ID per § 27a UStG if applicable]'}
@@ -371,24 +371,24 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#090D16] border border-slate-800 p-4 space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase tracking-wide text-slate-400">
+                <div className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-4 space-y-1.5">
+                  <div className="text-[11px] font-mono uppercase tracking-wide text-[var(--text-muted)]">
                     {lang === 'de'
                       ? 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV'
                       : 'Person Responsible for Content (§ 18 Abs. 2 MStV)'}
                   </div>
-                  <p className="text-slate-200">
+                  <p className="text-[var(--text-primary)]">
                     Muhammad Kashif, Marktplatz 3, 40764 Langenfeld, GERMANY
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-[#090D16] border border-slate-800 p-4 space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase tracking-wide text-slate-400">
+                <div className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-4 space-y-1.5">
+                  <div className="text-[11px] font-mono uppercase tracking-wide text-[var(--text-muted)]">
                     {lang === 'de'
                       ? 'Verbraucherstreitbeilegung (§ 36 VSBG)'
                       : 'Consumer Dispute Resolution (§ 36 VSBG)'}
                   </div>
-                  <p className="text-slate-300">
+                  <p className="text-[var(--text-secondary)]">
                     {lang === 'de'
                       ? 'Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.'
                       : 'We are neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board.'}
@@ -397,18 +397,18 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
               </div>
 
               {/* Interactive, Spam-Protected Schnellkontakt / Direct Contact Form */}
-              <div className="rounded-2xl bg-[#111827] border border-cyan-500/35 p-5 space-y-4">
+              <div className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--accent-border)] p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h4 className="font-display text-sm font-semibold text-slate-50 flex items-center gap-2">
-                      <Mail className="w-4 h-4 text-cyan-400" aria-hidden="true" />
+                    <h4 className="font-display text-sm font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                      <Mail className="w-4 h-4 text-[var(--accent-primary)]" aria-hidden="true" />
                       <span>
                         {lang === 'de'
                           ? 'Schnellkontakt / Direct Contact (§ 5 Abs. 1 Nr. 2 DDG)'
                           : 'Direct Contact Form / Schnellkontakt (§ 5 DDG)'}
                       </span>
                     </h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-[var(--text-muted)] mt-0.5">
                       {lang === 'de'
                         ? 'Geschützt durch Honeypot-Filter, Rechenaufgabe und IP-Ratenbegrenzung.'
                         : 'Protected by honeypot filtering, math verification, and server-side rate limiting.'}
@@ -416,7 +416,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                   </div>
                   <a
                     href="mailto:Offiziellwork@gmail.com"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-[#090D16] hover:border-cyan-500/50 text-xs text-cyan-300"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--accent-primary)] text-xs text-[var(--accent-primary)]"
                   >
                     <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                     Offiziellwork@gmail.com
@@ -424,15 +424,15 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 </div>
 
                 {contactTicket && (
-                  <div className="rounded-xl bg-emerald-950/35 border border-emerald-500/45 p-3.5 flex items-start gap-2.5 text-xs text-emerald-100">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="rounded-xl bg-[var(--accent-status-soft)] border border-[var(--accent-status-border)] p-3.5 flex items-start gap-2.5 text-xs text-[var(--text-primary)]">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--accent-status)] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <div className="font-semibold">
                         {lang === 'de'
                           ? `Nachricht übermittelt (Referenz: ${contactTicket})`
                           : `Message submitted (Reference: ${contactTicket})`}
                       </div>
-                      <p className="text-emerald-200/90 mt-0.5">
+                      <p className="text-[var(--text-secondary)] mt-0.5">
                         {lang === 'de'
                           ? 'Vielen Dank. Für dringende rechtliche Anfragen erreichen Sie uns auch direkt unter Offiziellwork@gmail.com.'
                           : 'Thank you. For urgent legal inquiries, you may also write directly to Offiziellwork@gmail.com.'}
@@ -442,7 +442,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 )}
 
                 {contactError && (
-                  <div className="rounded-xl bg-rose-950/35 border border-rose-500/45 p-3 text-xs text-rose-100">
+                  <div className="rounded-xl bg-rose-500/10 border border-rose-500/45 p-3 text-xs text-rose-500 dark:text-rose-100">
                     {contactError}
                   </div>
                 )}
@@ -464,7 +464,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label htmlFor="legal-contact-name" className="block text-xs font-medium text-slate-200">
+                      <label htmlFor="legal-contact-name" className="block text-xs font-medium text-[var(--text-primary)]">
                         {lang === 'de' ? 'Ihr Name *' : 'Your Name *'}
                       </label>
                       <input
@@ -475,11 +475,11 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder={lang === 'de' ? 'Max Mustermann' : 'Jane Doe'}
-                        className="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400"
+                        className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                       />
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor="legal-contact-email" className="block text-xs font-medium text-slate-200">
+                      <label htmlFor="legal-contact-email" className="block text-xs font-medium text-[var(--text-primary)]">
                         {lang === 'de' ? 'Ihre E-Mail-Adresse *' : 'Your Email Address *'}
                       </label>
                       <input
@@ -490,13 +490,13 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                         value={contactEmail}
                         onChange={(e) => setContactEmail(e.target.value)}
                         placeholder="name@example.com"
-                        className="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400"
+                        className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="legal-contact-subject" className="block text-xs font-medium text-slate-200">
+                    <label htmlFor="legal-contact-subject" className="block text-xs font-medium text-[var(--text-primary)]">
                       {lang === 'de' ? 'Betreff' : 'Subject'}
                     </label>
                     <input
@@ -510,12 +510,12 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                           ? 'z. B. Datenschutzanfrage / Rechtlicher Hinweis'
                           : 'e.g. Privacy request / Legal notice'
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor="legal-contact-message" className="block text-xs font-medium text-slate-200">
+                    <label htmlFor="legal-contact-message" className="block text-xs font-medium text-[var(--text-primary)]">
                       {lang === 'de' ? 'Nachricht *' : 'Message *'}
                     </label>
                     <textarea
@@ -530,15 +530,15 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                           ? 'Ihre Mitteilung an den Betreiber...'
                           : 'Write your message to the service operator...'
                       }
-                      className="w-full px-3 py-2 rounded-xl bg-[#090D16] border border-slate-700 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 resize-y"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none resize-y"
                     />
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <div className="flex items-center gap-2">
-                      <label htmlFor="legal-contact-spam" className="text-xs text-slate-200 font-medium">
+                      <label htmlFor="legal-contact-spam" className="text-xs text-[var(--text-primary)] font-medium">
                         {lang === 'de' ? 'Spam-Schutz:' : 'Anti-Spam:'}{' '}
-                        <span className="font-mono text-cyan-300">
+                        <span className="font-mono text-[var(--accent-primary)]">
                           {challenge.a} + {challenge.b} =
                         </span>
                       </label>
@@ -548,7 +548,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                         required
                         value={challengeAnswer}
                         onChange={(e) => setChallengeAnswer(e.target.value)}
-                        className="w-20 px-2.5 py-1.5 rounded-lg bg-[#090D16] border border-slate-700 text-xs font-mono text-slate-100 focus:border-cyan-400"
+                        className="w-20 px-2.5 py-1.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs font-mono text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
                         aria-label="Spam protection math answer"
                       />
                     </div>
@@ -556,7 +556,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                     <button
                       type="submit"
                       disabled={sendingContact}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors cursor-pointer"
+                      className="nx-btn-primary nx-pressable inline-flex items-center gap-2 px-4 py-2 rounded-xl disabled:opacity-50 text-xs font-semibold transition-all cursor-pointer"
                     >
                       {sendingContact ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -574,30 +574,30 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
           {/* ================= DATENSCHUTZERKLÄRUNG (ART. 13 DSGVO) ================= */}
           {activeTab === 'privacy' && (
             <div className="space-y-4">
-              <div className="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
-                <h3 className="font-display text-base font-semibold text-slate-50">
+              <div className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-5 space-y-4">
+                <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
                   {lang === 'de'
                     ? 'Datenschutzerklärung gemäß Art. 13 DSGVO & § 25 TDDDG'
                     : 'Privacy Policy pursuant to Art. 13 GDPR (DSGVO) & § 25 TDDDG'}
                 </h3>
 
                 <section className="space-y-1.5">
-                  <h4 className="text-sm font-semibold text-cyan-300">
+                  <h4 className="text-sm font-semibold text-[var(--accent-primary)]">
                     {lang === 'de' ? '1. Verantwortlicher (Art. 4 Nr. 7 DSGVO)' : '1. Data Controller (Art. 4(7) GDPR)'}
                   </h4>
                   <p>
                     Muhammad Kashif, Marktplatz 3, 40764 Langenfeld, GERMANY · E-Mail:{' '}
                     <a
                       href="mailto:Offiziellwork@gmail.com"
-                      className="text-cyan-300 underline underline-offset-2"
+                      className="text-[var(--accent-primary)] underline underline-offset-2"
                     >
                       Offiziellwork@gmail.com
                     </a>
                   </p>
                 </section>
 
-                <section className="space-y-1.5 rounded-xl bg-[#090D16] border border-emerald-500/30 p-4">
-                  <h4 className="text-sm font-semibold text-emerald-300">
+                <section className="space-y-1.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-status-border)] p-4">
+                  <h4 className="text-sm font-semibold text-[var(--accent-status)]">
                     {lang === 'de'
                       ? '2. 100 % Client-seitige Verarbeitung & § 25 Abs. 2 TDDDG'
                       : '2. 100% Client-Side Local Processing & § 25(2) TDDDG'}
@@ -614,8 +614,8 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                   </p>
                 </section>
 
-                <section className="space-y-1.5 rounded-xl bg-[#090D16] border border-cyan-500/30 p-4">
-                  <h4 className="text-sm font-semibold text-cyan-300">
+                <section className="space-y-1.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-border)] p-4">
+                  <h4 className="text-sm font-semibold text-[var(--accent-primary)]">
                     {lang === 'de'
                       ? '3. KI-Verarbeitung, TLS-Verschlüsselung & Cloud-Hosting'
                       : '3. AI Processing, TLS Encryption & Cloud Hosting'}
@@ -633,7 +633,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 </section>
 
                 <section className="space-y-1.5">
-                  <h4 className="text-sm font-semibold text-slate-100">
+                  <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                     {lang === 'de'
                       ? '4. Ihre Betroffenenrechte (Art. 15–21 & Art. 77 DSGVO)'
                       : '4. Your Data Subject Rights (Art. 15–21 & Art. 77 GDPR)'}
@@ -646,18 +646,18 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 </section>
 
                 {/* One-click Delete All My Local Browser Data */}
-                <div className="rounded-xl border border-rose-500/40 bg-rose-950/20 p-4 space-y-3">
+                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 p-4 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="space-y-1">
-                      <h4 className="text-sm font-semibold text-rose-200 flex items-center gap-2">
-                        <Trash2 className="w-4 h-4 text-rose-400" aria-hidden="true" />
+                      <h4 className="text-sm font-semibold text-rose-500 dark:text-rose-200 flex items-center gap-2">
+                        <Trash2 className="w-4 h-4 text-rose-500" aria-hidden="true" />
                         <span>
                           {lang === 'de'
                             ? 'Sofortiges Löschen aller lokalen Browser-Daten (Art. 17 DSGVO)'
                             : 'Delete All My Local Browser Data (Art. 17 GDPR)'}
                         </span>
                       </h4>
-                      <p className="text-xs text-slate-300">
+                      <p className="text-xs text-[var(--text-secondary)]">
                         {lang === 'de'
                           ? 'Entfernt unwiderruflich alle in IndexedDB & localStorage gespeicherten Bücher, Lernkarten, Signaturen, Workflows, Chat-Verläufe, BYOK-Schlüssel und die 18+-KI-Einwilligung.'
                           : 'Permanently wipes all IndexedDB & localStorage books, study decks, signatures, pipelines, chat history, custom BYOK keys, and the 18+ AI consent flag.'}
@@ -671,7 +671,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                           setWipedDone(false);
                           setConfirmWipe(true);
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 text-xs font-semibold text-rose-100 transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/50 text-xs font-semibold text-rose-600 dark:text-rose-100 transition-colors cursor-pointer shrink-0"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>
@@ -685,7 +685,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                         <button
                           type="button"
                           onClick={() => setConfirmWipe(false)}
-                          className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs text-slate-200 cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs text-[var(--text-secondary)] cursor-pointer"
                         >
                           {lang === 'de' ? 'Abbrechen' : 'Cancel'}
                         </button>
@@ -693,7 +693,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                           type="button"
                           disabled={wipingData}
                           onClick={handleDeleteAllBrowserData}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 text-xs font-semibold cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-semibold cursor-pointer"
                         >
                           {wipingData ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
@@ -707,7 +707,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                   </div>
 
                   {wipedDone && (
-                    <div className="flex items-center gap-2 text-xs text-emerald-300 pt-1">
+                    <div className="flex items-center gap-2 text-xs text-[var(--accent-status)] pt-1">
                       <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>
                         {lang === 'de'
@@ -723,15 +723,15 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
 
           {/* ================= AGB / TERMS OF USE (JMStV / BGB) ================= */}
           {activeTab === 'agb' && (
-            <div className="rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
-              <h3 className="font-display text-base font-semibold text-slate-50">
+            <div className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-5 space-y-4">
+              <h3 className="font-display text-base font-semibold text-[var(--text-primary)]">
                 {lang === 'de'
                   ? 'Allgemeine Nutzungsbedingungen (AGB)'
                   : 'Terms of Use (AGB) — German Law'}
               </h3>
 
               <section className="space-y-1.5">
-                <h4 className="text-sm font-semibold text-cyan-300">
+                <h4 className="text-sm font-semibold text-[var(--accent-primary)]">
                   {lang === 'de' ? '§ 1 Geltungsbereich & Anbieter' : '§ 1 Scope & Service Operator'}
                 </h4>
                 <p>
@@ -741,8 +741,8 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 </p>
               </section>
 
-              <section className="space-y-1.5 rounded-xl bg-[#090D16] border border-cyan-500/30 p-4">
-                <h4 className="text-sm font-semibold text-cyan-300">
+              <section className="space-y-1.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-border)] p-4">
+                <h4 className="text-sm font-semibold text-[var(--accent-primary)]">
                   {lang === 'de'
                     ? '§ 2 Mindestalter 18 Jahre (Jugendschutz / JMStV)'
                     : '§ 2 Minimum Age 18+ Requirement (JMStV)'}
@@ -755,7 +755,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
               </section>
 
               <section className="space-y-1.5">
-                <h4 className="text-sm font-semibold text-emerald-300">
+                <h4 className="text-sm font-semibold text-[var(--accent-secondary)]">
                   {lang === 'de'
                     ? '§ 3 Zulässige Nutzung & Objektive Verbote (StGB / Missbrauchsschutz)'
                     : '§ 3 Acceptable Use & Objective Prohibitions'}
@@ -765,7 +765,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                     ? 'Untersagt ist ausschließlich die Nutzung der Dienste für objektiv rechtswidrige Zwecke. Insbesondere verboten sind:'
                     : 'Users are prohibited from using the service for objectively unlawful purposes. Specifically prohibited are:'}
                 </p>
-                <ul className="list-disc pl-5 space-y-1 text-slate-300">
+                <ul className="list-disc pl-5 space-y-1 text-[var(--text-secondary)]">
                   <li>
                     {lang === 'de'
                       ? 'das Hochladen, Erzeugen oder Verarbeiten strafbarer Inhalte nach dem deutschen Strafgesetzbuch (StGB, z. B. §§ 86, 86a, 130, 184b StGB),'
@@ -789,8 +789,8 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
                 </p>
               </section>
 
-              <section className="space-y-1.5 rounded-xl bg-[#090D16] border border-amber-500/35 p-4">
-                <h4 className="text-sm font-semibold text-amber-300">
+              <section className="space-y-1.5 rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-status-border)] p-4">
+                <h4 className="text-sm font-semibold text-[var(--accent-status)]">
                   {lang === 'de'
                     ? '§ 4 KI-Hinweise & Keine Rechts- oder Finanzberatung (EU AI Act Art. 50)'
                     : '§ 4 AI Output Disclaimer — No Legal or Financial Advice (EU AI Act Art. 50)'}
@@ -803,7 +803,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
               </section>
 
               <section className="space-y-1.5">
-                <h4 className="text-sm font-semibold text-slate-100">
+                <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                   {lang === 'de'
                     ? '§ 5 Verfügbarkeit, Haftung nach deutschem Recht & Schlussbestimmungen'
                     : '§ 5 Availability, Statutory Liability & Governing Law'}
@@ -819,7 +819,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 px-5 py-3 border-t border-slate-800 bg-[#090D16] flex items-center justify-between gap-3 text-[11px] text-slate-400">
+        <div className="shrink-0 px-5 py-3 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] flex items-center justify-between gap-3 text-[11px] text-[var(--text-muted)]">
           <span>
             {lang === 'de'
               ? 'Stand: 2026 · NexusPDF Command Center · Langenfeld, Germany'
@@ -828,7 +828,7 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 font-medium text-xs cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-medium text-xs cursor-pointer"
           >
             {lang === 'de' ? 'Schließen' : 'Close'}
           </button>
@@ -837,3 +837,4 @@ export const LegalComplianceModals: React.FC<LegalComplianceModalsProps> = ({
     </div>
   );
 };
+

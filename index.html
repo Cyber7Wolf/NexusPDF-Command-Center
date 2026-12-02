@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090D16" />
+    <meta name="theme-color" content="#09090B" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -39,7 +39,7 @@
     <meta property="og:image:type" content="image/svg+xml" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="NexusPDF Command Center dark obsidian offline PDF studio and AI document workspace" />
+    <meta property="og:image:alt" content="NexusPDF Command Center offline PDF studio and AI document workspace" />
     <meta property="og:url" id="og-url-meta" content="/" />
 
     <!-- Twitter / X Card Metadata -->
@@ -77,6 +77,23 @@
       }
     </script>
 
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('nexuspdf_theme_v1') || 'velvet-dusk';
+          if (t !== 'velvet-dusk' && t !== 'warm-noir' && t !== 'silk-daylight') t = 'velvet-dusk';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'silk-daylight') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -84,7 +101,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#090D16] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -150,14 +150,14 @@ const LazyViewerPage: React.FC<LazyViewerPageProps> = ({
     >
       <div
         style={{ width: `${cssWidth}px`, height: `${cssHeight}px` }}
-        className={`relative rounded-lg overflow-hidden shadow-xl transition-all duration-300 bg-slate-900 ${
+        className={`relative rounded-xl overflow-hidden shadow-xl transition-all duration-300 bg-white ${
           isHighlighted
-            ? 'ring-2 ring-cyan-400 shadow-[0_0_30px_-5px_rgba(34,211,238,0.5)]'
-            : 'ring-1 ring-slate-700/70'
+            ? 'ring-2 ring-[var(--accent-primary)] shadow-2xl'
+            : 'ring-1 ring-[var(--border-strong)]'
         }`}
       >
         {!rendered && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-900/90 text-xs font-mono tabular-nums text-slate-500 animate-pulse">
+          <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-surface)] text-xs font-mono tabular-nums text-[var(--text-muted)] animate-pulse">
             Page {pageNumber}
           </div>
         )}
@@ -173,16 +173,16 @@ const LazyViewerPage: React.FC<LazyViewerPageProps> = ({
                   width: `${rect.width}px`,
                   height: `${rect.height}px`,
                 }}
-                className="absolute rounded bg-cyan-400/35 ring-1 ring-emerald-400/70 shadow-[0_0_10px_rgba(6,182,212,0.4)]"
+                className="absolute rounded bg-amber-400/35 ring-1 ring-amber-500/70"
               />
             ))}
           </div>
         )}
       </div>
-      <span className="mt-2 text-xs font-mono tabular-nums text-slate-500">
+      <span className="mt-2 text-xs font-mono tabular-nums text-[var(--text-muted)]">
         Page {pageNumber}
         {hasQuoteHighlight && (
-          <span className="ml-2 text-emerald-400">· Passage Highlighted</span>
+          <span className="ml-2 text-[var(--accent-primary)]">· Passage Highlighted</span>
         )}
       </span>
     </div>
@@ -545,10 +545,10 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
 
   if (!documentFile) {
     return (
-      <div className="flex flex-col items-center justify-center h-full min-h-[360px] text-center p-8 text-slate-400">
-        <FileText className="w-10 h-10 text-slate-600 mb-3" />
-        <p className="text-sm font-medium text-slate-300">No document loaded</p>
-        <p className="text-xs text-slate-500 mt-1 max-w-xs">
+      <div className="flex flex-col items-center justify-center h-full min-h-[360px] text-center p-8 text-[var(--text-muted)]">
+        <FileText className="w-10 h-10 text-[var(--text-muted)] opacity-60 mb-3" />
+        <p className="text-sm font-medium text-[var(--text-primary)]">No document loaded</p>
+        <p className="text-xs text-[var(--text-muted)] mt-1 max-w-xs">
           Upload a PDF, scanned receipt image, or report to preview pages and navigate citations.
         </p>
       </div>
@@ -556,15 +556,15 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
   }
 
   return (
-    <div className="relative flex flex-col h-full bg-[#090f1d] rounded-xl border border-slate-800 overflow-hidden">
+    <div className="relative flex flex-col h-full bg-[var(--bg-surface)] rounded-[20px] border border-[var(--border-hairline)] overflow-hidden">
       {/* Viewer Controls Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 nx-glass border-b border-[var(--border-hairline)] shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           {label && (
-            <span className="text-xs font-semibold text-cyan-300 shrink-0">{label}</span>
+            <span className="text-xs font-semibold text-[var(--accent-primary)] shrink-0">{label}</span>
           )}
           <span
-            className="text-xs font-medium text-slate-200 truncate max-w-[180px]"
+            className="text-xs font-medium text-[var(--text-primary)] truncate max-w-[180px]"
             title={documentFile.fileName}
           >
             {documentFile.fileName}
@@ -573,12 +573,12 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
 
         <div className="flex items-center gap-2">
           {documentFile.mimeType === 'application/pdf' && (
-            <div className="flex items-center gap-1 bg-slate-950/70 border border-slate-800 rounded-lg px-1.5 py-1">
+            <div className="flex items-center gap-1 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-xl px-1.5 py-1">
               <button
                 type="button"
                 onClick={() => scrollToPage(currentPage - 1, false)}
                 disabled={currentPage <= 1}
-                className="p-1 rounded text-slate-300 hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-colors"
+                className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] disabled:opacity-35 disabled:pointer-events-none nx-ease"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
@@ -589,9 +589,9 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
                   value={pageInput}
                   onChange={(e) => setPageInput(e.target.value)}
                   aria-label="Current page number"
-                  className="w-9 text-center text-xs font-mono tabular-nums bg-slate-900 border border-slate-700/80 rounded px-1 py-0.5 text-slate-100 focus:outline-none focus:border-cyan-400"
+                  className="w-9 text-center text-xs font-mono tabular-nums bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg px-1 py-0.5 text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
-                <span className="text-xs font-mono tabular-nums text-slate-400 pr-1">
+                <span className="text-xs font-mono tabular-nums text-[var(--text-muted)] pr-1">
                   / {numPages}
                 </span>
               </form>
@@ -599,7 +599,7 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
                 type="button"
                 onClick={() => scrollToPage(currentPage + 1, false)}
                 disabled={currentPage >= numPages}
-                className="p-1 rounded text-slate-300 hover:bg-slate-800 disabled:opacity-35 disabled:pointer-events-none transition-colors"
+                className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] disabled:opacity-35 disabled:pointer-events-none nx-ease"
                 aria-label="Next page"
               >
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -608,22 +608,22 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
           )}
 
           {/* Zoom Controls */}
-          <div className="flex items-center gap-1 bg-slate-950/70 border border-slate-800 rounded-lg px-1.5 py-1">
+          <div className="flex items-center gap-1 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-xl px-1.5 py-1">
             <button
               type="button"
               onClick={() => setZoom((z) => Math.max(0.5, +(z - 0.15).toFixed(2)))}
-              className="p-1 rounded text-slate-300 hover:bg-slate-800 transition-colors"
+              className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] nx-ease"
               aria-label="Zoom out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-xs font-mono tabular-nums text-slate-300 w-11 text-center">
+            <span className="text-xs font-mono tabular-nums text-[var(--text-primary)] w-11 text-center">
               {Math.round(zoom * 100)}%
             </span>
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(3.0, +(z + 0.15).toFixed(2)))}
-              className="p-1 rounded text-slate-300 hover:bg-slate-800 transition-colors"
+              className="p-1 rounded-lg text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] nx-ease"
               aria-label="Zoom in"
             >
               <ZoomIn className="w-3.5 h-3.5" />
@@ -631,7 +631,7 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
             <button
               type="button"
               onClick={() => setZoom(compact ? 0.85 : 1.05)}
-              className="p-1 rounded text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition-colors"
+              className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] nx-ease"
               aria-label="Reset zoom"
             >
               <RotateCcw className="w-3 h-3" />
@@ -646,10 +646,10 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="flex-1 overflow-auto p-4 pb-16 space-y-5 bg-[#070c17]"
+        className="flex-1 overflow-auto p-4 pb-16 space-y-5 bg-[var(--bg-subtle)]"
       >
         {renderError && (
-          <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-200 text-sm">
+          <div className="p-4 rounded-2xl bg-rose-500/12 border border-rose-500/35 text-rose-500 text-sm">
             {renderError}
           </div>
         )}
@@ -661,7 +661,7 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
                 {[1, 2].map((n) => (
                   <div
                     key={n}
-                    className="h-96 rounded-lg bg-slate-900/70 border border-slate-800 animate-pulse"
+                    className="h-96 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] animate-pulse"
                   />
                 ))}
               </div>
@@ -696,16 +696,16 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
               alt={documentFile.fileName}
               referrerPolicy="no-referrer"
               style={{ width: `${Math.round(zoom * 100)}%`, maxWidth: 'none' }}
-              className="rounded-lg border border-slate-700/70 shadow-xl bg-slate-900"
+              className="rounded-xl border border-[var(--border-hairline)] shadow-xl bg-white"
             />
           </div>
         )}
 
         {documentFile.mimeType.startsWith('text/') && (
-          <div className="max-w-3xl mx-auto p-5 rounded-xl bg-slate-900/80 border border-slate-800">
+          <div className="max-w-3xl mx-auto p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
             <pre
               style={{ fontSize: `${Math.round(13 * zoom)}px` }}
-              className="whitespace-pre-wrap font-mono text-slate-200 leading-relaxed"
+              className="whitespace-pre-wrap font-mono text-[var(--text-primary)] leading-relaxed"
             >
               {renderTextWithQuoteHighlight(
                 documentFile.textPreview || '',
@@ -719,7 +719,7 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
       {/* Floating Jump-to-Page Scrubber Bar for multi-page PDFs */}
       {documentFile.mimeType === 'application/pdf' && numPages > 1 && (
         <div className="pointer-events-none absolute bottom-3 left-0 right-0 z-20 flex justify-center px-3">
-          <div className="pointer-events-auto flex items-center gap-2 px-3 py-1 rounded-xl bg-[#0B1120]/95 backdrop-blur-md border border-slate-700/90 shadow-2xl text-xs">
+          <div className="pointer-events-auto flex items-center gap-2 px-3 py-1 rounded-xl nx-glass border border-[var(--border-strong)] shadow-2xl text-xs">
             <input
               type="range"
               min={1}
@@ -727,9 +727,9 @@ export const PdfInteractiveViewer: React.FC<PdfInteractiveViewerProps> = ({
               value={currentPage}
               onChange={(e) => scrollToPage(parseInt(e.target.value, 10), false)}
               aria-label="Jump to page scrubber"
-              className="w-28 sm:w-40 accent-cyan-400 cursor-pointer"
+              className="w-28 sm:w-40 accent-[var(--accent-primary)] cursor-pointer"
             />
-            <span className="font-mono tabular-nums text-[11px] text-slate-300">
+            <span className="font-mono tabular-nums text-[11px] text-[var(--text-primary)]">
               {currentPage} / {numPages}
             </span>
           </div>
@@ -747,7 +747,7 @@ function renderTextWithQuoteHighlight(text: string, quote?: string): React.React
   return (
     <>
       {text.slice(0, idx)}
-      <mark className="bg-cyan-500/30 text-cyan-100 rounded px-0.5 ring-1 ring-emerald-400/60">
+      <mark className="bg-[var(--accent-soft)] text-[var(--accent-primary)] rounded px-0.5 ring-1 ring-[var(--accent-border)]">
         {text.slice(idx, end)}
       </mark>
       {text.slice(end)}

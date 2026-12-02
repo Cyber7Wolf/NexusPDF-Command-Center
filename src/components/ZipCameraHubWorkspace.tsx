@@ -584,12 +584,12 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                   }))
                 }
                 style={{ paddingLeft: `${12 + depth * 16}px` }}
-                className="w-full flex items-center gap-2 py-2 pr-4 text-left text-xs font-medium text-cyan-200 hover:bg-slate-800/45 border-b border-slate-800/40"
+                className="w-full flex items-center gap-2 py-2 pr-4 text-left text-xs font-medium text-[var(--accent-primary)] hover:bg-[var(--bg-subtle)] border-b border-[var(--border-hairline)]"
               >
                 {isClosed ? (
-                  <Folder className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <Folder className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 ) : (
-                  <FolderOpen className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <FolderOpen className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 )}
                 <span className="truncate">{folder.name}/</span>
               </button>
@@ -602,21 +602,21 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
           <div
             key={`${entry.path}-${index}`}
             style={{ paddingLeft: `${12 + depth * 16}px` }}
-            className="flex items-center justify-between gap-2 py-2 pr-4 border-b border-slate-800/50 hover:bg-slate-800/35 text-xs"
+            className="flex items-center justify-between gap-2 py-2 pr-4 border-b border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] text-xs"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <FileIcon className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-              <span className="font-mono text-slate-200 truncate">{entry.name}</span>
+              <FileIcon className="w-3.5 h-3.5 text-[var(--text-muted)] shrink-0" />
+              <span className="font-mono text-[var(--text-primary)] truncate">{entry.name}</span>
             </div>
             <div className="flex items-center gap-3 shrink-0">
-              <span className="font-mono tabular-nums text-slate-400">
+              <span className="font-mono tabular-nums text-[var(--text-muted)]">
                 {formatBytes(entry.uncompressedSize)}
               </span>
               <div className="inline-flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => handlePreviewZipEntry(entry)}
-                  className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-cyan-300"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                   title="Preview PDF, image, or text inside ZIP"
                   aria-label={`Preview ${entry.name}`}
                 >
@@ -625,7 +625,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={() => triggerDownload(entry.data, entry.name)}
-                  className="p-1.5 rounded hover:bg-slate-800 text-slate-300 hover:text-emerald-300"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-emerald-500"
                   title="Extract single file"
                   aria-label={`Extract ${entry.name}`}
                 >
@@ -636,7 +636,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                   onClick={() =>
                     setZipEntries((prev) => prev.filter((_, i) => i !== index))
                   }
-                  className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-rose-400"
+                  className="p-1.5 rounded-lg hover:bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-rose-500"
                   title="Remove from archive"
                   aria-label={`Remove ${entry.name}`}
                 >
@@ -651,20 +651,20 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
   };
 
   return (
-    <div className="flex flex-col min-h-full bg-[#090D16]">
-      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/80">
+    <div className="flex flex-col min-h-full bg-[var(--bg-canvas)]">
+      <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 nx-glass border-b border-[var(--border-hairline)]">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-medium text-slate-200 whitespace-nowrap"
+            className="lg:hidden px-2.5 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap"
           >
             Menu
           </button>
-          <h1 className="font-display text-base sm:text-lg font-semibold text-slate-50 truncate">
-            ZIP Archive Explorer & Camera Scanner
+          <h1 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] truncate">
+            ZIP Archive Explorer &amp; Camera Scanner
           </h1>
-          <div className="hidden md:flex items-center gap-2 text-xs text-slate-400 whitespace-nowrap">
+          <div className="hidden md:flex items-center gap-2 text-xs text-[var(--text-muted)] whitespace-nowrap">
             <span aria-hidden="true">·</span>
             <span>Client-Side JSZip</span>
             <span aria-hidden="true">·</span>
@@ -675,26 +675,26 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
 
       <div className="flex-1 px-5 lg:px-7 py-5 space-y-5 max-w-[1440px] w-full mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#111827] border border-slate-800">
+          <div className="inline-flex items-center gap-1 p-1 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
             <button
               type="button"
               onClick={() => setTab('zip')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium nx-ease ${
                 tab === 'zip'
-                  ? 'bg-slate-800 text-cyan-300 border border-cyan-500/35'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
               }`}
             >
               <Archive className="w-3.5 h-3.5" />
-              ZIP Explorer & Bundler
+              ZIP Explorer &amp; Bundler
             </button>
             <button
               type="button"
               onClick={() => setTab('camera')}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium nx-ease ${
                 tab === 'camera'
-                  ? 'bg-slate-800 text-emerald-300 border border-emerald-500/35'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
               }`}
             >
               <Camera className="w-3.5 h-3.5" />
@@ -704,10 +704,10 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
 
           {(statusMsg || errorMsg) && (
             <div
-              className={`px-3.5 py-2 rounded-lg text-xs font-medium border ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium border ${
                 errorMsg
-                  ? 'bg-rose-950/40 border-rose-500/40 text-rose-200'
-                  : 'bg-emerald-950/30 border-emerald-500/35 text-emerald-200'
+                  ? 'bg-rose-500/12 border-rose-500/35 text-rose-500'
+                  : 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)]'
               }`}
             >
               {errorMsg || statusMsg}
@@ -730,13 +730,13 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                     handleAddFilesToZip(files);
                   }
                 }}
-                className="rounded-2xl border-2 border-dashed border-slate-700/80 bg-[#111827]/70 p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
+                className="rounded-[20px] border-2 border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 flex flex-col sm:flex-row items-center justify-between gap-4"
               >
                 <div className="text-center sm:text-left">
-                  <p className="text-sm font-semibold text-slate-100">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     Drop a .ZIP archive to browse folder tree, or drop mixed files to bundle
                   </p>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-[var(--text-muted)] mt-1">
                     Preview PDFs, images, and text entries inside the archive without extracting to disk.
                   </p>
                 </div>
@@ -744,15 +744,15 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                   <button
                     type="button"
                     onClick={() => zipOpenInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease"
                   >
-                    <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                    <Upload className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                     Open .ZIP
                   </button>
                   <button
                     type="button"
                     onClick={() => zipAddFilesInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Add Files
@@ -782,16 +782,16 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
               </div>
 
               {/* Hierarchical Folder Tree & File Explorer */}
-              <div className="rounded-2xl border border-slate-800 bg-[#111827]/85 overflow-hidden">
-                <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-200 tabular-nums">
+              <div className="rounded-[20px] nx-card overflow-hidden">
+                <div className="px-4 py-3 border-b border-[var(--border-hairline)] flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] tabular-nums">
                     Archive Folder Tree ({zipEntries.length} files)
                   </span>
                   {zipEntries.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setZipEntries([])}
-                      className="text-xs text-slate-400 hover:text-rose-400"
+                      className="text-xs text-[var(--text-muted)] hover:text-rose-500"
                     >
                       Clear All
                     </button>
@@ -799,7 +799,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                 </div>
 
                 {zipEntries.length === 0 ? (
-                  <div className="p-10 text-center text-xs text-slate-500">
+                  <div className="p-10 text-center text-xs text-[var(--text-muted)]">
                     No files staged. Drop a .zip archive to browse its contents or add mixed files to bundle.
                   </div>
                 ) : (
@@ -811,26 +811,26 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
             </div>
 
             {/* ZIP Packager Sidebar */}
-            <aside className="xl:col-span-4 rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
-              <h2 className="font-display text-sm font-semibold text-slate-100">
+            <aside className="xl:col-span-4 rounded-[20px] nx-card p-5 space-y-4">
+              <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                 Archive Bundler
               </h2>
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label className="block text-xs text-[var(--text-muted)] mb-1">
                     Output Archive Filename
                   </label>
                   <input
                     type="text"
                     value={zipName}
                     onChange={(e) => setZipName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg bg-[#090D16] border border-slate-700 text-xs font-mono text-slate-100"
+                    className="w-full px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-mono text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1.5">
+                  <label className="block text-xs text-[var(--text-muted)] mb-1.5">
                     DEFLATE Compression Level
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -843,10 +843,10 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                         key={opt.lvl}
                         type="button"
                         onClick={() => setCompressionLevel(opt.lvl)}
-                        className={`py-2 rounded-lg border text-xs font-medium ${
+                        className={`py-2 rounded-xl border text-xs font-medium nx-ease ${
                           compressionLevel === opt.lvl
-                            ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                            : 'border-slate-800 bg-[#090D16] text-slate-400'
+                            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-muted)]'
                         }`}
                       >
                         {opt.label}
@@ -855,9 +855,9 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-1 text-xs font-mono tabular-nums text-slate-400">
+                <div className="pt-1 text-xs font-mono tabular-nums text-[var(--text-muted)]">
                   Total Uncompressed:{' '}
-                  <span className="text-slate-200">
+                  <span className="text-[var(--text-primary)]">
                     {formatBytes(
                       zipEntries.reduce((acc, e) => acc + e.uncompressedSize, 0)
                     )}
@@ -867,14 +867,14 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
 
               {zipProgress !== null && (
                 <div className="space-y-1">
-                  <div className="flex justify-between text-[11px] font-mono text-cyan-300 tabular-nums">
+                  <div className="flex justify-between text-[11px] font-mono text-[var(--accent-primary)] tabular-nums">
                     <span>Compressing archive...</span>
                     <span>{zipProgress}%</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                     <div
-                      className="h-full bg-cyan-400 transition-all"
-                      style={{ width: `${zipProgress}%` }}
+                      className="h-full transition-all"
+                      style={{ width: `${zipProgress}%`, background: 'var(--accent-gradient)' }}
                     />
                   </div>
                 </div>
@@ -884,7 +884,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                 type="button"
                 disabled={zipEntries.length === 0 || isBusy}
                 onClick={handleBuildAndDownloadZip}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-40 text-xs font-semibold"
               >
                 <Download className="w-4 h-4" />
                 {isBusy ? 'Packaging ZIP...' : 'Bundle & Download .ZIP'}
@@ -897,11 +897,11 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
         {tab === 'camera' && (
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
             <div className="xl:col-span-7 space-y-4">
-              <div className="rounded-2xl border border-slate-800 bg-[#111827] overflow-hidden">
-                <div className="px-4 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-[20px] nx-card overflow-hidden">
+                <div className="px-4 py-3 border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Camera className="w-4 h-4 text-emerald-400" />
-                    <span className="text-xs font-semibold text-slate-100">
+                    <Camera className="w-4 h-4 text-[var(--accent-primary)]" />
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">
                       Document Scanner Viewfinder
                     </span>
                   </div>
@@ -910,7 +910,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={handleStartCamera}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                       >
                         <Camera className="w-3.5 h-3.5" />
                         Start Camera
@@ -919,7 +919,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={stopCamera}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/40 bg-rose-950/40 text-rose-200 text-xs font-medium"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-500/35 bg-rose-500/12 text-rose-500 text-xs font-medium"
                       >
                         <VideoOff className="w-3.5 h-3.5" />
                         Stop Camera
@@ -929,9 +929,9 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={() => scanPhotoInputRef.current?.click()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-[#090D16] hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease"
                     >
-                      <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                      <Upload className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                       Upload Photo
                     </button>
                     <input
@@ -976,7 +976,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={handleCaptureCameraFrame}
-                        className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold shadow-xl"
+                        className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full nx-btn-primary nx-pressable text-xs font-semibold shadow-xl"
                       >
                         <Camera className="w-4 h-4" />
                         Capture Page
@@ -985,20 +985,20 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                   ) : (
                     <div className="p-8 text-center space-y-2 max-w-md">
                       {cameraError ? (
-                        <p className="text-xs text-amber-300 leading-relaxed">
+                        <p className="text-xs text-amber-400 leading-relaxed">
                           {cameraError}
                         </p>
                       ) : (
                         <p className="text-xs text-slate-400 leading-relaxed">
-                          Click Start Camera to capture document snaps via webcam/phone, or upload an image to apply high-contrast B&W Document Scan filtering.
+                          Click Start Camera to capture document snaps via webcam/phone, or upload an image to apply high-contrast B&amp;W Document Scan filtering.
                         </p>
                       )}
                     </div>
                   )}
                 </div>
 
-                <div className="px-4 py-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-[#090D16]/70">
-                  <span className="text-xs text-slate-400">Scan Filter Mode:</span>
+                <div className="px-4 py-3 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-subtle)]">
+                  <span className="text-xs text-[var(--text-muted)]">Scan Filter Mode:</span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {(
                       [
@@ -1012,10 +1012,10 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                         key={f.id}
                         type="button"
                         onClick={() => setActiveFilter(f.id)}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                        className={`px-2.5 py-1 rounded-xl text-xs font-medium border nx-ease ${
                           activeFilter === f.id
-                            ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                            : 'border-slate-800 bg-[#111827] text-slate-400'
+                            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
                         }`}
                       >
                         {f.label}
@@ -1026,21 +1026,21 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
               </div>
             </div>
 
-            <aside className="xl:col-span-5 rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4">
+            <aside className="xl:col-span-5 rounded-[20px] nx-card p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="font-display text-sm font-semibold text-slate-100">
+                <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                   Captured Pages ({scannedPages.length})
                 </h2>
-                <div className="inline-flex p-0.5 rounded-lg bg-[#090D16] border border-slate-800 text-xs">
+                <div className="inline-flex p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs">
                   {(['a4', 'letter', 'fit'] as const).map((sz) => (
                     <button
                       key={sz}
                       type="button"
                       onClick={() => setScanPageSize(sz)}
-                      className={`px-2.5 py-1 rounded uppercase ${
+                      className={`px-2.5 py-1 rounded-lg uppercase ${
                         scanPageSize === sz
-                          ? 'bg-cyan-500/20 text-cyan-300'
-                          : 'text-slate-400'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                          : 'text-[var(--text-muted)]'
                       }`}
                     >
                       {sz}
@@ -1050,17 +1050,17 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
               </div>
 
               {scannedPages.length === 0 ? (
-                <div className="py-10 text-center text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">
-                  Captured or uploaded document photos appear here for reordering & PDF compilation.
+                <div className="py-10 text-center text-xs text-[var(--text-muted)] border border-dashed border-[var(--border-hairline)] rounded-2xl">
+                  Captured or uploaded document photos appear here for reordering &amp; PDF compilation.
                 </div>
               ) : (
                 <div className="space-y-3 max-h-[420px] overflow-y-auto pr-1">
                   {scannedPages.map((scan, idx) => (
                     <div
                       key={scan.id}
-                      className="rounded-xl bg-[#090D16] border border-slate-800 p-3 flex gap-3 items-start"
+                      className="rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3 flex gap-3 items-start"
                     >
-                      <div className="w-20 h-24 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0">
+                      <div className="w-20 h-24 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-hidden flex items-center justify-center shrink-0">
                         <img
                           src={scan.filteredDataUrl}
                           alt={`Scan ${idx + 1}`}
@@ -1071,7 +1071,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
 
                       <div className="flex-1 min-w-0 space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-mono tabular-nums text-slate-200">
+                          <span className="text-xs font-mono tabular-nums text-[var(--text-primary)]">
                             Scan #{idx + 1}
                           </span>
                           <div className="flex items-center gap-1">
@@ -1086,7 +1086,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                                   return cp;
                                 })
                               }
-                              className="p-1 text-slate-400 hover:text-slate-100 disabled:opacity-25"
+                              className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-25"
                               aria-label="Move earlier"
                             >
                               <ArrowLeft className="w-3.5 h-3.5" />
@@ -1102,7 +1102,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                                   return cp;
                                 })
                               }
-                              className="p-1 text-slate-400 hover:text-slate-100 disabled:opacity-25"
+                              className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-25"
                               aria-label="Move later"
                             >
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -1118,7 +1118,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                                   )
                                 )
                               }
-                              className="p-1 text-slate-400 hover:text-cyan-300"
+                              className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                               aria-label="Rotate 90 degrees"
                             >
                               <RotateCw className="w-3.5 h-3.5" />
@@ -1130,7 +1130,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                                   prev.filter((p) => p.id !== scan.id)
                                 )
                               }
-                              className="p-1 text-slate-400 hover:text-rose-400"
+                              className="p-1 text-[var(--text-muted)] hover:text-rose-500"
                               aria-label="Delete scan"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1144,10 +1144,10 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                               key={f}
                               type="button"
                               onClick={() => handleChangeScanFilter(scan.id, f)}
-                              className={`px-2 py-0.5 rounded text-[11px] capitalize border ${
+                              className={`px-2 py-0.5 rounded-lg text-[11px] capitalize border ${
                                 scan.filter === f
-                                  ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
-                                  : 'border-slate-800 bg-slate-900 text-slate-400'
+                                  ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)]'
                               }`}
                             >
                               {f === 'bw' ? 'B&W Scan' : f}
@@ -1164,7 +1164,7 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                 type="button"
                 disabled={scannedPages.length === 0 || isBusy}
                 onClick={handleCompileScannedPdf}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-40 text-xs font-semibold"
               >
                 <Download className="w-4 h-4" />
                 {isBusy
@@ -1178,12 +1178,12 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
 
       {/* ZIP File Preview Modal (Images, Text, AND PDFs) */}
       {previewEntry && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-3xl max-h-[85vh] rounded-2xl bg-[#111827] border border-slate-700 flex flex-col overflow-hidden">
-            <div className="px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-3xl max-h-[85vh] rounded-[20px] nx-card border border-[var(--border-strong)] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-4 py-3 border-b border-[var(--border-hairline)] flex items-center justify-between">
               <div className="flex items-center gap-2 min-w-0">
-                <FileText className="w-4 h-4 text-cyan-400 shrink-0" />
-                <span className="text-xs font-mono text-slate-200 truncate">
+                <FileText className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
+                <span className="text-xs font-mono text-[var(--text-primary)] truncate">
                   {previewEntry.name}
                 </span>
               </div>
@@ -1195,13 +1195,13 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                   }
                   setPreviewEntry(null);
                 }}
-                className="p-1 text-slate-400 hover:text-slate-100"
+                className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 aria-label="Close preview"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex-1 overflow-auto p-4 bg-[#090D16]">
+            <div className="flex-1 overflow-auto p-4 bg-[var(--bg-subtle)]">
               {previewEntry.kind === 'image' ? (
                 <img
                   src={previewEntry.content}
@@ -1212,19 +1212,19 @@ export const ZipCameraHubWorkspace: React.FC<ZipCameraHubWorkspaceProps> = ({
                 <div className="space-y-4 flex flex-col items-center">
                   {(previewEntry.pdfPageImages || []).map((imgUrl, idx) => (
                     <div key={idx} className="space-y-1 text-center">
-                      <div className="text-[11px] font-mono text-slate-400">
+                      <div className="text-[11px] font-mono text-[var(--text-muted)]">
                         Page {idx + 1}
                       </div>
                       <img
                         src={imgUrl}
                         alt={`PDF page ${idx + 1}`}
-                        className="max-w-full rounded border border-slate-800 shadow-lg bg-white"
+                        className="max-w-full rounded border border-[var(--border-hairline)] shadow-lg bg-white"
                       />
                     </div>
                   ))}
                 </div>
               ) : (
-                <pre className="text-xs font-mono text-slate-200 whitespace-pre-wrap leading-relaxed">
+                <pre className="text-xs font-mono text-[var(--text-primary)] whitespace-pre-wrap leading-relaxed">
                   {previewEntry.content}
                 </pre>
               )}

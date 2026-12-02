@@ -135,12 +135,12 @@ const LazyThumbnailCard: React.FC<ThumbnailCardProps> = ({
       }}
       className={`group relative rounded-xl p-1.5 border transition-all cursor-pointer select-none ${
         isCurrent
-          ? 'bg-cyan-500/12 border-cyan-400 shadow-[0_0_16px_-4px_rgba(6,182,212,0.5)]'
-          : 'bg-[#0b1220] border-slate-800 hover:border-slate-600'
+          ? 'bg-[var(--accent-soft)] border-[var(--accent-primary)] shadow-[var(--card-shadow)]'
+          : 'bg-[var(--bg-elevated)] border-[var(--border-hairline)] hover:border-[var(--border-strong)]'
       }`}
     >
       <div
-        className="relative w-full rounded-lg overflow-hidden bg-slate-900 border border-slate-800"
+        className="relative w-full rounded-lg overflow-hidden bg-[var(--bg-subtle)] border border-[var(--border-hairline)]"
         style={{ paddingBottom: `${Math.min(180, Math.max(60, ratioPct))}%` }}
       >
         <canvas
@@ -150,14 +150,14 @@ const LazyThumbnailCard: React.FC<ThumbnailCardProps> = ({
           }`}
         />
         {!rendered && (
-          <div className="absolute inset-0 flex items-center justify-center bg-slate-900/90 text-[10px] font-mono tabular-nums text-slate-600">
+          <div className="absolute inset-0 flex items-center justify-center bg-[var(--bg-surface)] text-[10px] font-mono tabular-nums text-[var(--text-muted)]">
             #{pageNumber}
           </div>
         )}
       </div>
 
       <div className="mt-1.5 flex items-center justify-between gap-1 px-0.5">
-        <span className="text-[11px] font-mono tabular-nums text-slate-300">
+        <span className="text-[11px] font-mono tabular-nums text-[var(--text-secondary)]">
           {pageNumber}
         </span>
 
@@ -170,7 +170,7 @@ const LazyThumbnailCard: React.FC<ThumbnailCardProps> = ({
           <button
             type="button"
             onClick={() => onRotatePage(pageNumber, -90)}
-            className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
+            className="p-1 rounded hover:bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--accent-primary)] cursor-pointer"
             title="Rotate 90° CCW"
             aria-label={`Rotate page ${pageNumber} counter-clockwise`}
           >
@@ -179,7 +179,7 @@ const LazyThumbnailCard: React.FC<ThumbnailCardProps> = ({
           <button
             type="button"
             onClick={() => onRotatePage(pageNumber, 90)}
-            className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-cyan-300"
+            className="p-1 rounded hover:bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--accent-primary)] cursor-pointer"
             title="Rotate 90° CW"
             aria-label={`Rotate page ${pageNumber} clockwise`}
           >
@@ -188,7 +188,7 @@ const LazyThumbnailCard: React.FC<ThumbnailCardProps> = ({
           <button
             type="button"
             onClick={() => onDuplicatePage(pageNumber)}
-            className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-emerald-300"
+            className="p-1 rounded hover:bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-[var(--accent-secondary)] cursor-pointer"
             title="Duplicate page"
             aria-label={`Duplicate page ${pageNumber}`}
           >
@@ -198,7 +198,7 @@ const LazyThumbnailCard: React.FC<ThumbnailCardProps> = ({
             <button
               type="button"
               onClick={() => onDeletePage(pageNumber)}
-              className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-rose-400"
+              className="p-1 rounded hover:bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-rose-500 cursor-pointer"
               title="Delete page"
               aria-label={`Delete page ${pageNumber}`}
             >

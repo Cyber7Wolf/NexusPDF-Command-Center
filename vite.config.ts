@@ -26,8 +26,8 @@ export default defineConfig(() => {
           short_name: 'OmniDoc',
           description:
             '100% offline-capable PDF & universal file command center with e-book reader, e-signatures, privacy vault, and Gemini AI document intelligence.',
-          theme_color: '#090D16',
-          background_color: '#090D16',
+          theme_color: '#09090B',
+          background_color: '#09090B',
           display: 'standalone',
           start_url: '/',
           scope: '/',

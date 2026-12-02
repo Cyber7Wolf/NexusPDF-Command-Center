@@ -409,14 +409,14 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
           variant === 'sticky'
             ? '#fef08a'
             : variant === 'callout'
-              ? '#ecfeff'
+              ? '#f5f3ff'
               : 'transparent',
         borderColor:
           variant === 'sticky'
             ? '#eab308'
             : variant === 'callout'
-              ? '#06b6d4'
-              : '#06b6d4',
+              ? '#8b5cf6'
+              : '#8b5cf6',
         opacity: 1,
         rotation: 0,
       };
@@ -739,11 +739,11 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
   }, [pageOverlays]);
 
   const handleSizeCls = isCoarsePointer
-    ? 'w-7 h-7 -bottom-3.5 -right-3.5 ring-2 ring-cyan-400/70 shadow-[0_0_12px_rgba(6,182,212,0.8)]'
+    ? 'w-7 h-7 -bottom-3.5 -right-3.5 ring-2 ring-[var(--accent-primary)]/70 shadow-[0_0_12px_var(--accent-border)]'
     : 'w-3.5 h-3.5 -bottom-1.5 -right-1.5';
 
   const rotateHandleCls = isCoarsePointer
-    ? 'w-7 h-7 -top-8 left-1/2 -translate-x-1/2 ring-2 ring-emerald-400/70'
+    ? 'w-7 h-7 -top-8 left-1/2 -translate-x-1/2 ring-2 ring-[var(--accent-secondary)]/70'
     : 'w-5 h-5 -top-6 left-1/2 -translate-x-1/2';
 
   const canvasFilterStyle = useMemo(() => {
@@ -772,7 +772,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
       <div
         style={{ width: `${cssWidth}px`, height: `${cssHeight}px` }}
         className={`relative rounded-sm shadow-2xl bg-white select-none transition-shadow ${
-          isCurrent ? 'ring-2 ring-cyan-400/80' : 'ring-1 ring-slate-700/80'
+          isCurrent ? 'ring-2 ring-[var(--accent-primary)]' : 'ring-1 ring-[var(--border-strong)]'
         }`}
       >
         <div
@@ -786,8 +786,8 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
             }`}
           />
           {!rendered && (
-            <div className="absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center gap-2 text-slate-500">
-              <div className="w-8 h-8 rounded-full border-2 border-slate-700 border-t-cyan-400 animate-spin" />
+            <div className="absolute inset-0 bg-[var(--bg-elevated)] flex flex-col items-center justify-center gap-2 text-[var(--text-muted)]">
+              <div className="w-8 h-8 rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent-primary)] animate-spin" />
               <span className="text-xs font-mono tabular-nums">
                 Page {pageNumber}
               </span>
@@ -801,7 +801,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
             className="pointer-events-none absolute inset-0 z-10"
             style={{
               backgroundImage:
-                'linear-gradient(to right, rgba(6,182,212,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(6,182,212,0.22) 1px, transparent 1px)',
+                'linear-gradient(to right, rgba(139,92,246,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(139,92,246,0.22) 1px, transparent 1px)',
               backgroundSize: '36px 36px',
             }}
           />
@@ -823,13 +823,13 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
           {snapGuides.v !== undefined && (
             <div
               style={{ left: `${snapGuides.v * 100}%` }}
-              className="pointer-events-none absolute top-0 bottom-0 w-px bg-cyan-400/80 shadow-[0_0_8px_rgba(6,182,212,0.9)]"
+              className="pointer-events-none absolute top-0 bottom-0 w-px bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-border)]"
             />
           )}
           {snapGuides.h !== undefined && (
             <div
               style={{ top: `${snapGuides.h * 100}%` }}
-              className="pointer-events-none absolute left-0 right-0 h-px bg-cyan-400/80 shadow-[0_0_8px_rgba(6,182,212,0.9)]"
+              className="pointer-events-none absolute left-0 right-0 h-px bg-[var(--accent-primary)] shadow-[0_0_8px_var(--accent-border)]"
             />
           )}
 
@@ -847,7 +847,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                 }}
                 className={`pointer-events-none absolute rounded-xs ${
                   isActiveMatch
-                    ? 'bg-emerald-400/45 ring-2 ring-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.75)]'
+                    ? 'bg-violet-500/35 ring-2 ring-violet-500 shadow-[0_0_12px_rgba(139,92,246,0.65)]'
                     : 'bg-amber-300/35 ring-1 ring-amber-400/80'
                 }`}
               />
@@ -878,8 +878,8 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                   title="Click to edit PDF text inline"
                   className={`absolute cursor-text rounded-xs transition-colors ${
                     hoveredBlockId === blk.id || toolMode === 'edit-native-text'
-                      ? 'border border-dashed border-cyan-500/75 bg-cyan-400/10'
-                      : 'border border-transparent hover:border-cyan-400/50'
+                      ? 'border border-dashed border-[var(--accent-primary)]/75 bg-[var(--accent-soft)]'
+                      : 'border border-transparent hover:border-[var(--accent-primary)]/50'
                   }`}
                 />
               ))}
@@ -903,7 +903,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                       <polyline
                         points={pts}
                         fill="none"
-                        stroke="#06b6d4"
+                        stroke="#8b5cf6"
                         strokeWidth={stroke.strokeWidth * 1.4 + 8}
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -1058,10 +1058,10 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                     isSelected
                       ? isStickyCollapsed
                         ? 'z-30'
-                        : 'ring-2 ring-cyan-400 z-30'
+                        : 'ring-2 ring-[var(--accent-primary)] z-30'
                       : isStickyCollapsed
                         ? ''
-                        : 'hover:ring-1 hover:ring-cyan-400/60'
+                        : 'hover:ring-1 hover:ring-[var(--accent-primary)]/60'
                   } ${isEditing ? 'cursor-text' : 'cursor-move'}`}
                 >
                   {isStickyCollapsed && (
@@ -1077,7 +1077,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                       }}
                       title={item.text}
                       className={`w-7 h-7 rounded-full bg-amber-400 text-slate-950 border-2 shadow-lg flex items-center justify-center hover:scale-110 transition-transform ${
-                        isSelected ? 'border-cyan-400 ring-2 ring-cyan-400/60' : 'border-slate-950'
+                        isSelected ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/60' : 'border-slate-900'
                       }`}
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
@@ -1199,7 +1199,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                               mutated: false,
                             };
                           }}
-                          className={`absolute rounded-full bg-cyan-400 border-2 border-slate-950 cursor-nwse-resize ${handleSizeCls}`}
+                          className={`absolute rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)] cursor-nwse-resize ${handleSizeCls}`}
                           title="Drag to resize"
                         />
                       )}
@@ -1242,7 +1242,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                     transform: item.rotation ? `rotate(${item.rotation}deg)` : undefined,
                   }}
                   className={`absolute cursor-move ${
-                    isSelected ? 'ring-2 ring-cyan-400 z-30' : 'hover:ring-1 hover:ring-cyan-400/60'
+                    isSelected ? 'ring-2 ring-[var(--accent-primary)] z-30' : 'hover:ring-1 hover:ring-[var(--accent-primary)]/60'
                   }`}
                 >
                   <img
@@ -1272,7 +1272,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                             mutated: false,
                           };
                         }}
-                        className={`absolute rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center cursor-grab shadow ${rotateHandleCls}`}
+                        className={`absolute rounded-full bg-[var(--accent-secondary)] text-white flex items-center justify-center cursor-grab shadow ${rotateHandleCls}`}
                         title="Drag to rotate"
                       >
                         <RotateCw className="w-3 h-3" />
@@ -1297,7 +1297,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                             mutated: false,
                           };
                         }}
-                        className={`absolute rounded-full bg-cyan-400 border-2 border-slate-950 cursor-nwse-resize ${handleSizeCls}`}
+                        className={`absolute rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)] cursor-nwse-resize ${handleSizeCls}`}
                         title="Drag to resize"
                       />
                     </>
@@ -1339,7 +1339,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                     transform: item.rotation ? `rotate(${item.rotation}deg)` : undefined,
                   }}
                   className={`absolute cursor-move flex items-center justify-center ${
-                    isSelected ? 'ring-2 ring-cyan-400 z-30' : 'hover:ring-1 hover:ring-cyan-400/50'
+                    isSelected ? 'ring-2 ring-[var(--accent-primary)] z-30' : 'hover:ring-1 hover:ring-[var(--accent-primary)]/50'
                   }`}
                 >
                   {item.shapeType === 'redact' && (
@@ -1452,7 +1452,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                           mutated: false,
                         };
                       }}
-                      className={`absolute rounded-full bg-cyan-400 border-2 border-slate-950 cursor-nwse-resize ${handleSizeCls}`}
+                      className={`absolute rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)] cursor-nwse-resize ${handleSizeCls}`}
                     />
                   )}
                 </div>
@@ -1494,7 +1494,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                     transform: item.rotation ? `rotate(${item.rotation}deg)` : undefined,
                   }}
                   className={`absolute cursor-move border-2 rounded-md bg-white/88 flex items-center justify-center px-2 font-mono font-bold tracking-wider text-xs sm:text-sm ${
-                    isSelected ? 'ring-2 ring-cyan-400 z-30' : ''
+                    isSelected ? 'ring-2 ring-[var(--accent-primary)] z-30' : ''
                   }`}
                 >
                   <span className="truncate">{item.text}</span>
@@ -1519,7 +1519,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                           mutated: false,
                         };
                       }}
-                      className={`absolute rounded-full bg-cyan-400 border-2 border-slate-950 cursor-nwse-resize ${handleSizeCls}`}
+                      className={`absolute rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)] cursor-nwse-resize ${handleSizeCls}`}
                     />
                   )}
                 </div>
@@ -1564,10 +1564,10 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                 }}
                 className={`absolute rounded-xs transition-shadow ${
                   testFillMode
-                    ? 'bg-sky-50/90 border border-sky-500/70'
+                    ? 'bg-indigo-50/90 border border-indigo-500/70'
                     : isSelected
-                      ? 'bg-cyan-500/15 border-2 border-cyan-400 z-30 cursor-move'
-                      : 'bg-emerald-500/12 border border-emerald-500/60 cursor-move'
+                      ? 'bg-violet-500/15 border-2 border-violet-500 z-30 cursor-move'
+                      : 'bg-amber-500/12 border border-amber-500/60 cursor-move'
                 }`}
               >
                 {testFillMode ? (
@@ -1619,7 +1619,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                             false
                           )
                         }
-                        className="w-4 h-4 accent-cyan-600"
+                        className="w-4 h-4 accent-violet-600"
                       />
                     </label>
                   ) : f.fieldType === 'radio' ? (
@@ -1634,7 +1634,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                         onChange={() =>
                           onUpdateFormField(f.id, (prev) => ({ ...prev, value: true }), false)
                         }
-                        className="w-4 h-4 accent-emerald-600"
+                        className="w-4 h-4 accent-rose-600"
                       />
                     </label>
                   ) : (
@@ -1694,7 +1694,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                         mutated: false,
                       };
                     }}
-                    className={`absolute rounded-full bg-cyan-400 border-2 border-slate-950 cursor-nwse-resize ${handleSizeCls}`}
+                    className={`absolute rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)] cursor-nwse-resize ${handleSizeCls}`}
                   />
                 )}
               </div>
@@ -1710,7 +1710,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                   top: `${cropFrame.yRatio * 100}%`,
                   width: `${cropFrame.wRatio * 100}%`,
                   height: `${cropFrame.hRatio * 100}%`,
-                  boxShadow: '0 0 0 9999px rgba(9, 13, 22, 0.58)',
+                  boxShadow: '0 0 0 9999px rgba(9, 9, 11, 0.58)',
                 }}
                 onPointerDown={(e) => {
                   e.stopPropagation();
@@ -1731,7 +1731,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                     mutated: true,
                   };
                 }}
-                className="pointer-events-auto absolute border-2 border-cyan-400 cursor-move"
+                className="pointer-events-auto absolute border-2 border-[var(--accent-primary)] cursor-move"
               >
                 {(['tl', 'tr', 'bl', 'br'] as const).map((hKey) => (
                   <div
@@ -1758,7 +1758,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
                     }}
                     className={`absolute ${
                       isCoarsePointer ? 'w-6 h-6' : 'w-3.5 h-3.5'
-                    } rounded-full bg-cyan-400 border-2 border-slate-950 ${
+                    } rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)] ${
                       hKey === 'tl'
                         ? '-top-2 -left-2 cursor-nwse-resize'
                         : hKey === 'tr'
@@ -1775,7 +1775,7 @@ const LazyEditorPage: React.FC<PageCanvasItemProps> = ({
         </div>
       </div>
 
-      <span className="text-[11px] font-mono tabular-nums text-slate-500">
+      <span className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
         Page {pageNumber}
       </span>
     </div>
@@ -1929,7 +1929,7 @@ export const VirtualizedPageCanvas: React.FC<VirtualizedPageCanvasProps> = ({
   };
 
   return (
-    <div className="relative flex-1 min-h-[78vh] flex flex-col bg-[#050811]">
+    <div className="relative flex-1 min-h-[78vh] flex flex-col bg-[var(--bg-canvas)]">
       <div
         ref={viewportRef}
         onTouchStart={handleTouchStart}
@@ -1962,12 +1962,12 @@ export const VirtualizedPageCanvas: React.FC<VirtualizedPageCanvasProps> = ({
       {/* Sleek Floating Instant Jump-to-Page Scrubber Bar */}
       {pageMeta.length > 1 && (
         <div className="pointer-events-none absolute bottom-3 left-0 right-0 z-30 flex justify-center px-3">
-          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-1.5 rounded-xl bg-[#0B1120]/95 backdrop-blur-md border border-slate-700/90 shadow-2xl text-xs">
+          <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-1.5 rounded-2xl nx-glass border border-[var(--border-strong)] shadow-2xl text-xs">
             <button
               type="button"
               disabled={currentPage <= 1}
               onClick={() => scrollToPage(currentPage - 1)}
-              className="p-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800 disabled:opacity-30"
+              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-30 nx-pressable"
               aria-label="Previous page"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -1980,7 +1980,7 @@ export const VirtualizedPageCanvas: React.FC<VirtualizedPageCanvasProps> = ({
               value={currentPage}
               onChange={(e) => scrollToPage(parseInt(e.target.value, 10))}
               aria-label="Jump to page scrubber"
-              className="w-24 sm:w-44 accent-cyan-400 cursor-pointer"
+              className="w-24 sm:w-44 accent-[var(--accent-primary)] cursor-pointer"
             />
 
             <form
@@ -1991,22 +1991,22 @@ export const VirtualizedPageCanvas: React.FC<VirtualizedPageCanvasProps> = ({
               }}
               className="flex items-center gap-1 font-mono tabular-nums"
             >
-              <span className="text-slate-400 hidden sm:inline">Page</span>
+              <span className="text-[var(--text-muted)] hidden sm:inline">Page</span>
               <input
                 type="text"
                 value={jumpInput}
                 onChange={(e) => setJumpInput(e.target.value)}
                 aria-label="Direct page number input"
-                className="w-10 text-center bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-slate-100 focus:outline-none focus:border-cyan-400"
+                className="w-10 text-center bg-[var(--bg-elevated)] border border-[var(--border-strong)] rounded px-1 py-0.5 text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
               />
-              <span className="text-slate-400">/ {pageMeta.length}</span>
+              <span className="text-[var(--text-muted)]">/ {pageMeta.length}</span>
             </form>
 
             <button
               type="button"
               disabled={currentPage >= pageMeta.length}
               onClick={() => scrollToPage(currentPage + 1)}
-              className="p-1.5 rounded-lg text-slate-300 hover:text-cyan-300 hover:bg-slate-800 disabled:opacity-30"
+              className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-subtle)] disabled:opacity-30 nx-pressable"
               aria-label="Next page"
             >
               <ChevronRight className="w-4 h-4" />

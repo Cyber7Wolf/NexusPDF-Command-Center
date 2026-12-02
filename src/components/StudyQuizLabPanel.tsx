@@ -346,8 +346,8 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
     <div className="space-y-4">
       {/* Offline Mode Banner */}
       {!isOnline && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-950/35 p-3.5 flex items-start gap-2.5 text-xs text-amber-200">
-          <WifiOff className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3.5 flex items-start gap-2.5 text-xs text-amber-500">
+          <WifiOff className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
             Offline Mode: Local PDF &amp; Reader tools active; reconnect for Gemini AI. Saved flashcard decks below remain available offline.
           </span>
@@ -356,16 +356,16 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
 
       {errorMsg && (
         <div
-          className={`rounded-xl border p-3.5 text-xs space-y-2 ${
+          className={`rounded-2xl border p-3.5 text-xs space-y-2 ${
             rateLimitSeconds !== null || errorMsg.toLowerCase().includes('limit reached')
-              ? 'border-amber-500/45 bg-amber-950/35 text-amber-100'
-              : 'border-rose-500/40 bg-rose-950/35 text-rose-200'
+              ? 'border-amber-500/35 bg-amber-500/10 text-amber-500'
+              : 'border-rose-500/35 bg-rose-500/12 text-rose-500'
           }`}
         >
           <div>{errorMsg}</div>
           {(rateLimitSeconds !== null || errorMsg.toLowerCase().includes('limit reached')) && (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-amber-300">
+              <span className="font-mono text-[11px] text-amber-500">
                 {rateLimitSeconds !== null
                   ? `Retry available in ${rateLimitSeconds}s`
                   : 'Public quota reached'}
@@ -379,7 +379,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                     })
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-[11px] font-semibold text-cyan-200 transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-[var(--accent-soft)] hover:bg-[var(--accent-primary)] hover:text-white border border-[var(--accent-border)] text-[11px] font-semibold text-[var(--accent-primary)] nx-ease cursor-pointer"
               >
                 Use Custom Gemini API Key (BYOK)
               </button>
@@ -390,34 +390,34 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
 
       {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex items-center p-1 rounded-xl bg-slate-950 border border-slate-800">
+        <div className="inline-flex items-center p-1 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
           <button
             type="button"
             onClick={() => setSubTab('flashcards')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium nx-ease whitespace-nowrap ${
               subTab === 'flashcards'
-                ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-500/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
             }`}
           >
-            <Brain className="w-3.5 h-3.5 text-cyan-400" />
+            <Brain className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
             Flashcards ({activeDeck ? activeDeck.cards.length : 0})
           </button>
           <button
             type="button"
             onClick={() => setSubTab('quiz')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium nx-ease whitespace-nowrap ${
               subTab === 'quiz'
-                ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-500/40'
-                : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
             }`}
           >
-            <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
+            <GraduationCap className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
             Practice Exam
           </button>
         </div>
 
-        <span className="text-[11px] text-slate-400 truncate max-w-[220px]">
+        <span className="text-[11px] text-[var(--text-muted)] truncate max-w-[220px]">
           Source: {sourceLabel}
         </span>
       </div>
@@ -426,14 +426,14 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
       {subTab === 'flashcards' && (
         <div className="space-y-4">
           {/* Generator Bar */}
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-[20px] nx-card p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-400">Cards:</span>
+              <span className="text-[var(--text-muted)]">Cards:</span>
               <select
                 value={flashcardCount}
                 onChange={(e) => setFlashcardCount(Number(e.target.value))}
                 aria-label="Number of flashcards"
-                className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-100 font-mono"
+                className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] font-mono"
               >
                 {[10, 12, 15, 20].map((n) => (
                   <option key={n} value={n}>
@@ -447,7 +447,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
               type="button"
               disabled={!hasSource || loadingCards || !isOnline}
               onClick={handleGenerateFlashcards}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable disabled:opacity-40 text-xs font-semibold whitespace-nowrap"
             >
               {loadingCards ? (
                 <>
@@ -471,7 +471,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                   value={activeDeckId || ''}
                   onChange={(e) => setActiveDeckId(e.target.value)}
                   aria-label="Saved study decks"
-                  className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 truncate"
+                  className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] truncate"
                 >
                   {decks.map((d) => (
                     <option key={d.id} value={d.id}>
@@ -484,7 +484,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                     <button
                       type="button"
                       onClick={handleShuffleDeck}
-                      className="p-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-cyan-300"
+                      className="p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                       title="Shuffle deck"
                       aria-label="Shuffle flashcard deck"
                     >
@@ -493,7 +493,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => handleDeleteDeck(activeDeck.id)}
-                      className="p-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-400 hover:text-rose-400"
+                      className="p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-rose-500"
                       title="Delete saved deck"
                       aria-label="Delete saved flashcard deck"
                     >
@@ -507,12 +507,12 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
 
           {/* Active Flip-Card Experience */}
           {!activeDeck ? (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/45 p-6 text-center space-y-2">
-              <Brain className="w-8 h-8 text-cyan-400 mx-auto" />
-              <p className="text-sm font-medium text-slate-200">
+            <div className="rounded-[20px] nx-card p-6 text-center space-y-2">
+              <Brain className="w-8 h-8 text-[var(--accent-primary)] mx-auto" />
+              <p className="text-sm font-medium text-[var(--text-primary)]">
                 No flashcard decks saved yet
               </p>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto">
+              <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
                 {hasSource
                   ? 'Click "Generate Flashcard Deck" above to extract active-recall cards with page citations and spaced-repetition tracking saved offline in IndexedDB.'
                   : 'Upload a PDF or open a book in the Reader Studio to generate flashcards.'}
@@ -525,16 +525,16 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
               {/* Spaced Repetition Stats & Filter */}
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-3 font-mono tabular-nums text-[11px]">
-                  <span className="text-emerald-300">{masteredCount} mastered</span>
-                  <span aria-hidden="true" className="text-slate-600">·</span>
-                  <span className="text-amber-300">{reviewCount} review again</span>
-                  <span aria-hidden="true" className="text-slate-600">·</span>
-                  <span className="text-slate-400">
+                  <span className="text-emerald-500">{masteredCount} mastered</span>
+                  <span aria-hidden="true" className="text-[var(--border-strong)]">·</span>
+                  <span className="text-amber-500">{reviewCount} review again</span>
+                  <span aria-hidden="true" className="text-[var(--border-strong)]">·</span>
+                  <span className="text-[var(--text-muted)]">
                     {activeDeck.cards.length - masteredCount - reviewCount} new
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-slate-950 border border-slate-800">
+                <div className="inline-flex items-center gap-1 p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
                   {(
                     [
                       { id: 'all', label: 'All' },
@@ -546,10 +546,10 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                       key={f.id}
                       type="button"
                       onClick={() => setCardFilter(f.id)}
-                      className={`px-2 py-1 rounded text-[11px] font-medium ${
+                      className={`px-2 py-1 rounded-lg text-[11px] font-medium ${
                         cardFilter === f.id
-                          ? 'bg-slate-800 text-cyan-300'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {f.label}
@@ -559,21 +559,22 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
               </div>
 
               {/* Mastery Progress Bar */}
-              <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all"
+                  className="h-full transition-all"
                   style={{
                     width: `${
                       activeDeck.cards.length
                         ? Math.round((masteredCount / activeDeck.cards.length) * 100)
                         : 0
                     }%`,
+                    background: 'var(--accent-gradient)',
                   }}
                 />
               </div>
 
               {!currentCard ? (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/45 p-6 text-center text-xs text-slate-400">
+                <div className="rounded-[20px] nx-card p-6 text-center text-xs text-[var(--text-muted)]">
                   No cards match the "{cardFilter}" filter.
                 </div>
               ) : (
@@ -589,18 +590,18 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                         setIsFlipped((f) => !f);
                       }
                     }}
-                    className={`cursor-pointer rounded-2xl border p-6 transition-all flex flex-col justify-between ${
+                    className={`cursor-pointer rounded-[20px] border p-6 nx-ease flex flex-col justify-between ${
                       compact ? 'min-h-[210px]' : 'min-h-[240px]'
                     } ${
                       isFlipped
-                        ? 'bg-[#0c1a28] border-emerald-500/45 shadow-[0_0_28px_-12px_rgba(16,185,129,0.45)]'
-                        : 'bg-[#111827] border-cyan-500/40 hover:border-cyan-400/70 shadow-[0_0_28px_-14px_rgba(6,182,212,0.45)]'
+                        ? 'nx-card border-[var(--accent-secondary)] ring-1 ring-[var(--accent-secondary)]/30 bg-[var(--accent-soft-alt)]'
+                        : 'nx-card border-[var(--accent-border)] hover:border-[var(--accent-primary)]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <span
                         className={`font-semibold uppercase tracking-wide ${
-                          isFlipped ? 'text-emerald-300' : 'text-cyan-300'
+                          isFlipped ? 'text-[var(--accent-secondary)]' : 'text-[var(--accent-primary)]'
                         }`}
                       >
                         {isFlipped ? 'Answer' : 'Prompt'} · Card {cardIndex + 1} /{' '}
@@ -609,12 +610,12 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
 
                       <div className="flex items-center gap-2">
                         <span
-                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded border ${
+                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded-lg border ${
                             currentCard.status === 'mastered'
-                              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                              ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-500'
                               : currentCard.status === 'review'
-                                ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                                : 'bg-slate-800 border-slate-700 text-slate-400'
+                                ? 'bg-amber-500/15 border-amber-500/35 text-amber-500'
+                                : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-muted)]'
                           }`}
                         >
                           {currentCard.status === 'mastered'
@@ -634,7 +635,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                                 currentCard.pageReference
                               );
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/35 text-[11px] font-mono tabular-nums text-cyan-300"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-soft)] hover:bg-[var(--accent-primary)] hover:text-white border border-[var(--accent-border)] text-[11px] font-mono tabular-nums text-[var(--accent-primary)] nx-ease"
                             title="Jump to source page"
                           >
                             <span>Page {currentCard.pageReference}</span>
@@ -645,18 +646,18 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                     </div>
 
                     <div className="my-5 text-center px-2">
-                      <p className="text-sm sm:text-base font-medium text-slate-100 leading-relaxed">
+                      <p className="text-sm sm:text-base font-medium text-[var(--text-primary)] leading-relaxed">
                         {isFlipped ? currentCard.back : currentCard.front}
                       </p>
 
                       {!isFlipped && showHint && currentCard.hint && (
-                        <p className="mt-3 text-xs text-cyan-300/90 italic">
+                        <p className="mt-3 text-xs text-[var(--accent-primary)] italic">
                           Hint: {currentCard.hint}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                       <span>Click card to flip</span>
                       {!isFlipped && currentCard.hint && (
                         <button
@@ -665,7 +666,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                             e.stopPropagation();
                             setShowHint((h) => !h);
                           }}
-                          className="inline-flex items-center gap-1 text-cyan-300 hover:underline"
+                          className="inline-flex items-center gap-1 text-[var(--accent-primary)] hover:underline"
                         >
                           <HelpCircle className="w-3 h-3" />
                           {showHint ? 'Hide Hint' : 'Show Hint'}
@@ -688,7 +689,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                               : 0
                           );
                         }}
-                        className="p-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
+                        className="p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                         aria-label="Previous card"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -702,7 +703,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                             filteredCards.length ? (i + 1) % filteredCards.length : 0
                           );
                         }}
-                        className="p-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
+                        className="p-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                         aria-label="Next card"
                       >
                         <ChevronRight className="w-4 h-4" />
@@ -713,7 +714,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => handleMarkCard('review')}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500/25 text-xs font-semibold text-amber-200 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-amber-500/35 bg-amber-500/12 hover:bg-amber-500/20 text-xs font-semibold text-amber-500 nx-ease"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
                         Review Again
@@ -721,7 +722,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => handleMarkCard('mastered')}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-xs font-semibold text-emerald-200 transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-emerald-500/35 bg-emerald-500/12 hover:bg-emerald-500/20 text-xs font-semibold text-emerald-500 nx-ease"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Know It
@@ -738,14 +739,14 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
       {/* PRACTICE EXAM & AUTO-GRADER TAB */}
       {subTab === 'quiz' && (
         <div className="space-y-4">
-          <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-[20px] nx-card p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-slate-400">Questions:</span>
+              <span className="text-[var(--text-muted)]">Questions:</span>
               <select
                 value={quizCount}
                 onChange={(e) => setQuizCount(Number(e.target.value))}
                 aria-label="Number of quiz questions"
-                className="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-slate-100 font-mono"
+                className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] font-mono"
               >
                 {[5, 8, 10, 15].map((n) => (
                   <option key={n} value={n}>
@@ -759,7 +760,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
               type="button"
               disabled={!hasSource || loadingQuiz || !isOnline}
               onClick={handleGenerateQuiz}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable disabled:opacity-40 text-xs font-semibold whitespace-nowrap"
             >
               {loadingQuiz ? (
                 <>
@@ -776,32 +777,32 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
           </div>
 
           {!quizResult ? (
-            <div className="rounded-xl border border-slate-800 bg-slate-900/45 p-6 text-center space-y-2">
-              <GraduationCap className="w-8 h-8 text-emerald-400 mx-auto" />
-              <p className="text-sm font-medium text-slate-200">
+            <div className="rounded-[20px] nx-card p-6 text-center space-y-2">
+              <GraduationCap className="w-8 h-8 text-[var(--accent-primary)] mx-auto" />
+              <p className="text-sm font-medium text-[var(--text-primary)]">
                 Practice Exam &amp; Auto-Grader
               </p>
-              <p className="text-xs text-slate-400 max-w-sm mx-auto">
+              <p className="text-xs text-[var(--text-muted)] max-w-sm mx-auto">
                 Generate a 5 to 15 question multiple-choice exam with instant grading, rationales, and clickable page citations back to your document.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
               {/* Auto-Grader Score Banner */}
-              <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-[20px] nx-card p-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-1.5">
-                  <h3 className="font-display text-sm font-semibold text-slate-100">
+                  <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                     {quizResult.quizTitle}
                   </h3>
-                  <p className="text-[11px] font-mono tabular-nums text-slate-400 mt-0.5">
-                    Score: <span className="text-emerald-300 font-semibold">{quizStats.correct} / {quizStats.total}</span> · Answered {quizStats.answered} of {quizStats.total}
+                  <p className="text-[11px] font-mono tabular-nums text-[var(--text-muted)] mt-0.5">
+                    Score: <span className="text-emerald-500 font-semibold">{quizStats.correct} / {quizStats.total}</span> · Answered {quizStats.answered} of {quizStats.total}
                   </p>
                   <AiTransparencyBadge compact />
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedAnswers({})}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-950 text-xs text-slate-300 hover:text-cyan-300"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)] hover:text-[var(--accent-primary)]"
                 >
                   <RefreshCw className="w-3 h-3" />
                   Reset Answers
@@ -818,11 +819,11 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className="rounded-xl border border-slate-800 bg-slate-900/50 p-4 space-y-3"
+                      className="rounded-[20px] nx-card p-4 space-y-3"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-xs sm:text-sm font-medium text-slate-100 leading-relaxed">
-                          <span className="font-mono text-cyan-400 mr-1.5">
+                        <p className="text-xs sm:text-sm font-medium text-[var(--text-primary)] leading-relaxed">
+                          <span className="font-mono text-[var(--accent-primary)] mr-1.5">
                             {qIdx + 1}.
                           </span>
                           {q.question}
@@ -833,7 +834,7 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                             onClick={() =>
                               onJumpToReference(q.fileName || '', q.pageReference)
                             }
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/35 text-[11px] font-mono tabular-nums text-cyan-300 shrink-0"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--accent-soft)] hover:bg-[var(--accent-primary)] hover:text-white border border-[var(--accent-border)] text-[11px] font-mono tabular-nums text-[var(--accent-primary)] nx-ease shrink-0"
                             title={`Jump to page ${q.pageReference}`}
                           >
                             <span>Page {q.pageReference}</span>
@@ -848,17 +849,17 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                           const isAnswerOption = q.correctIndex === optIdx;
 
                           let btnClass =
-                            'bg-slate-950/75 border-slate-800 text-slate-300 hover:border-cyan-500/50';
+                            'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]';
                           if (answered) {
                             if (isAnswerOption) {
                               btnClass =
-                                'bg-emerald-500/15 border-emerald-500/50 text-emerald-100';
+                                'bg-emerald-500/15 border-emerald-500/45 text-emerald-500 font-medium';
                             } else if (isSelected && !isAnswerOption) {
                               btnClass =
-                                'bg-rose-500/15 border-rose-500/50 text-rose-100';
+                                'bg-rose-500/15 border-rose-500/45 text-rose-500';
                             } else {
                               btnClass =
-                                'bg-slate-950/50 border-slate-800/70 text-slate-500';
+                                'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-muted)] opacity-70';
                             }
                           }
 
@@ -873,19 +874,19 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
                                   [qIdx]: optIdx,
                                 }))
                               }
-                              className={`w-full text-left px-3 py-2 rounded-lg border text-xs flex items-center justify-between gap-2 transition-colors ${btnClass}`}
+                              className={`w-full text-left px-3 py-2 rounded-xl border text-xs flex items-center justify-between gap-2 nx-ease ${btnClass}`}
                             >
                               <span>
-                                <span className="font-mono text-slate-500 mr-2">
+                                <span className="font-mono opacity-65 mr-2">
                                   {String.fromCharCode(65 + optIdx)}.
                                 </span>
                                 {opt}
                               </span>
                               {answered && isAnswerOption && (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                               )}
                               {answered && isSelected && !isAnswerOption && (
-                                <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                                <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
                               )}
                             </button>
                           );
@@ -894,10 +895,10 @@ export const StudyQuizLabPanel: React.FC<StudyQuizLabPanelProps> = ({
 
                       {answered && (
                         <div
-                          className={`rounded-lg p-3 text-xs leading-relaxed border ${
+                          className={`rounded-xl p-3 text-xs leading-relaxed border ${
                             isCorrect
-                              ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-100'
-                              : 'bg-rose-950/30 border-rose-500/30 text-rose-100'
+                              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-500'
+                              : 'bg-rose-500/10 border-rose-500/30 text-rose-500'
                           }`}
                         >
                           <span className="font-semibold mr-1">

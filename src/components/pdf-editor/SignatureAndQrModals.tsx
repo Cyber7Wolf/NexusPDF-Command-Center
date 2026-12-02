@@ -98,7 +98,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -106,30 +106,32 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl bg-[#111827] border border-slate-700 p-5 space-y-4 shadow-2xl"
+        className="w-full max-w-lg rounded-[20px] bg-[var(--bg-surface)] border border-[var(--border-strong)] p-5 space-y-4 shadow-[var(--card-shadow-hover)] text-[var(--text-primary)]"
       >
         <div className="flex items-center justify-between">
-          <h2 className="font-display text-base font-semibold text-slate-100">
+          <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
             E-Signature Studio
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-100"
+            className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
             aria-label="Close E-Signature modal"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#090D16] border border-slate-800">
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
           {(['draw', 'type', 'upload'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setSigTab(tab)}
-              className={`py-2 rounded-lg text-xs font-medium capitalize ${
-                sigTab === tab ? 'bg-slate-800 text-cyan-300' : 'text-slate-400 hover:text-slate-200'
+              className={`py-2 rounded-lg text-xs font-medium capitalize cursor-pointer ${
+                sigTab === tab
+                  ? 'bg-[var(--accent-soft)] text-[var(--text-primary)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               {tab}
@@ -137,7 +139,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
           <div className="flex items-center gap-2">
             <span>Ink:</span>
             {[
@@ -149,10 +151,10 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
                 key={ink.hex}
                 type="button"
                 onClick={() => setSigColor(ink.hex)}
-                className={`px-2.5 py-1 rounded border text-xs ${
+                className={`px-2.5 py-1 rounded border text-xs cursor-pointer ${
                   sigColor === ink.hex
-                    ? 'border-cyan-400 text-cyan-200 bg-cyan-500/15'
-                    : 'border-slate-700 text-slate-400'
+                    ? 'border-[var(--accent-primary)] text-[var(--text-primary)] bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-hairline)] text-[var(--text-muted)]'
                 }`}
               >
                 {ink.label}
@@ -160,12 +162,12 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
             ))}
           </div>
 
-          <label className="inline-flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+          <label className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] cursor-pointer">
             <input
               type="checkbox"
               checked={saveSigToLibrary}
               onChange={(e) => setSaveSigToLibrary(e.target.checked)}
-              className="accent-emerald-400"
+              className="accent-[var(--accent-primary)]"
             />
             Save locally for reuse
           </label>
@@ -173,7 +175,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
 
         {sigTab === 'draw' && (
           <div className="space-y-3">
-            <div className="rounded-xl bg-white border border-slate-700 overflow-hidden">
+            <div className="rounded-xl bg-white border border-[var(--border-strong)] overflow-hidden">
               <canvas
                 ref={sigCanvasRef}
                 width={460}
@@ -219,7 +221,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
                   const ctx = c?.getContext('2d');
                   if (c && ctx) ctx.clearRect(0, 0, c.width, c.height);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-hairline)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <Eraser className="w-3.5 h-3.5" />
                 Clear Pad
@@ -227,7 +229,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
               <button
                 type="button"
                 onClick={handlePlaceCanvas}
-                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                className="nx-btn-primary nx-pressable px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 Place Signature on Page
               </button>
@@ -242,7 +244,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
               value={typedSig}
               onChange={(e) => setTypedSig(e.target.value)}
               placeholder="Type your signature..."
-              className="w-full px-3.5 py-2 rounded-lg bg-[#090D16] border border-slate-700 text-sm text-slate-100"
+              className="w-full px-3.5 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-sm text-[var(--text-primary)]"
             />
             <div className="grid grid-cols-3 gap-2">
               {(
@@ -256,17 +258,17 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
                   key={st.id}
                   type="button"
                   onClick={() => setTypedStyle(st.id)}
-                  className={`py-2 rounded-lg border text-xs ${
+                  className={`py-2 rounded-lg border text-xs cursor-pointer ${
                     typedStyle === st.id
-                      ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200'
-                      : 'border-slate-800 bg-[#090D16] text-slate-400'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--text-primary)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-muted)]'
                   }`}
                 >
                   {st.label}
                 </button>
               ))}
             </div>
-            <div className="h-24 rounded-xl bg-white flex items-center justify-center px-4">
+            <div className="h-24 rounded-xl bg-white border border-[var(--border-strong)] flex items-center justify-center px-4">
               <span
                 style={{
                   color: sigColor,
@@ -287,7 +289,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
               <button
                 type="button"
                 onClick={handlePlaceTyped}
-                className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                className="nx-btn-primary nx-pressable px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 Place Signature on Page
               </button>
@@ -300,7 +302,7 @@ export const SignatureModal: React.FC<SignatureModalProps> = ({
             <button
               type="button"
               onClick={() => uploadInputRef.current?.click()}
-              className="w-full py-10 rounded-xl border-2 border-dashed border-slate-700 hover:border-cyan-500/50 text-xs text-slate-300"
+              className="w-full py-10 rounded-xl border-2 border-dashed border-[var(--border-strong)] hover:border-[var(--accent-primary)] text-xs text-[var(--text-secondary)] cursor-pointer"
             >
               Click to upload a transparent PNG or JPG signature stamp
             </button>
@@ -350,7 +352,7 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -358,19 +360,19 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-2xl bg-[#111827] border border-slate-700 p-5 space-y-4 shadow-2xl"
+        className="w-full max-w-md rounded-[20px] bg-[var(--bg-surface)] border border-[var(--border-strong)] p-5 space-y-4 shadow-[var(--card-shadow-hover)] text-[var(--text-primary)]"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-cyan-400" />
-            <h2 className="font-display text-base font-semibold text-slate-100">
+            <QrCode className="w-4 h-4 text-[var(--accent-primary)]" />
+            <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
               Insert Live QR Code
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-slate-400 hover:text-slate-100"
+            className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
             aria-label="Close QR Code Generator"
           >
             <X className="w-4 h-4" />
@@ -378,18 +380,18 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
         </div>
 
         <div className="space-y-2">
-          <label className="block text-xs text-slate-300">URL or Text Content</label>
+          <label className="block text-xs text-[var(--text-secondary)]">URL or Text Content</label>
           <input
             type="text"
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="https://example.com/verify"
-            className="w-full px-3 py-2 rounded-lg bg-[#090D16] border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-cyan-400"
+            className="w-full px-3 py-2 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
           />
         </div>
 
         <div className="flex items-center justify-between text-xs">
-          <span className="text-slate-400">QR Module Color</span>
+          <span className="text-[var(--text-muted)]">QR Module Color</span>
           <div className="flex items-center gap-1.5">
             {['#0f172a', '#0284c7', '#059669', '#4f46e5'].map((c) => (
               <button
@@ -397,8 +399,8 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
                 type="button"
                 onClick={() => setFgColor(c)}
                 style={{ backgroundColor: c }}
-                className={`w-6 h-6 rounded-md border ${
-                  fgColor === c ? 'ring-2 ring-cyan-400 border-white' : 'border-slate-700'
+                className={`w-6 h-6 rounded-md border cursor-pointer ${
+                  fgColor === c ? 'ring-2 ring-[var(--accent-primary)] border-white' : 'border-[var(--border-hairline)]'
                 }`}
                 aria-label={`Color ${c}`}
               />
@@ -406,7 +408,7 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
           </div>
         </div>
 
-        <div className="flex justify-center p-4 rounded-xl bg-white border border-slate-700">
+        <div className="flex justify-center p-4 rounded-xl bg-white border border-[var(--border-strong)]">
           {previewUrl && (
             <img src={previewUrl} alt="QR Code Preview" className="w-40 h-40 object-contain" />
           )}
@@ -416,7 +418,7 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 rounded-lg border border-slate-700 text-xs text-slate-300"
+            className="px-3.5 py-2 rounded-lg border border-[var(--border-hairline)] text-xs text-[var(--text-secondary)] cursor-pointer"
           >
             Cancel
           </button>
@@ -427,7 +429,7 @@ export const QrGeneratorModal: React.FC<QrModalProps> = ({ open, onClose, onPlac
               onPlaceQr(previewUrl, content.trim() || 'https://omnidoc.local');
               onClose();
             }}
-            className="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+            className="nx-btn-primary nx-pressable px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
           >
             Place QR on Page
           </button>

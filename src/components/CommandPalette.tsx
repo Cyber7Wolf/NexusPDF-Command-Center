@@ -42,10 +42,10 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
   {
     id: 'home',
     title: 'Home / Smart Auto-Detect Dropzone',
-    category: 'Home / Smart Drop',
-    description: 'Drop any file to auto-detect Stage 1 & Stage 2 actions',
+    category: 'Home & Dropzone',
+    description: 'Drop any file to auto-detect local PDF, Reader, Vault, or AI actions',
     keywords: ['home', 'drop', 'detect', 'start', 'upload'],
-    icon: <Home className="w-4 h-4 text-cyan-400" />,
+    icon: <Home className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'pdf-merge',
@@ -53,7 +53,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'PDF Core',
     description: 'Drag thumbnails to reorder, rotate 90°, delete & merge',
     keywords: ['merge', 'combine', 'reorder', 'rotate', 'join', 'pdf'],
-    icon: <Layers className="w-4 h-4 text-cyan-400" />,
+    icon: <Layers className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'pdf-split',
@@ -61,7 +61,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'PDF Core',
     description: 'Split by range (1-3, 5) or burst every page into individual PDFs',
     keywords: ['split', 'extract', 'burst', 'range', 'separate', 'pages'],
-    icon: <Scissors className="w-4 h-4 text-cyan-400" />,
+    icon: <Scissors className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'pdf-compress',
@@ -69,7 +69,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'PDF Core',
     description: 'Reduce PDF size with Low, Balanced, or High presets',
     keywords: ['compress', 'optimize', 'shrink', 'size', 'mb', 'reduce'],
-    icon: <Minimize2 className="w-4 h-4 text-emerald-400" />,
+    icon: <Minimize2 className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'pdf-watermark',
@@ -77,7 +77,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'PDF Core',
     description: 'Diagonal text watermarks and automatic Page X of Y footers',
     keywords: ['watermark', 'stamp', 'page numbers', 'footer', 'confidential'],
-    icon: <Droplets className="w-4 h-4 text-emerald-400" />,
+    icon: <Droplets className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'convert-docx-to-pdf',
@@ -85,7 +85,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Office & Image Convert',
     description: 'Parse Word .docx, Markdown, or TXT with live preview to PDF',
     keywords: ['word', 'docx', 'markdown', 'md', 'txt', 'text', 'convert', 'pdf'],
-    icon: <FileText className="w-4 h-4 text-cyan-400" />,
+    icon: <FileText className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'convert-pdf-to-docx',
@@ -93,7 +93,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Office & Image Convert',
     description: 'Extract PDF text into a downloadable .docx Word document',
     keywords: ['pdf to word', 'docx', 'word', 'export', 'convert'],
-    icon: <FileText className="w-4 h-4 text-emerald-400" />,
+    icon: <FileText className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'convert-xlsx-to-pdf',
@@ -101,7 +101,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Office & Image Convert',
     description: 'Pick spreadsheet sheets, preview table, export styled table PDF',
     keywords: ['excel', 'xlsx', 'xls', 'csv', 'spreadsheet', 'table', 'sheet'],
-    icon: <FileSpreadsheet className="w-4 h-4 text-emerald-400" />,
+    icon: <FileSpreadsheet className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'convert-pdf-to-images',
@@ -109,7 +109,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Office & Image Convert',
     description: 'Render PDF pages to PNG or JPG images and download individually or ZIP',
     keywords: ['png', 'jpg', 'jpeg', 'image', 'raster', 'export'],
-    icon: <ImageIcon className="w-4 h-4 text-cyan-400" />,
+    icon: <ImageIcon className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'convert-images-to-pdf',
@@ -117,7 +117,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Office & Image Convert',
     description: 'Combine PNG, JPG, and WEBP images into a formatted PDF',
     keywords: ['images', 'png', 'jpg', 'webp', 'combine', 'photo', 'pdf'],
-    icon: <ImageIcon className="w-4 h-4 text-emerald-400" />,
+    icon: <ImageIcon className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'ocr',
@@ -125,7 +125,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'OCR & Extract',
     description: 'Client-side Tesseract OCR to .txt, .docx, or Searchable PDF',
     keywords: ['ocr', 'tesseract', 'scan', 'searchable', 'extract text', 'recognized'],
-    icon: <ScanText className="w-4 h-4 text-emerald-400" />,
+    icon: <ScanText className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'reader',
@@ -146,7 +146,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
       'sepia',
       'daylight',
     ],
-    icon: <BookOpen className="w-4 h-4 text-cyan-400" />,
+    icon: <BookOpen className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'annotate',
@@ -176,7 +176,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
       'date stamp',
       'checkmark',
     ],
-    icon: <PenTool className="w-4 h-4 text-emerald-400" />,
+    icon: <PenTool className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'vault-redact',
@@ -184,7 +184,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Privacy & Vault',
     description: 'Draw black boxes & rasterize/flatten pages to permanently destroy text',
     keywords: ['redact', 'redaction', 'black box', 'censor', 'privacy', 'flatten'],
-    icon: <ShieldAlert className="w-4 h-4 text-rose-400" />,
+    icon: <ShieldAlert className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'vault-metadata',
@@ -192,7 +192,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Privacy & Vault',
     description: 'Inspect Author, Creator, Dates, XMP streams & scrub clean PDF',
     keywords: ['metadata', 'scrub', 'strip', 'author', 'xmp', 'clean', 'privacy'],
-    icon: <FileX2 className="w-4 h-4 text-cyan-400" />,
+    icon: <FileX2 className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'vault-encrypt',
@@ -200,7 +200,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'Privacy & Vault',
     description: 'Encrypt or decrypt any file with Web Crypto AES-256-GCM passphrase',
     keywords: ['encrypt', 'decrypt', 'aes', 'vault', 'password', 'lock', 'crypto'],
-    icon: <Lock className="w-4 h-4 text-emerald-400" />,
+    icon: <Lock className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'hub-zip',
@@ -208,7 +208,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'ZIP & Scan',
     description: 'Browse folder tree, preview PDFs/images/text inside ZIP, or bundle files',
     keywords: ['zip', 'archive', 'extract', 'bundle', 'folder', 'tree'],
-    icon: <Archive className="w-4 h-4 text-cyan-400" />,
+    icon: <Archive className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'hub-camera',
@@ -216,7 +216,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
     category: 'ZIP & Scan',
     description: 'Capture webcam/phone snaps with B&W Document Scan filter & compile PDF',
     keywords: ['camera', 'scan', 'webcam', 'photo', 'document scan', 'bw'],
-    icon: <Camera className="w-4 h-4 text-emerald-400" />,
+    icon: <Camera className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'intelligence',
@@ -237,7 +237,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
       'invoice',
       'xray',
     ],
-    icon: <Sparkles className="w-4 h-4 text-cyan-400" />,
+    icon: <Sparkles className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'ai-study',
@@ -254,13 +254,13 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
       'deck',
       'textbook',
     ],
-    icon: <GraduationCap className="w-4 h-4 text-emerald-400" />,
+    icon: <GraduationCap className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     id: 'ai-chat',
     title: 'Gemini AI Multi-Turn Chatbot',
     category: 'AI Intelligence',
-    description: 'Multi-turn conversation thread with role personas & Gemini 4 Hydrogen/Neon/Carbon/Flash Lite',
+    description: 'Multi-turn conversation thread with role personas & Gemini models',
     keywords: [
       'chat',
       'chatbot',
@@ -273,13 +273,13 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
       'assistant',
       'system instruction',
     ],
-    icon: <Bot className="w-4 h-4 text-cyan-400" />,
+    icon: <Bot className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     id: 'pipelines',
     title: 'Custom Batch Workflow Pipelines',
     category: 'Workflow Pipelines',
-    description: 'Chain 2–5 Stage 1, 2 & 3 actions into reusable presets and export batch .ZIP',
+    description: 'Chain 2–5 document, vault & AI actions into reusable presets and export batch .ZIP',
     keywords: [
       'pipeline',
       'workflow',
@@ -290,7 +290,7 @@ export const COMMAND_TOOLS: CommandToolItem[] = [
       'chain',
       'zip',
     ],
-    icon: <Workflow className="w-4 h-4 text-cyan-400" />,
+    icon: <Workflow className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
 ];
 
@@ -325,7 +325,7 @@ const COMMAND_ACTIONS: CommandPaletteAction[] = [
       'vault backup',
       'quota',
     ],
-    icon: <Database className="w-4 h-4 text-emerald-400" />,
+    icon: <Database className="w-4 h-4 text-[var(--accent-secondary)]" />,
   },
   {
     actionId: 'security-audit',
@@ -344,7 +344,7 @@ const COMMAND_ACTIONS: CommandPaletteAction[] = [
       'https',
       'csp',
     ],
-    icon: <ShieldCheck className="w-4 h-4 text-cyan-400" />,
+    icon: <ShieldCheck className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     actionId: 'legal-impressum',
@@ -352,7 +352,7 @@ const COMMAND_ACTIONS: CommandPaletteAction[] = [
     category: 'Legal & Compliance (DE / EN)',
     description: 'Operator disclosure (§ 5 DDG) and spam-protected Schnellkontakt message form',
     keywords: ['impressum', 'ddg', 'contact', 'schnellkontakt', 'legal', 'kashif', 'langenfeld'],
-    icon: <Scale className="w-4 h-4 text-cyan-400" />,
+    icon: <Scale className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
   {
     actionId: 'legal-privacy',
@@ -360,7 +360,7 @@ const COMMAND_ACTIONS: CommandPaletteAction[] = [
     category: 'Legal & Compliance (DE / EN)',
     description: 'GDPR / TDDDG disclosures & one-click Delete All Local Browser Data tool',
     keywords: ['datenschutz', 'privacy', 'dsgvo', 'gdpr', 'tdddg', 'delete data', 'cookies'],
-    icon: <ShieldCheck className="w-4 h-4 text-emerald-400" />,
+    icon: <ShieldCheck className="w-4 h-4 text-[var(--accent-status)]" />,
   },
   {
     actionId: 'legal-agb',
@@ -368,7 +368,7 @@ const COMMAND_ACTIONS: CommandPaletteAction[] = [
     category: 'Legal & Compliance (DE / EN)',
     description: 'German-law terms, 18+ AI requirement, StGB rules & AI disclaimer',
     keywords: ['agb', 'terms', '18+', 'jmstv', 'ai act', 'disclaimer'],
-    icon: <Scale className="w-4 h-4 text-cyan-400" />,
+    icon: <Scale className="w-4 h-4 text-[var(--accent-primary)]" />,
   },
 ];
 
@@ -457,7 +457,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-sm flex items-start justify-center pt-[12vh] px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -466,26 +466,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       <div
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
-        className="w-full max-w-xl rounded-2xl bg-[#111827] border border-slate-700/90 shadow-[0_24px_80px_-16px_rgba(6,182,212,0.35)] overflow-hidden"
+        className="w-full max-w-xl rounded-[20px] nx-card overflow-hidden"
       >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
-          <Search className="w-4 h-4 text-cyan-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--border-hairline)]">
+          <Search className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to any tool (e.g., epub, sign, redact, vault, zip, camera, merge, ocr)..."
-            className="flex-1 bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
+            className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
-          <kbd className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] font-mono text-slate-400">
+          <kbd className="px-2 py-0.5 rounded-md bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] font-mono text-[var(--text-muted)]">
             ESC
           </kbd>
         </div>
 
         <div className="max-h-[54vh] overflow-y-auto p-2 space-y-1">
           {filtered.length === 0 ? (
-            <div className="py-10 text-center text-xs text-slate-500">
+            <div className="py-10 text-center text-xs text-[var(--text-muted)]">
               No matching tools found for “{query}”.
             </div>
           ) : (
@@ -511,25 +511,27 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     }
                     onClose();
                   }}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 transition-colors ${
+                  className={`w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-3 nx-pressable cursor-pointer ${
                     selected
-                      ? 'bg-cyan-500/15 border border-cyan-500/40 text-slate-50'
-                      : 'border border-transparent text-slate-300 hover:bg-slate-800/60'
+                      ? 'bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--text-primary)]'
+                      : 'border border-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0">
                       {item.icon}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-sm font-medium truncate">{item.title}</div>
-                      <div className="text-xs text-slate-400 truncate">
+                      <div className="text-sm font-medium text-[var(--text-primary)] truncate">
+                        {item.title}
+                      </div>
+                      <div className="text-xs text-[var(--text-secondary)] truncate">
                         {item.category} · {item.description}
                       </div>
                     </div>
                   </div>
                   {selected && (
-                    <CornerDownLeft className="w-4 h-4 text-cyan-400 shrink-0" />
+                    <CornerDownLeft className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
                   )}
                 </button>
               );
@@ -537,7 +539,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
         </div>
 
-        <div className="px-4 py-2.5 border-t border-slate-800 bg-[#0b101b] flex items-center justify-between text-[11px] text-slate-400">
+        <div className="px-4 py-2.5 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between text-[11px] text-[var(--text-muted)]">
           <span>Use ↑ ↓ arrows to navigate</span>
           <span>Press Enter to open tool</span>
         </div>

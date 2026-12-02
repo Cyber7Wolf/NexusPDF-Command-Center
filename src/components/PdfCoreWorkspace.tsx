@@ -322,17 +322,17 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
       <div className="px-5 lg:px-8 py-6 max-w-[1200px] w-full mx-auto space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-xl font-semibold text-slate-50">
-              Compress & Optimize PDF
+            <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+              Compress &amp; Optimize PDF
             </h1>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Re-encode embedded page imagery with selectable quality presets directly in browser memory.
             </p>
           </div>
           <button
             type="button"
             onClick={() => compressInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
           >
             <Upload className="w-3.5 h-3.5" />
             Select PDF
@@ -357,7 +357,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 rounded-2xl bg-[#111827] border border-slate-800 p-6 space-y-5">
+          <div className="lg:col-span-7 rounded-[20px] nx-card p-6 space-y-5">
             <div
               onDragOver={(e) => {
                 e.preventDefault();
@@ -377,14 +377,14 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                 }
               }}
               onClick={() => compressInputRef.current?.click()}
-              className={`cursor-pointer rounded-xl border-2 border-dashed py-10 px-6 text-center transition-colors ${
+              className={`cursor-pointer rounded-xl border-2 border-dashed py-10 px-6 text-center nx-ease ${
                 isDragging
-                  ? 'border-cyan-400 bg-cyan-950/20'
-                  : 'border-slate-700 bg-[#090D16] hover:border-cyan-500/50'
+                  ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)]'
               }`}
             >
-              <Minimize2 className="w-7 h-7 text-emerald-400 mx-auto mb-2" />
-              <p className="text-sm font-medium text-slate-100">
+              <Minimize2 className="w-7 h-7 text-[var(--accent-primary)] mx-auto mb-2" />
+              <p className="text-sm font-medium text-[var(--text-primary)]">
                 {compressFile
                   ? `${compressFile.name} (${formatBytes(compressFile.bytes.byteLength)})`
                   : pages.length > 0
@@ -394,7 +394,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-[var(--text-secondary)]">
                 Compression Quality Preset
               </label>
               <div className="grid grid-cols-3 gap-2.5">
@@ -421,10 +421,10 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                     key={preset.id}
                     type="button"
                     onClick={() => setCompressPreset(preset.id)}
-                    className={`p-3 rounded-xl border text-left transition-colors ${
+                    className={`p-3 rounded-xl border text-left nx-ease ${
                       compressPreset === preset.id
-                        ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                        : 'border-slate-800 bg-[#090D16] text-slate-400 hover:text-slate-200'
+                        ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--text-primary)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <div className="text-xs font-semibold">{preset.title}</div>
@@ -440,39 +440,39 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
               type="button"
               disabled={!hasSource || isBusy}
               onClick={handleRunCompression}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
             >
               <Minimize2 className="w-4 h-4" />
               {isBusy ? 'Optimizing PDF...' : 'Compress & Optimize PDF'}
             </button>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl bg-[#111827] border border-slate-800 p-6 space-y-4">
-            <h2 className="font-display text-sm font-semibold text-slate-100">
+          <div className="lg:col-span-5 rounded-[20px] nx-card p-6 space-y-4">
+            <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
               Before / After Savings
             </h2>
             {!compressResult ? (
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Run compression to preview exact MB savings before downloading the optimized file.
               </p>
             ) : (
               <div className="space-y-4">
                 <div className="grid grid-cols-3 gap-2.5">
-                  <div className="p-3 rounded-xl bg-[#090D16] border border-slate-800">
-                    <div className="text-[11px] text-slate-400">Before</div>
-                    <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-slate-200">
+                  <div className="p-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
+                    <div className="text-[11px] text-[var(--text-muted)]">Before</div>
+                    <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-[var(--text-primary)]">
                       {(compressResult.originalSize / (1024 * 1024)).toFixed(2)} MB
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#090D16] border border-slate-800">
-                    <div className="text-[11px] text-slate-400">After</div>
-                    <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-emerald-300">
+                  <div className="p-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
+                    <div className="text-[11px] text-[var(--text-muted)]">After</div>
+                    <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-[var(--accent-primary)]">
                       {(compressResult.compressedSize / (1024 * 1024)).toFixed(2)} MB
                     </div>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#090D16] border border-slate-800">
-                    <div className="text-[11px] text-slate-400">Saved</div>
-                    <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-cyan-300">
+                  <div className="p-3 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
+                    <div className="text-[11px] text-[var(--text-muted)]">Saved</div>
+                    <div className="mt-1 font-mono tabular-nums text-sm font-semibold text-[var(--accent-secondary)]">
                       {Math.round(
                         ((compressResult.originalSize - compressResult.compressedSize) /
                           Math.max(1, compressResult.originalSize)) *
@@ -493,7 +493,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                       'application/pdf'
                     )
                   }
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                 >
                   <Download className="w-4 h-4" />
                   Download Optimized PDF
@@ -511,12 +511,12 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
     <div className="px-5 lg:px-8 py-6 max-w-[1440px] w-full mx-auto space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl font-semibold text-slate-50">
+          <h1 className="font-display text-xl font-semibold text-[var(--text-primary)]">
             {activeTool === 'merge' && 'Merge & Reorder PDFs'}
             {activeTool === 'split' && 'Split & Extract Pages'}
             {activeTool === 'watermark' && 'Watermark & Page Numbers'}
           </h1>
-          <p className="text-xs text-slate-400 mt-0.5 tabular-nums">
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5 tabular-nums">
             {pages.length} page{pages.length === 1 ? '' : 's'} staged in browser memory
           </p>
         </div>
@@ -526,7 +526,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
             <button
               type="button"
               onClick={() => setPages([])}
-              className="px-3 py-2 rounded-lg border border-slate-700 bg-[#111827] text-xs text-slate-300 hover:text-rose-300"
+              className="px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-xs text-[var(--text-secondary)] hover:text-rose-500 hover:border-rose-500/40 nx-ease"
             >
               Clear Pages
             </button>
@@ -534,7 +534,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
           >
             <Upload className="w-3.5 h-3.5" />
             Add PDFs / Images
@@ -570,17 +570,17 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
               }
             }}
             onClick={() => fileInputRef.current?.click()}
-            className={`cursor-pointer rounded-2xl border-2 border-dashed transition-colors ${
+            className={`cursor-pointer rounded-[20px] border-2 border-dashed nx-ease ${
               pages.length === 0 ? 'py-16 px-6' : 'py-4 px-5'
             } ${
               isDragging
-                ? 'border-cyan-400 bg-cyan-950/20'
-                : 'border-slate-700/80 bg-[#111827]/70 hover:border-cyan-500/50'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                : 'border-[var(--border-strong)] bg-[var(--bg-surface)]/70 hover:border-[var(--accent-border)]'
             }`}
           >
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
-              <Upload className="w-5 h-5 text-cyan-400 shrink-0" />
-              <p className="text-xs sm:text-sm text-slate-200">
+              <Upload className="w-5 h-5 text-[var(--accent-primary)] shrink-0" />
+              <p className="text-xs sm:text-sm text-[var(--text-primary)]">
                 {isBusy
                   ? 'Rendering visual page thumbnails...'
                   : 'Drop PDFs or images here to stage pages locally'}
@@ -608,15 +608,15 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                     setDragIdx(null);
                     setDropIdx(null);
                   }}
-                  className={`rounded-xl bg-[#111827] border p-2.5 flex flex-col gap-2 transition-all ${
+                  className={`rounded-[20px] nx-card p-2.5 flex flex-col gap-2 nx-ease ${
                     dropIdx === idx && dragIdx !== idx
-                      ? 'border-cyan-400 ring-2 ring-cyan-400/40'
-                      : 'border-slate-800 hover:border-slate-700'
+                      ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/40'
+                      : 'hover:border-[var(--border-strong)]'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-xs text-slate-400">
-                    <span className="inline-flex items-center gap-1 font-mono tabular-nums text-cyan-300">
-                      <GripVertical className="w-3.5 h-3.5 text-slate-500 cursor-grab" />
+                  <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+                    <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[var(--accent-primary)]">
+                      <GripVertical className="w-3.5 h-3.5 text-[var(--text-muted)] cursor-grab" />
                       #{idx + 1}
                     </span>
                     <button
@@ -624,14 +624,14 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                       onClick={() =>
                         setPages((prev) => prev.filter((p) => p.id !== page.id))
                       }
-                      className="p-1 rounded text-slate-500 hover:text-rose-400"
+                      className="p-1 rounded text-[var(--text-muted)] hover:text-rose-500"
                       aria-label={`Delete page ${idx + 1}`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
 
-                  <div className="relative aspect-[3/4] rounded-lg bg-[#090D16] border border-slate-800 overflow-hidden flex items-center justify-center p-2">
+                  <div className="relative aspect-[3/4] rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] overflow-hidden flex items-center justify-center p-2">
                     <img
                       src={page.thumbnailUrl}
                       alt={`Page ${idx + 1}`}
@@ -676,17 +676,17 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                     )}
                   </div>
 
-                  <div className="text-[11px] text-slate-400 truncate">
+                  <div className="text-[11px] text-[var(--text-secondary)] truncate">
                     {page.sourceFileName}
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-slate-800/80">
+                  <div className="flex items-center justify-between pt-1 border-t border-[var(--border-hairline)]">
                     <div className="flex items-center gap-0.5">
                       <button
                         type="button"
                         disabled={idx === 0}
                         onClick={() => movePage(idx, -1)}
-                        className="p-1 text-slate-400 hover:text-slate-100 disabled:opacity-25"
+                        className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-25"
                         aria-label="Move page earlier"
                       >
                         <ArrowLeft className="w-3.5 h-3.5" />
@@ -695,7 +695,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                         type="button"
                         disabled={idx === pages.length - 1}
                         onClick={() => movePage(idx, 1)}
-                        className="p-1 text-slate-400 hover:text-slate-100 disabled:opacity-25"
+                        className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] disabled:opacity-25"
                         aria-label="Move page later"
                       >
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -705,7 +705,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={() => rotatePage(page.id, -90)}
-                        className="p-1 text-slate-400 hover:text-cyan-300"
+                        className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                         aria-label="Rotate left 90 degrees"
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -713,7 +713,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={() => rotatePage(page.id, 90)}
-                        className="p-1 text-slate-400 hover:text-cyan-300"
+                        className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                         aria-label="Rotate right 90 degrees"
                       >
                         <RotateCw className="w-3.5 h-3.5" />
@@ -727,26 +727,26 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
         </div>
 
         {/* RIGHT: Contextual Action Inspector */}
-        <aside className="xl:col-span-4 rounded-2xl bg-[#111827] border border-slate-800 p-5 space-y-4 xl:sticky xl:top-20">
+        <aside className="xl:col-span-4 rounded-[20px] nx-card p-5 space-y-4 xl:sticky xl:top-20">
           {activeTool === 'merge' && (
             <>
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-cyan-400" />
-                <h2 className="font-display text-sm font-semibold text-slate-100">
-                  Merge & Reorder Export
+                <Layers className="w-4 h-4 text-[var(--accent-primary)]" />
+                <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                  Merge &amp; Reorder Export
                 </h2>
               </div>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 Drag thumbnails to reorder pages, rotate individual pages 90°, delete unwanted pages, and download the combined PDF.
               </p>
               <button
                 type="button"
                 disabled={pages.length === 0 || isBusy}
                 onClick={handleDownloadMerged}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
               >
                 <Download className="w-4 h-4" />
-                Merge & Download PDF ({pages.length})
+                Merge &amp; Download PDF ({pages.length})
               </button>
             </>
           )}
@@ -754,24 +754,24 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
           {activeTool === 'split' && (
             <>
               <div className="flex items-center gap-2">
-                <Scissors className="w-4 h-4 text-cyan-400" />
-                <h2 className="font-display text-sm font-semibold text-slate-100">
-                  Split & Extract Pages
+                <Scissors className="w-4 h-4 text-[var(--accent-primary)]" />
+                <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                  Split &amp; Extract Pages
                 </h2>
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs text-slate-400">
+                <label className="block text-xs text-[var(--text-secondary)]">
                   Custom Page Ranges (e.g. 1-3, 5, 8-10)
                 </label>
                 <input
                   type="text"
                   value={splitRange}
                   onChange={(e) => setSplitRange(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-[#090D16] border border-slate-700 text-xs font-mono tabular-nums text-slate-100 focus:outline-none focus:border-cyan-400"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs font-mono tabular-nums text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                 />
                 {splitRangePreview && (
-                  <p className="text-[11px] font-mono text-slate-400">
+                  <p className="text-[11px] font-mono text-[var(--text-muted)]">
                     {splitRangePreview}
                   </p>
                 )}
@@ -782,7 +782,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                   type="button"
                   disabled={pages.length === 0 || isBusy}
                   onClick={handleExtractRange}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
                 >
                   <Download className="w-4 h-4" />
                   Extract Range as Single PDF
@@ -791,17 +791,17 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                   type="button"
                   disabled={pages.length === 0 || isBusy}
                   onClick={handleSplitSegmentsZip}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-slate-700 bg-[#090D16] hover:border-cyan-500/50 disabled:opacity-40 text-xs font-medium text-slate-200"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] disabled:opacity-40 text-xs font-medium text-[var(--text-primary)] nx-pressable"
                 >
-                  <Archive className="w-3.5 h-3.5 text-cyan-400" />
+                  <Archive className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                   Split Ranges into ZIP
                 </button>
-                <div className="pt-2 border-t border-slate-800">
+                <div className="pt-2 border-t border-[var(--border-hairline)]">
                   <button
                     type="button"
                     disabled={pages.length === 0 || isBusy}
                     onClick={handleBurstAllPages}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:bg-[var(--accent-soft-alt)] disabled:opacity-40 text-[var(--accent-primary)] text-xs font-semibold nx-pressable"
                   >
                     <Scissors className="w-4 h-4" />
                     Burst Every Page to Individual PDFs (ZIP)
@@ -814,15 +814,15 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
           {activeTool === 'watermark' && (
             <>
               <div className="flex items-center gap-2">
-                <Droplets className="w-4 h-4 text-emerald-400" />
-                <h2 className="font-display text-sm font-semibold text-slate-100">
-                  Watermark & Page Numbers
+                <Droplets className="w-4 h-4 text-[var(--accent-secondary)]" />
+                <h2 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                  Watermark &amp; Page Numbers
                 </h2>
               </div>
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-200">
+                  <span className="text-xs font-medium text-[var(--text-primary)]">
                     Diagonal Watermark
                   </span>
                   <button
@@ -833,7 +833,9 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                       setWatermark((w) => ({ ...w, enabled: !w.enabled }))
                     }
                     className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                      watermark.enabled ? 'bg-emerald-500' : 'bg-slate-700'
+                      watermark.enabled
+                        ? 'bg-[var(--accent-primary)]'
+                        : 'bg-[var(--border-strong)]'
                     }`}
                   >
                     <span
@@ -853,9 +855,9 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                         setWatermark((w) => ({ ...w, text: e.target.value }))
                       }
                       placeholder="Watermark text..."
-                      className="w-full px-3 py-2 rounded-lg bg-[#090D16] border border-slate-700 text-xs text-slate-100"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
                     />
-                    <div className="grid grid-cols-2 gap-3 text-[11px] text-slate-400 tabular-nums">
+                    <div className="grid grid-cols-2 gap-3 text-[11px] text-[var(--text-secondary)] tabular-nums">
                       <div>
                         <div className="flex justify-between mb-1">
                           <span>Opacity</span>
@@ -873,7 +875,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                               opacity: parseFloat(e.target.value),
                             }))
                           }
-                          className="w-full accent-emerald-400"
+                          className="w-full accent-[var(--accent-primary)]"
                         />
                       </div>
                       <div>
@@ -893,7 +895,7 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                               fontSize: parseInt(e.target.value, 10),
                             }))
                           }
-                          className="w-full accent-emerald-400"
+                          className="w-full accent-[var(--accent-primary)]"
                         />
                       </div>
                     </div>
@@ -904,10 +906,10 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                             key={col}
                             type="button"
                             onClick={() => setWatermark((w) => ({ ...w, color: col }))}
-                            className={`px-2 py-1 rounded text-[11px] capitalize border ${
+                            className={`px-2 py-1 rounded-lg text-[11px] capitalize border ${
                               watermark.color === col
-                                ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200'
-                                : 'border-slate-800 bg-[#090D16] text-slate-400'
+                                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                                : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                             }`}
                           >
                             {col}
@@ -918,9 +920,9 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                   </div>
                 )}
 
-                <div className="pt-3 border-t border-slate-800 space-y-2.5">
+                <div className="pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-slate-200">
+                    <span className="text-xs font-medium text-[var(--text-primary)]">
                       Automatic Page X of Y Footers
                     </span>
                     <button
@@ -929,7 +931,9 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                       aria-checked={pageNumbersEnabled}
                       onClick={() => setPageNumbersEnabled((v) => !v)}
                       className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                        pageNumbersEnabled ? 'bg-cyan-500' : 'bg-slate-700'
+                        pageNumbersEnabled
+                          ? 'bg-[var(--accent-primary)]'
+                          : 'bg-[var(--border-strong)]'
                       }`}
                     >
                       <span
@@ -955,8 +959,8 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                           onClick={() => setPageNumPosition(pos.id)}
                           className={`py-1.5 rounded-lg border ${
                             pageNumPosition === pos.id
-                              ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                              : 'border-slate-800 bg-[#090D16] text-slate-400'
+                              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)] font-medium'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
                           }`}
                         >
                           {pos.label}
@@ -970,10 +974,10 @@ export const PdfCoreWorkspace: React.FC<PdfCoreWorkspaceProps> = ({
                   type="button"
                   disabled={pages.length === 0 || isBusy}
                   onClick={handleExportWatermarkedAndNumbered}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
                 >
                   <Download className="w-4 h-4" />
-                  Apply & Download PDF
+                  Apply &amp; Download PDF
                 </button>
               </div>
             </>

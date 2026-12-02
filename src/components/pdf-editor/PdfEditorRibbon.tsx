@@ -139,21 +139,21 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
   ) => {
     const activeCls =
       accent === 'emerald'
-        ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
+        ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)]'
         : accent === 'amber'
-          ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
+          ? 'bg-amber-500/15 border-amber-500/45 text-amber-600 dark:text-amber-300'
           : accent === 'rose'
-            ? 'bg-rose-500/20 border-rose-400/60 text-rose-200'
-            : 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200';
+            ? 'bg-rose-500/15 border-rose-500/45 text-rose-600 dark:text-rose-300'
+            : 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]';
     return (
       <button
         type="button"
         disabled={!hasPdf}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-colors disabled:opacity-35 ${
+        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:opacity-35 ${
           active
             ? activeCls
-            : 'bg-[#090D16] border-slate-800 text-slate-300 hover:text-slate-100 hover:border-slate-700'
+            : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
         }`}
       >
         {icon}
@@ -163,7 +163,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
   };
 
   return (
-    <div className="shrink-0 bg-[#0d1424] border-b border-slate-800/90 px-3 sm:px-5 py-2 space-y-2">
+    <div className="shrink-0 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] px-3 sm:px-5 py-2 space-y-2">
       {/* Row 1: 5 Acrobat Mode Tabs + Global Zoom/Fit/Undo/OCR/Export */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
@@ -180,10 +180,10 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => onSelectTab(t.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-cyan-500/18 text-cyan-200 border border-cyan-500/45 shadow-[0_0_16px_-6px_rgba(6,182,212,0.7)]'
-                    : 'text-slate-400 hover:text-slate-200 border border-transparent hover:bg-slate-800/60'
+                    ? 'bg-[var(--accent-soft)] text-[var(--text-primary)] border border-[var(--accent-border)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent hover:bg-[var(--bg-elevated)]'
                 }`}
               >
                 {t.label}
@@ -194,14 +194,14 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
 
         <div className="flex flex-wrap items-center gap-1.5 shrink-0">
           {/* Undo / Redo */}
-          <div className="inline-flex items-center rounded-lg bg-[#090D16] border border-slate-800 p-0.5">
+          <div className="inline-flex items-center rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-0.5">
             <button
               type="button"
               disabled={!canUndo || !hasPdf}
               onClick={onUndo}
               title="Undo (Ctrl+Z)"
               aria-label="Undo"
-              className="p-1.5 rounded text-slate-300 hover:text-cyan-300 disabled:opacity-30"
+              className="p-1.5 rounded text-[var(--text-secondary)] hover:text-[var(--accent-primary)] disabled:opacity-30 cursor-pointer"
             >
               <Undo2 className="w-3.5 h-3.5" />
             </button>
@@ -211,25 +211,25 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               onClick={onRedo}
               title="Redo (Ctrl+Y)"
               aria-label="Redo"
-              className="p-1.5 rounded text-slate-300 hover:text-cyan-300 disabled:opacity-30"
+              className="p-1.5 rounded text-[var(--text-secondary)] hover:text-[var(--accent-primary)] disabled:opacity-30 cursor-pointer"
             >
               <Redo2 className="w-3.5 h-3.5" />
             </button>
           </div>
 
           {/* Zoom + Fit Width / Fit Page */}
-          <div className="inline-flex items-center gap-0.5 rounded-lg bg-[#090D16] border border-slate-800 p-0.5 text-xs font-mono tabular-nums">
+          <div className="inline-flex items-center gap-0.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-0.5 text-xs font-mono tabular-nums">
             <button
               type="button"
               disabled={!hasPdf}
               onClick={() => onChangeZoom(Math.max(0.25, +(zoom - 0.15).toFixed(2)))}
               title="Zoom Out"
               aria-label="Zoom out"
-              className="p-1.5 rounded text-slate-300 hover:text-cyan-300 disabled:opacity-30"
+              className="p-1.5 rounded text-[var(--text-secondary)] hover:text-[var(--accent-primary)] disabled:opacity-30 cursor-pointer"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="w-11 text-center text-[11px] text-slate-200">
+            <span className="w-11 text-center text-[11px] text-[var(--text-primary)]">
               {Math.round(zoom * 100)}%
             </span>
             <button
@@ -238,7 +238,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               onClick={() => onChangeZoom(Math.min(3.0, +(zoom + 0.15).toFixed(2)))}
               title="Zoom In"
               aria-label="Zoom in"
-              className="p-1.5 rounded text-slate-300 hover:text-cyan-300 disabled:opacity-30"
+              className="p-1.5 rounded text-[var(--text-secondary)] hover:text-[var(--accent-primary)] disabled:opacity-30 cursor-pointer"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
@@ -247,7 +247,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               disabled={!hasPdf}
               onClick={onFitWidth}
               title="Fit Width (~850px)"
-              className="hidden sm:inline-flex px-2 py-1 rounded text-[11px] font-sans text-slate-300 hover:text-cyan-300 hover:bg-slate-800/80 disabled:opacity-30 whitespace-nowrap"
+              className="hidden sm:inline-flex px-2 py-1 rounded text-[11px] font-sans text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-elevated)] disabled:opacity-30 whitespace-nowrap cursor-pointer"
             >
               Fit Width
             </button>
@@ -256,7 +256,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               disabled={!hasPdf}
               onClick={onFitPage}
               title="Fit Entire Page"
-              className="hidden sm:inline-flex px-2 py-1 rounded text-[11px] font-sans text-slate-300 hover:text-cyan-300 hover:bg-slate-800/80 disabled:opacity-30 whitespace-nowrap"
+              className="hidden sm:inline-flex px-2 py-1 rounded text-[11px] font-sans text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:bg-[var(--bg-elevated)] disabled:opacity-30 whitespace-nowrap cursor-pointer"
             >
               Fit Page
             </button>
@@ -268,10 +268,10 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
             disabled={!hasPdf}
             onClick={onToggleSnap}
             title="Toggle Snap-to-Grid Alignment Guides"
-            className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs whitespace-nowrap disabled:opacity-35 ${
+            className={`hidden md:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs whitespace-nowrap cursor-pointer disabled:opacity-35 ${
               snapToGrid
-                ? 'bg-cyan-500/15 border-cyan-500/45 text-cyan-200'
-                : 'bg-[#090D16] border-slate-800 text-slate-400 hover:text-slate-200'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
+                : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
           >
             <Grid className="w-3.5 h-3.5" />
@@ -285,13 +285,13 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               disabled={isOcrRunning || isBusy}
               onClick={onRunOcr}
               title="Run Tesseract.js OCR to make scanned PDFs searchable and editable"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 isScannedPdf
-                  ? 'bg-emerald-500/20 border-emerald-400/70 text-emerald-200 shadow-[0_0_14px_-4px_rgba(16,185,129,0.75)]'
-                  : 'bg-[#090D16] border-slate-800 text-slate-300 hover:border-emerald-500/45 hover:text-emerald-200'
+                  ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)]'
+                  : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent-status-border)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <ScanText className="w-3.5 h-3.5 text-emerald-400" />
+              <ScanText className="w-3.5 h-3.5 text-[var(--accent-status)]" />
               {isOcrRunning
                 ? `OCR ${ocrProgressPct}%`
                 : isScannedPdf
@@ -306,7 +306,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf || isBusy}
               onClick={() => setExportOpen((o) => !o)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold whitespace-nowrap shrink-0"
+              className="nx-btn-primary nx-pressable inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg disabled:opacity-40 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{isBusy ? 'Exporting...' : 'Export Options'}</span>
@@ -319,19 +319,19 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
                   className="fixed inset-0 z-40"
                   onClick={() => setExportOpen(false)}
                 />
-                <div className="absolute right-0 mt-1.5 w-64 rounded-xl bg-[#111827] border border-slate-700 shadow-2xl p-1.5 z-50 space-y-1 text-left">
+                <div className="absolute right-0 mt-1.5 w-64 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-strong)] shadow-[var(--card-shadow-hover)] p-1.5 z-50 space-y-1 text-left">
                   <button
                     type="button"
                     onClick={() => {
                       setExportOpen(false);
                       onExport('editable-pdf');
                     }}
-                    className="w-full px-3 py-2 rounded-lg hover:bg-slate-800/90 text-xs text-slate-100 flex flex-col"
+                    className="w-full px-3 py-2 rounded-lg hover:bg-[var(--bg-subtle)] text-xs text-[var(--text-primary)] flex flex-col text-left cursor-pointer"
                   >
-                    <span className="font-semibold text-cyan-300">
+                    <span className="font-semibold text-[var(--accent-primary)]">
                       Save Fillable / Editable PDF
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       Preserves interactive AcroForm fields & edits
                     </span>
                   </button>
@@ -341,26 +341,26 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
                       setExportOpen(false);
                       onExport('flattened-pdf');
                     }}
-                    className="w-full px-3 py-2 rounded-lg hover:bg-slate-800/90 text-xs text-slate-100 flex flex-col"
+                    className="w-full px-3 py-2 rounded-lg hover:bg-[var(--bg-subtle)] text-xs text-[var(--text-primary)] flex flex-col text-left cursor-pointer"
                   >
-                    <span className="font-semibold text-emerald-300">
+                    <span className="font-semibold text-[var(--accent-secondary)]">
                       Save Flattened (Locked) PDF
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[var(--text-muted)]">
                       Locks form fields & burns permanent redactions
                     </span>
                   </button>
-                  <div className="h-px bg-slate-800 my-1" />
+                  <div className="h-px bg-[var(--border-hairline)] my-1" />
                   <button
                     type="button"
                     onClick={() => {
                       setExportOpen(false);
                       onExport('png-zip');
                     }}
-                    className="w-full px-3 py-2 rounded-lg hover:bg-slate-800/90 text-xs text-slate-200 flex flex-col"
+                    className="w-full px-3 py-2 rounded-lg hover:bg-[var(--bg-subtle)] text-xs text-[var(--text-primary)] flex flex-col text-left cursor-pointer"
                   >
                     <span className="font-medium">High-Res PNG Bundle (.zip)</span>
-                    <span className="text-[11px] text-slate-400">2× DPI PNG per page</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">2× DPI PNG per page</span>
                   </button>
                   <button
                     type="button"
@@ -368,10 +368,10 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
                       setExportOpen(false);
                       onExport('jpg-zip');
                     }}
-                    className="w-full px-3 py-2 rounded-lg hover:bg-slate-800/90 text-xs text-slate-200 flex flex-col"
+                    className="w-full px-3 py-2 rounded-lg hover:bg-[var(--bg-subtle)] text-xs text-[var(--text-primary)] flex flex-col text-left cursor-pointer"
                   >
                     <span className="font-medium">High-Res JPG Bundle (.zip)</span>
-                    <span className="text-[11px] text-slate-400">2× DPI compressed JPGs</span>
+                    <span className="text-[11px] text-[var(--text-muted)]">2× DPI compressed JPGs</span>
                   </button>
                 </div>
               </>
@@ -381,7 +381,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
       </div>
 
       {/* Row 2: Contextual Sub-Toolbar for Active Tab */}
-      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/60">
+      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border-hairline)]">
         {toolBtn(
           toolMode === 'select',
           () => onSelectTool('select'),
@@ -413,34 +413,34 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf}
               onClick={() => imageInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[#090D16] border-slate-800 text-slate-300 hover:border-cyan-500/45 text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
-              <ImagePlus className="w-3.5 h-3.5 text-cyan-400" />
+              <ImagePlus className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Insert Image / Logo
             </button>
             <button
               type="button"
               disabled={!hasPdf}
               onClick={onOpenQrModal}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[#090D16] border-slate-800 text-slate-300 hover:border-emerald-500/45 text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent-secondary)] hover:text-[var(--text-primary)] text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
-              <QrCode className="w-3.5 h-3.5 text-emerald-400" />
+              <QrCode className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
               Insert QR Code
             </button>
             <button
               type="button"
               disabled={!hasPdf}
               onClick={onToggleFindBar}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer ${
                 showFindBar
-                  ? 'bg-emerald-500/20 border-emerald-400/60 text-emerald-200'
-                  : 'bg-[#090D16] border-slate-800 text-slate-300 hover:border-slate-700'
+                  ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)]'
+                  : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
               }`}
             >
               <Search className="w-3.5 h-3.5" />
               Find & Replace (Ctrl+F)
             </button>
-            <span className="hidden xl:inline-flex items-center gap-1 text-[11px] text-cyan-300/80 ml-auto">
+            <span className="hidden xl:inline-flex items-center gap-1 text-[11px] text-[var(--accent-primary)] ml-auto">
               <Sparkles className="w-3 h-3" />
               Select any text box for AI Magic Rewrite
             </span>
@@ -541,7 +541,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf}
               onClick={onOpenSignatureModal}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border bg-emerald-500/15 border-emerald-500/45 text-emerald-200 hover:bg-emerald-500/25 text-xs font-semibold whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)] hover:brightness-110 text-xs font-semibold whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
               <PenTool className="w-3.5 h-3.5" />
               E-Signature Studio
@@ -581,10 +581,10 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf}
               onClick={onToggleTestFill}
-              className={`ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 disabled:opacity-35 ${
+              className={`ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer ${
                 testFillMode
-                  ? 'bg-emerald-500 text-slate-950 border-emerald-400'
-                  : 'bg-[#090D16] border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/15'
+                  ? 'nx-btn-primary border-transparent'
+                  : 'bg-[var(--bg-canvas)] border-[var(--accent-status-border)] text-[var(--accent-status)] hover:bg-[var(--accent-status-soft)]'
               }`}
             >
               <CheckSquare className="w-3.5 h-3.5" />
@@ -608,8 +608,8 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               'Permanent Black-Box Redact',
               'rose'
             )}
-            <span className="text-[11px] text-slate-400 ml-1">
-              Use Inspector on the right for Crop Presets, Margins, Headers/Footers, Watermarks & Bates Stamping.
+            <span className="text-[11px] text-[var(--text-muted)] ml-1">
+              Use Inspector on the right for Crop Presets, Margins, Headers/Footers, Watermarks &amp; Bates Stamping.
             </span>
           </>
         )}
@@ -620,10 +620,10 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf}
               onClick={onToggleOrganizerGrid}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer ${
                 organizerGridOpen
-                  ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200'
-                  : 'bg-[#090D16] border-slate-800 text-slate-300 hover:border-slate-700'
+                  ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
+                  : 'bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -633,25 +633,25 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf || isBusy}
               onClick={onInsertBlankPage}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[#090D16] border-slate-800 text-slate-200 hover:border-cyan-500/45 text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
-              <FilePlus className="w-3.5 h-3.5 text-cyan-400" />
+              <FilePlus className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Insert Blank Page
             </button>
             <button
               type="button"
               disabled={!hasPdf || isBusy}
               onClick={() => extPdfInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[#090D16] border-slate-800 text-slate-200 hover:border-emerald-500/45 text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[var(--accent-secondary)] text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
-              <CopyPlus className="w-3.5 h-3.5 text-emerald-400" />
+              <CopyPlus className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
               Insert Pages from PDF
             </button>
             <button
               type="button"
               disabled={!hasPdf || isBusy}
               onClick={() => onApplyNUp(2)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[#090D16] border-slate-800 text-slate-300 hover:border-cyan-500/45 text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               2-Up Layout
@@ -660,7 +660,7 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
               type="button"
               disabled={!hasPdf || isBusy}
               onClick={() => onApplyNUp(4)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[#090D16] border-slate-800 text-slate-300 hover:border-cyan-500/45 text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-35 cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               4-Up Layout
@@ -694,3 +694,4 @@ export const PdfEditorRibbon: React.FC<PdfEditorRibbonProps> = ({
     </div>
   );
 };
+

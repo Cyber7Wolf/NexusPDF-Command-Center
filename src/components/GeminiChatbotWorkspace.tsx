@@ -211,18 +211,18 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
   const activeModelMeta = MODEL_OPTIONS.find((m) => m.id === model) || MODEL_OPTIONS[0];
 
   return (
-    <div className="flex flex-col h-full bg-[#090D16] text-slate-100">
+    <div className="flex flex-col h-full bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Top Role & Model Bar */}
-      <div className="shrink-0 px-4 lg:px-6 py-3 bg-[#0d1424] border-b border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+      <div className="shrink-0 px-4 lg:px-6 py-3 nx-glass border-b border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300">
+          <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-primary)]">
             <Bot className="w-4 h-4" />
           </div>
           <div>
-            <h1 className="font-display text-sm sm:text-base font-semibold text-slate-50">
+            <h1 className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)]">
               Gemini Multi-Turn AI Assistant
             </h1>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[var(--text-muted)]">
               {activeModelMeta.hint}
             </p>
           </div>
@@ -230,16 +230,16 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Role Preset Picker */}
-          <div className="flex items-center gap-1.5 bg-[#090D16] border border-slate-800 rounded-lg px-2 py-1">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+          <div className="flex items-center gap-1.5 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-xl px-2.5 py-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" />
             <select
               value={rolePresetId}
               onChange={(e) => handleSelectRole(e.target.value)}
               aria-label="Chatbot role persona"
-              className="bg-transparent text-xs text-slate-200 focus:outline-none"
+              className="bg-transparent text-xs text-[var(--text-primary)] focus:outline-none"
             >
               {ROLE_PRESETS.map((r) => (
-                <option key={r.id} value={r.id} className="bg-[#111827]">
+                <option key={r.id} value={r.id} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
                   Role: {r.label}
                 </option>
               ))}
@@ -247,16 +247,16 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
           </div>
 
           {/* Model Picker */}
-          <div className="flex items-center gap-1.5 bg-[#090D16] border border-slate-800 rounded-lg px-2 py-1">
-            <Cpu className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+          <div className="flex items-center gap-1.5 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-xl px-2.5 py-1.5">
+            <Cpu className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
             <select
               value={model}
               onChange={(e) => setModel(e.target.value as GeminiChatModelId)}
               aria-label="Gemini model"
-              className="bg-transparent text-xs text-slate-200 focus:outline-none"
+              className="bg-transparent text-xs text-[var(--text-primary)] focus:outline-none"
             >
               {MODEL_OPTIONS.map((m) => (
-                <option key={m.id} value={m.id} className="bg-[#111827]">
+                <option key={m.id} value={m.id} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
                   {m.label} ({m.badge})
                 </option>
               ))}
@@ -270,7 +270,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
               setMessages([]);
               onNotify?.('info', 'Started a fresh chat conversation.');
             }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-[#090D16] hover:border-rose-500/40 text-xs text-slate-300 hover:text-rose-200 disabled:opacity-35"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-rose-500/40 text-xs text-[var(--text-secondary)] hover:text-rose-500 disabled:opacity-35 nx-ease"
           >
             <Trash2 className="w-3.5 h-3.5" />
             Clear Chat
@@ -279,8 +279,8 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
       </div>
 
       {/* Collapsible Editable System Instruction Strip */}
-      <div className="shrink-0 px-4 lg:px-6 py-2 bg-[#0b101d] border-b border-slate-800/70 flex items-center gap-2">
-        <span className="text-[11px] font-mono uppercase text-cyan-400 shrink-0">
+      <div className="shrink-0 px-4 lg:px-6 py-2 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] flex items-center gap-2">
+        <span className="text-[11px] font-mono uppercase text-[var(--accent-primary)] shrink-0">
           System Role
         </span>
         <input
@@ -288,7 +288,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
           value={customRole}
           onChange={(e) => setCustomRole(e.target.value)}
           placeholder="Customize assistant persona and instructions..."
-          className="flex-1 bg-transparent text-xs text-slate-300 placeholder:text-slate-500 focus:outline-none focus:text-slate-100"
+          className="flex-1 bg-transparent text-xs text-[var(--text-secondary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:text-[var(--text-primary)]"
         />
       </div>
 
@@ -296,14 +296,14 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
       <div className="flex-1 min-h-0 overflow-y-auto px-4 lg:px-6 py-5 space-y-4 max-w-4xl w-full mx-auto">
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-300">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-primary)]">
               <Bot className="w-7 h-7" />
             </div>
             <div className="space-y-1 max-w-md">
-              <h2 className="font-display text-base font-semibold text-slate-100">
+              <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                 Start a multi-turn Gemini conversation
               </h2>
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-[var(--text-muted)] leading-relaxed">
                 Switch models anytime between Hydrogen (general), Flash Lite (fast), Neon (complex interactive), and Carbon (deep reasoning) with full thread memory.
               </p>
             </div>
@@ -317,7 +317,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                   key={prompt}
                   type="button"
                   onClick={() => handleSend(prompt)}
-                  className="px-3 py-1.5 rounded-xl bg-[#111827] hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/45 text-xs text-slate-300 transition-colors"
+                  className="px-3.5 py-2 rounded-xl nx-card-interactive text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   {prompt}
                 </button>
@@ -333,18 +333,18 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                 className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-primary)] shrink-0 mt-0.5">
                     <Bot className="w-4 h-4" />
                   </div>
                 )}
 
                 <div
-                  className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-[13px] leading-relaxed space-y-2 ${
+                  className={`max-w-[85%] rounded-[20px] px-4 py-3 text-xs sm:text-[13px] leading-relaxed space-y-2 border ${
                     isUser
-                      ? 'bg-cyan-500/15 border border-cyan-500/35 text-slate-100'
+                      ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
                       : msg.error
-                        ? 'bg-rose-950/40 border border-rose-500/40 text-rose-200'
-                        : 'bg-[#111827] border border-slate-800 text-slate-200'
+                        ? 'bg-rose-500/12 border-rose-500/35 text-rose-500'
+                        : 'nx-card text-[var(--text-primary)]'
                   }`}
                 >
                   <div className="whitespace-pre-wrap break-words">{msg.text}</div>
@@ -354,7 +354,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                   )}
 
                   {!isUser && (
-                    <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-slate-800/80 text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between gap-3 pt-1.5 border-t border-[var(--border-hairline)] text-[10px] text-[var(--text-muted)]">
                       <span className="font-mono">{msg.model || model}</span>
                       <div className="flex items-center gap-2">
                         {msg.error && (
@@ -366,7 +366,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                                 .find((m) => m.role === 'user');
                               if (lastUser) handleSend(lastUser.text);
                             }}
-                            className="inline-flex items-center gap-1 text-cyan-300 hover:underline"
+                            className="inline-flex items-center gap-1 text-[var(--accent-primary)] hover:underline"
                           >
                             <RotateCcw className="w-3 h-3" />
                             Retry
@@ -379,11 +379,11 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                             setCopiedId(msg.id);
                             setTimeout(() => setCopiedId((id) => (id === msg.id ? null : id)), 1500);
                           }}
-                          className="inline-flex items-center gap-1 text-slate-400 hover:text-cyan-300"
+                          className="inline-flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                         >
                           {copiedId === msg.id ? (
                             <>
-                              <Check className="w-3 h-3 text-emerald-400" />
+                              <Check className="w-3 h-3 text-emerald-500" />
                               Copied
                             </>
                           ) : (
@@ -399,7 +399,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                 </div>
 
                 {isUser && (
-                  <div className="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-emerald-300 shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--accent-status-soft)] border border-[var(--accent-status-border)] flex items-center justify-center text-[var(--accent-status)] shrink-0 mt-0.5">
                     <User className="w-4 h-4" />
                   </div>
                 )}
@@ -409,11 +409,11 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
         )}
 
         {isSending && (
-          <div className="flex items-center gap-3 text-xs text-cyan-300">
-            <div className="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center">
+          <div className="flex items-center gap-3 text-xs text-[var(--accent-primary)]">
+            <div className="w-8 h-8 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center">
               <Bot className="w-4 h-4 animate-pulse" />
             </div>
-            <div className="px-4 py-2.5 rounded-2xl bg-[#111827] border border-slate-800 text-slate-300">
+            <div className="px-4 py-2.5 rounded-[20px] nx-card text-[var(--text-secondary)]">
               Thinking with {activeModelMeta.label}...
             </div>
           </div>
@@ -427,7 +427,7 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
           e.preventDefault();
           handleSend();
         }}
-        className="shrink-0 px-4 lg:px-6 py-3 bg-[#0d1424] border-t border-slate-800/90"
+        className="shrink-0 px-4 lg:px-6 py-3 nx-glass border-t border-[var(--border-hairline)]"
       >
         <div className="max-w-4xl mx-auto flex items-end gap-2">
           <textarea
@@ -445,12 +445,12 @@ export const GeminiChatbotWorkspace: React.FC<GeminiChatbotWorkspaceProps> = ({
                 ? `Message ${activeModelMeta.label} (Shift+Enter for newline)...`
                 : 'Offline — reconnect to send messages to Gemini'
             }
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#090D16] border border-slate-700/90 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 resize-none focus:outline-none focus:border-cyan-400"
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] resize-none focus:outline-none focus:border-[var(--accent-primary)]"
           />
           <button
             type="submit"
             disabled={!input.trim() || isSending || !isOnline}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-40 text-xs font-semibold shrink-0"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Send</span>

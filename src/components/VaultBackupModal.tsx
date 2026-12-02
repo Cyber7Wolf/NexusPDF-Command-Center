@@ -383,7 +383,7 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[var(--bg-backdrop)] backdrop-blur-md flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -391,26 +391,26 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#0D1320] border border-slate-700/90 shadow-[0_24px_90px_-16px_rgba(6,182,212,0.38)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-[20px] bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-[var(--card-shadow-hover)] overflow-hidden text-[var(--text-primary)] nx-ease"
       >
         {/* Modal Header */}
-        <div className="shrink-0 px-5 pt-4 pb-3 border-b border-slate-800/90 bg-[#090D16]/90 space-y-3">
+        <div className="shrink-0 px-5 pt-4 pb-3 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/90 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center shrink-0">
                 {activeTab === 'security' ? (
-                  <ShieldCheck className="w-4.5 h-4.5 text-emerald-400" />
+                  <ShieldCheck className="w-4.5 h-4.5 text-[var(--accent-status)]" />
                 ) : (
-                  <Database className="w-4.5 h-4.5 text-cyan-400" />
+                  <Database className="w-4.5 h-4.5 text-[var(--accent-primary)]" />
                 )}
               </div>
               <div className="min-w-0">
-                <h2 className="text-base font-semibold text-slate-100 truncate">
+                <h2 className="font-display text-base font-semibold text-[var(--text-primary)] truncate">
                   {activeTab === 'security'
                     ? 'Security & Privacy Diagnostics'
                     : 'Vault Backup & Storage Manager'}
                 </h2>
-                <p className="text-xs text-slate-400 truncate">
+                <p className="text-xs text-[var(--text-muted)] truncate">
                   {activeTab === 'security'
                     ? 'Live client-side security self-check & optional Bring-Your-Own-Key (BYOK) Safe Mode'
                     : 'Inspect offline IndexedDB usage, export full backups, merge snapshots, or prune caches'}
@@ -420,36 +420,36 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-100 hover:bg-slate-800/80 transition-colors"
+              className="p-2 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] nx-pressable transition-colors cursor-pointer"
               aria-label="Close Vault Backup & Storage Manager"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#111827] border border-slate-800">
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
             <button
               type="button"
               onClick={() => setActiveTab('backup')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeTab === 'backup'
-                  ? 'bg-cyan-500/15 border border-cyan-500/40 text-cyan-200'
-                  : 'border border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--text-primary)]'
+                  : 'border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <Database className="w-3.5 h-3.5 text-cyan-400" />
+              <Database className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Backup &amp; Storage
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('security')}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeTab === 'security'
-                  ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-200'
-                  : 'border border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'bg-[var(--accent-status-soft)] border border-[var(--accent-status-border)] text-[var(--text-primary)]'
+                  : 'border border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-status)]" />
               Security &amp; Privacy Audit
             </button>
           </div>
@@ -458,8 +458,8 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {errorMsg && (
-            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/40 text-xs text-rose-200">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/40 text-xs text-rose-500 dark:text-rose-200">
+              <AlertTriangle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
               <span className="flex-1">{errorMsg}</span>
             </div>
           )}
@@ -467,11 +467,11 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
           {activeTab === 'security' ? (
             <div className="space-y-5">
               {/* Automated Security & Privacy Self-Check */}
-              <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-4">
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <h3 className="text-sm font-semibold text-slate-100">
+                    <ShieldCheck className="w-4 h-4 text-[var(--accent-status)]" />
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                       Security &amp; Privacy Self-Check
                     </h3>
                   </div>
@@ -479,7 +479,7 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                     type="button"
                     onClick={runSecuritySelfCheck}
                     disabled={runningChecks}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-medium text-slate-200 transition-colors disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--text-primary)] transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <RefreshCw className={`w-3 h-3 ${runningChecks ? 'animate-spin' : ''}`} />
                     Re-Run Self-Check
@@ -492,21 +492,21 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                       key={chk.id}
                       className={`rounded-xl border p-3.5 flex items-start justify-between gap-3 ${
                         chk.passed
-                          ? 'bg-emerald-950/20 border-emerald-500/35'
-                          : 'bg-rose-950/25 border-rose-500/40'
+                          ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)]'
+                          : 'bg-rose-500/10 border-rose-500/40'
                       }`}
                     >
                       <div className="flex items-start gap-2.5 min-w-0">
                         {chk.passed ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-[var(--accent-status)] shrink-0 mt-0.5" />
                         ) : (
-                          <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                          <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                         )}
                         <div className="space-y-0.5 min-w-0">
-                          <div className="text-xs font-semibold text-slate-100">
+                          <div className="text-xs font-semibold text-[var(--text-primary)]">
                             {chk.label}
                           </div>
-                          <p className="text-[11px] text-slate-400 leading-relaxed">
+                          <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
                             {chk.detail}
                           </p>
                         </div>
@@ -514,8 +514,8 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase shrink-0 border ${
                           chk.passed
-                            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                            : 'bg-rose-500/15 border-rose-500/40 text-rose-300'
+                            ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)]'
+                            : 'bg-rose-500/15 border-rose-500/40 text-rose-500 dark:text-rose-300'
                         }`}
                       >
                         {chk.passed ? 'PASS' : 'WARN'}
@@ -526,19 +526,19 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
               </section>
 
               {/* BYOK Safe Mode (Optional Custom Gemini API Key) */}
-              <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-3.5">
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <KeyRound className="w-4 h-4 text-cyan-400" />
-                    <h3 className="text-sm font-semibold text-slate-100">
+                    <KeyRound className="w-4 h-4 text-[var(--accent-primary)]" />
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                       Custom Gemini API Key (Optional BYOK Safe Mode)
                     </h3>
                   </div>
                   <span
                     className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-medium ${
                       hasSavedByok
-                        ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                        : 'bg-cyan-500/10 border-cyan-500/35 text-cyan-300'
+                        ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)]'
+                        : 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)]'
                     }`}
                   >
                     {hasSavedByok
@@ -547,8 +547,9 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Stored strictly inside your browser&apos;s <code className="text-cyan-300 font-mono">localStorage</code>{' '}
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  Stored strictly inside your browser&apos;s{' '}
+                  <code className="text-[var(--accent-primary)] font-mono">localStorage</code>{' '}
                   and never logged or persisted on the server. Supplying your own key bypasses the shared
                   public IP rate limit for AI Document Intelligence and Study Lab requests.
                 </p>
@@ -562,12 +563,12 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                       placeholder="Paste your Gemini API key (AIza...)"
                       autoComplete="off"
                       spellCheck={false}
-                      className="w-full pl-3 pr-10 py-2 rounded-xl bg-[#090D16] border border-slate-700 focus:border-cyan-500 focus:outline-none text-xs font-mono text-slate-100 placeholder:text-slate-500"
+                      className="w-full pl-3 pr-10 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] focus:border-[var(--accent-primary)] focus:outline-none text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowByok((s) => !s)}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                       aria-label={showByok ? 'Hide API key' : 'Show API key'}
                     >
                       {showByok ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -593,7 +594,7 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                       setHasSavedByok(true);
                       onNotify?.('success', 'Saved Custom Gemini API Key to browser localStorage.');
                     }}
-                    className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                    className="nx-btn-primary nx-pressable px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap cursor-pointer"
                   >
                     Save Key
                   </button>
@@ -608,15 +609,15 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                         setErrorMsg(null);
                         onNotify?.('info', 'Cleared Custom Gemini API Key from browser.');
                       }}
-                      className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-xs font-medium text-slate-300 hover:text-rose-200 transition-colors whitespace-nowrap cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[var(--bg-surface)] hover:bg-rose-500/15 border border-[var(--border-hairline)] hover:border-rose-500/40 text-xs font-medium text-[var(--text-secondary)] hover:text-rose-500 dark:hover:text-rose-200 transition-colors whitespace-nowrap cursor-pointer"
                     >
                       Clear Key
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 text-[11px] text-slate-500">
-                  <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <div className="flex items-center gap-2 text-[11px] text-[var(--text-muted)]">
+                  <Lock className="w-3.5 h-3.5 text-[var(--accent-status)] shrink-0" />
                   <span>
                     All local PDF merge, split, compress, OCR, E-Book Reader, e-sign, redaction, and AES-256 Vault tools run 100% offline with zero API calls.
                   </span>
@@ -624,19 +625,19 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
               </section>
 
               {/* Hidden Operator Portal (Scrypt Auth + RBAC) */}
-              <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-3.5">
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 space-y-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <UserCheck className="w-4 h-4 text-emerald-400" />
-                    <h3 className="text-sm font-semibold text-slate-100">
+                    <UserCheck className="w-4 h-4 text-[var(--accent-status)]" />
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                       Operator Portal &amp; Contact Inbox (RBAC Protected)
                     </h3>
                   </div>
                   <span
                     className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-medium ${
                       opsToken
-                        ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                        : 'bg-slate-900 border-slate-700 text-slate-400'
+                        ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--accent-status)]'
+                        : 'bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--text-muted)]'
                     }`}
                   >
                     {opsToken
@@ -647,11 +648,11 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  Protected by salted <code className="text-cyan-300 font-mono">scrypt</code> hashing,
-                  role-based access control (<code className="text-cyan-300 font-mono">admin</code>), and
+                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                  Protected by salted <code className="text-[var(--accent-primary)] font-mono">scrypt</code> hashing,
+                  role-based access control (<code className="text-[var(--accent-primary)] font-mono">admin</code>), and
                   memory-only Bearer sessions (never stored in{' '}
-                  <code className="text-cyan-300 font-mono">localStorage</code>).
+                  <code className="text-[var(--accent-primary)] font-mono">localStorage</code>).
                 </p>
 
                 {!opsToken ? (
@@ -704,12 +705,12 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                           : 'Set 12+ char admin passcode (letters + number/symbol)'
                       }
                       autoComplete="off"
-                      className="flex-1 px-3 py-2 rounded-xl bg-[#090D16] border border-slate-700 focus:border-emerald-500 focus:outline-none text-xs font-mono text-slate-100 placeholder:text-slate-500"
+                      className="flex-1 px-3 py-2 rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] focus:border-[var(--accent-primary)] focus:outline-none text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
                     />
                     <button
                       type="submit"
                       disabled={opsBusy || !opsPasscode.trim()}
-                      className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                      className="nx-btn-primary nx-pressable px-4 py-2 rounded-xl text-xs font-semibold transition-all disabled:opacity-50 whitespace-nowrap cursor-pointer"
                     >
                       {opsBusy
                         ? 'Verifying...'
@@ -721,14 +722,14 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                 ) : (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-slate-300">
+                      <span className="text-xs text-[var(--text-secondary)]">
                         Schnellkontakt Inquiries ({opsInquiries.length})
                       </span>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => loadOpsPortalStatusAndData()}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-300 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] text-[var(--text-secondary)] cursor-pointer"
                         >
                           <RefreshCw className="w-3 h-3" />
                           Refresh
@@ -749,7 +750,7 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                             setOpsInquiries([]);
                             onNotify?.('info', 'Signed out and revoked session token.');
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-[11px] text-slate-300 hover:text-rose-200 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] hover:bg-rose-500/15 border border-[var(--border-hairline)] hover:border-rose-500/40 text-[11px] text-[var(--text-secondary)] hover:text-rose-500 dark:hover:text-rose-200 cursor-pointer"
                         >
                           <LogOut className="w-3 h-3" />
                           Sign Out
@@ -758,8 +759,8 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                     </div>
 
                     {opsInquiries.length === 0 ? (
-                      <div className="rounded-xl bg-[#090D16]/70 border border-slate-800 p-3 text-xs text-slate-500 flex items-center gap-2">
-                        <Mail className="w-3.5 h-3.5 text-slate-500" />
+                      <div className="rounded-xl bg-[var(--bg-canvas)]/70 border border-[var(--border-hairline)] p-3 text-xs text-[var(--text-muted)] flex items-center gap-2">
+                        <Mail className="w-3.5 h-3.5 text-[var(--text-muted)]" />
                         No Schnellkontakt inquiries recorded in memory during this session.
                       </div>
                     ) : (
@@ -767,11 +768,11 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                         {opsInquiries.map((inq) => (
                           <div
                             key={inq.id}
-                            className="rounded-xl bg-[#090D16] border border-slate-800 p-3 space-y-1"
+                            className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-3 space-y-1"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <div className="text-xs font-semibold text-slate-100 truncate">
-                                {inq.subject} · <span className="text-cyan-300">{inq.name}</span>
+                              <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                                {inq.subject} · <span className="text-[var(--accent-primary)]">{inq.name}</span>
                               </div>
                               <button
                                 type="button"
@@ -787,16 +788,16 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
                                     setOpsInquiries((prev) => prev.filter((item) => item.id !== inq.id));
                                   }
                                 }}
-                                className="text-slate-400 hover:text-rose-300 p-1 cursor-pointer"
+                                className="text-[var(--text-muted)] hover:text-rose-500 p-1 cursor-pointer"
                                 aria-label="Delete inquiry"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
                             </div>
-                            <div className="text-[11px] text-slate-400">
+                            <div className="text-[11px] text-[var(--text-muted)]">
                               {inq.email} · {new Date(inq.receivedAt).toLocaleString()}
                             </div>
-                            <p className="text-xs text-slate-300 break-words">{inq.message}</p>
+                            <p className="text-xs text-[var(--text-secondary)] break-words">{inq.message}</p>
                           </div>
                         ))}
                       </div>
@@ -807,370 +808,370 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
             </div>
           ) : (
             <>
-          {/* 1. Live Storage Usage Meter */}
-          <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <HardDrive className="w-4 h-4 text-cyan-400" />
-                <h3 className="text-sm font-semibold text-slate-100">
-                  Live Browser Storage Meter
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={refreshSummary}
-                disabled={loadingSummary}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] text-slate-300 transition-colors disabled:opacity-50"
-              >
-                <RefreshCw className={`w-3 h-3 ${loadingSummary ? 'animate-spin' : ''}`} />
-                Refresh
-              </button>
-            </div>
-
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">
-                  {summary ? `${formatBytes(summary.usageBytes)} used` : 'Measuring...'}
-                </span>
-                <span className="text-slate-400 font-mono">
-                  {summary && summary.quotaBytes > 0
-                    ? `${formatBytes(summary.quotaBytes)} quota (${usagePct.toFixed(1)}%)`
-                    : 'Quota API unavailable'}
-                </span>
-              </div>
-              <div className="h-2.5 w-full rounded-full bg-[#090D16] border border-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500"
-                  style={{ width: `${usagePct}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-              <div className="rounded-xl bg-[#090D16]/85 border border-slate-800/90 p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                  <BookOpen className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span className="truncate">Saved Books</span>
-                </div>
-                <div className="mt-1.5 text-lg font-semibold text-slate-100 font-mono">
-                  {summary?.booksCount ?? '—'}
-                </div>
-                <div className="text-[10px] text-slate-500 font-mono">
-                  {summary ? formatBytes(summary.booksBytes) : ''}
-                </div>
-              </div>
-
-              <div className="rounded-xl bg-[#090D16]/85 border border-slate-800/90 p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                  <Highlighter className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="truncate">Highlights</span>
-                </div>
-                <div className="mt-1.5 text-lg font-semibold text-slate-100 font-mono">
-                  {summary ? summary.highlightsCount + summary.bookmarksCount : '—'}
-                </div>
-                <div className="text-[10px] text-slate-500">
-                  {summary ? `${summary.bookmarksCount} bookmarks` : ''}
-                </div>
-              </div>
-
-              <div className="rounded-xl bg-[#090D16]/85 border border-slate-800/90 p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                  <PenTool className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span className="truncate">Signatures</span>
-                </div>
-                <div className="mt-1.5 text-lg font-semibold text-slate-100 font-mono">
-                  {summary?.signaturesCount ?? '—'}
-                </div>
-                <div className="text-[10px] text-slate-500">Reusable stamps</div>
-              </div>
-
-              <div className="rounded-xl bg-[#090D16]/85 border border-slate-800/90 p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                  <GraduationCap className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="truncate">Study Decks</span>
-                </div>
-                <div className="mt-1.5 text-lg font-semibold text-slate-100 font-mono">
-                  {summary?.decksCount ?? '—'}
-                </div>
-                <div className="text-[10px] text-slate-500">Flashcard sets</div>
-              </div>
-
-              <div className="rounded-xl bg-[#090D16]/85 border border-slate-800/90 p-3 col-span-2 sm:col-span-1">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                  <Workflow className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span className="truncate">Pipelines</span>
-                </div>
-                <div className="mt-1.5 text-lg font-semibold text-slate-100 font-mono">
-                  {summary?.pipelinesCount ?? '—'}
-                </div>
-                <div className="text-[10px] text-slate-500">Batch recipes</div>
-              </div>
-            </div>
-          </section>
-
-          {/* 2. One-Click Full Backup Export */}
-          <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-slate-100">
-                One-Click Full Workspace Backup
-              </h3>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Packages all IndexedDB books (EPUB/PDF/MD/TXT), highlights, bookmarks, flashcard
-                decks, saved e-signatures, reader themes, and workflow pipelines into a dated{' '}
-                <code className="text-cyan-300 font-mono">.omnidoc-backup.json</code> archive.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={handleExportBackup}
-              disabled={exporting}
-              className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-semibold text-xs shadow-lg shadow-cyan-500/20 transition-all disabled:opacity-50 cursor-pointer"
-            >
-              <Download className="w-4 h-4 shrink-0" />
-              {exporting ? 'Serializing Backup...' : 'Export Full Backup'}
-            </button>
-          </section>
-
-          {/* 3. Smart Restore & Merge */}
-          <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-3.5">
-            <div>
-              <h3 className="text-sm font-semibold text-slate-100">
-                Smart Restore &amp; Merge
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Upload a backup snapshot to inspect its contents before merging or overwriting.
-              </p>
-            </div>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json,.omnidoc-backup.json,.zip"
-              className="hidden"
-              onChange={(e) => {
-                const f = e.target.files?.[0];
-                if (f) handleBackupFileSelected(f);
-                e.target.value = '';
-              }}
-            />
-
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDragging(true);
-              }}
-              onDragLeave={() => setIsDragging(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setIsDragging(false);
-                const f = e.dataTransfer.files?.[0];
-                if (f) handleBackupFileSelected(f);
-              }}
-              onClick={() => fileInputRef.current?.click()}
-              className={`rounded-xl border border-dashed p-5 text-center cursor-pointer transition-colors ${
-                isDragging
-                  ? 'border-cyan-400 bg-cyan-500/10'
-                  : 'border-slate-700 bg-[#090D16]/70 hover:border-cyan-500/50'
-              }`}
-            >
-              <Upload className="w-5 h-5 text-cyan-400 mx-auto mb-2" />
-              <div className="text-xs font-medium text-slate-200">
-                {parsingBackup
-                  ? 'Inspecting backup archive...'
-                  : 'Drop .omnidoc-backup.json (or .zip) here, or click to browse'}
-              </div>
-              <div className="text-[11px] text-slate-500 mt-1">
-                100% local restore — nothing leaves your browser
-              </div>
-            </div>
-
-            {parsedBackup && (
-              <div className="rounded-xl bg-[#090D16] border border-cyan-500/40 p-4 space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-100 truncate">
-                        {parsedBackup.fileName}
-                      </div>
-                      <div className="text-[11px] text-slate-400">
-                        Exported{' '}
-                        {new Date(parsedBackup.preview.exportedAt).toLocaleString()}
-                      </div>
-                    </div>
+              {/* 1. Live Storage Usage Meter */}
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <HardDrive className="w-4 h-4 text-[var(--accent-primary)]" />
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                      Live Browser Storage Meter
+                    </h3>
                   </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      setParsedBackup(null);
-                      setConfirmOverwrite(false);
-                    }}
-                    className="text-xs text-slate-400 hover:text-slate-200"
+                    onClick={refreshSummary}
+                    disabled={loadingSummary}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] text-[var(--text-secondary)] transition-colors disabled:opacity-50 cursor-pointer"
                   >
-                    Clear
+                    <RefreshCw className={`w-3 h-3 ${loadingSummary ? 'animate-spin' : ''}`} />
+                    Refresh
                   </button>
                 </div>
 
-                <div className="rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-2 text-xs text-cyan-200">
-                  Found{' '}
-                  <strong className="text-white">{parsedBackup.preview.booksCount} Books</strong>,{' '}
-                  <strong className="text-white">
-                    {parsedBackup.preview.highlightsCount} Highlights
-                  </strong>
-                  ,{' '}
-                  <strong className="text-white">
-                    {parsedBackup.preview.bookmarksCount} Bookmarks
-                  </strong>
-                  ,{' '}
-                  <strong className="text-white">
-                    {parsedBackup.preview.signaturesCount} Signatures
-                  </strong>
-                  ,{' '}
-                  <strong className="text-white">
-                    {parsedBackup.preview.decksCount} Study Decks
-                  </strong>
-                  , and{' '}
-                  <strong className="text-white">
-                    {parsedBackup.preview.pipelinesCount} Pipelines
-                  </strong>
-                  .
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs tabular-nums">
+                    <span className="text-[var(--text-secondary)] font-medium">
+                      {summary ? `${formatBytes(summary.usageBytes)} used` : 'Measuring...'}
+                    </span>
+                    <span className="text-[var(--text-muted)] font-mono">
+                      {summary && summary.quotaBytes > 0
+                        ? `${formatBytes(summary.quotaBytes)} quota (${usagePct.toFixed(1)}%)`
+                        : 'Quota API unavailable'}
+                    </span>
+                  </div>
+                  <div className="h-2.5 w-full rounded-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${usagePct}%`, backgroundImage: 'var(--accent-gradient)' }}
+                    />
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => handleApplyRestore('merge')}
-                    disabled={applyingMode !== null}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/45 text-xs font-semibold text-emerald-200 transition-colors disabled:opacity-50"
-                  >
-                    <GitMerge className="w-3.5 h-3.5" />
-                    {applyingMode === 'merge'
-                      ? 'Merging...'
-                      : 'Merge with Current Workspace'}
-                  </button>
-
-                  {!confirmOverwrite ? (
-                    <button
-                      type="button"
-                      onClick={() => handleApplyRestore('overwrite')}
-                      disabled={applyingMode !== null}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/40 text-xs font-semibold text-rose-200 transition-colors disabled:opacity-50"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      Overwrite &amp; Restore
-                    </button>
-                  ) : (
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleApplyRestore('overwrite')}
-                        disabled={applyingMode !== null}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors disabled:opacity-50"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        {applyingMode === 'overwrite'
-                          ? 'Overwriting...'
-                          : 'Confirm Overwrite All Local Data'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmOverwrite(false)}
-                        className="px-2.5 py-2 rounded-xl bg-slate-800 text-xs text-slate-300 hover:text-white"
-                      >
-                        Cancel
-                      </button>
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 tabular-nums">
+                  <div className="rounded-xl bg-[var(--bg-canvas)]/85 border border-[var(--border-hairline)] p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      <BookOpen className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
+                      <span className="truncate">Saved Books</span>
                     </div>
-                  )}
+                    <div className="mt-1.5 text-lg font-semibold text-[var(--text-primary)] font-mono">
+                      {summary?.booksCount ?? '—'}
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)] font-mono">
+                      {summary ? formatBytes(summary.booksBytes) : ''}
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--bg-canvas)]/85 border border-[var(--border-hairline)] p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      <Highlighter className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" />
+                      <span className="truncate">Highlights</span>
+                    </div>
+                    <div className="mt-1.5 text-lg font-semibold text-[var(--text-primary)] font-mono">
+                      {summary ? summary.highlightsCount + summary.bookmarksCount : '—'}
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)]">
+                      {summary ? `${summary.bookmarksCount} bookmarks` : ''}
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--bg-canvas)]/85 border border-[var(--border-hairline)] p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      <PenTool className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
+                      <span className="truncate">Signatures</span>
+                    </div>
+                    <div className="mt-1.5 text-lg font-semibold text-[var(--text-primary)] font-mono">
+                      {summary?.signaturesCount ?? '—'}
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Reusable stamps</div>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--bg-canvas)]/85 border border-[var(--border-hairline)] p-3">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      <GraduationCap className="w-3.5 h-3.5 text-[var(--accent-status)] shrink-0" />
+                      <span className="truncate">Study Decks</span>
+                    </div>
+                    <div className="mt-1.5 text-lg font-semibold text-[var(--text-primary)] font-mono">
+                      {summary?.decksCount ?? '—'}
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Flashcard sets</div>
+                  </div>
+
+                  <div className="rounded-xl bg-[var(--bg-canvas)]/85 border border-[var(--border-hairline)] p-3 col-span-2 sm:col-span-1">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      <Workflow className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" />
+                      <span className="truncate">Pipelines</span>
+                    </div>
+                    <div className="mt-1.5 text-lg font-semibold text-[var(--text-primary)] font-mono">
+                      {summary?.pipelinesCount ?? '—'}
+                    </div>
+                    <div className="text-[10px] text-[var(--text-muted)]">Batch recipes</div>
+                  </div>
                 </div>
-              </div>
-            )}
-          </section>
+              </section>
 
-          {/* 4. Selective Cache Cleanup */}
-          <section className="rounded-2xl bg-[#111827]/90 border border-slate-800 p-4 space-y-3">
-            <div>
-              <h3 className="text-sm font-semibold text-slate-100">
-                Selective Cache Cleanup
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Free browser storage per category without affecting the rest of your workspace.
-              </p>
-            </div>
+              {/* 2. One-Click Full Backup Export */}
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    One-Click Full Workspace Backup
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                    Packages all IndexedDB books (EPUB/PDF/MD/TXT), highlights, bookmarks, flashcard
+                    decks, saved e-signatures, reader themes, and workflow pipelines into a dated{' '}
+                    <code className="text-[var(--accent-primary)] font-mono">.omnidoc-backup.json</code> archive.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleExportBackup}
+                  disabled={exporting}
+                  className="nx-btn-primary nx-pressable shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all disabled:opacity-50 cursor-pointer"
+                >
+                  <Download className="w-4 h-4 shrink-0" />
+                  {exporting ? 'Serializing Backup...' : 'Export Full Backup'}
+                </button>
+              </section>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {(
-                [
-                  {
-                    id: 'books' as ClearableCategory,
-                    label: 'Clear Cached Books Only',
-                    sub: `${summary?.booksCount ?? 0} books & ${
-                      (summary?.highlightsCount ?? 0) + (summary?.bookmarksCount ?? 0)
-                    } annotations`,
-                  },
-                  {
-                    id: 'decks' as ClearableCategory,
-                    label: 'Clear Flashcard Decks',
-                    sub: `${summary?.decksCount ?? 0} study decks in IndexedDB`,
-                  },
-                  {
-                    id: 'signatures' as ClearableCategory,
-                    label: 'Clear Saved Signatures',
-                    sub: `${summary?.signaturesCount ?? 0} reusable e-signatures`,
-                  },
-                  {
-                    id: 'pipelines' as ClearableCategory,
-                    label: 'Reset Workflow Pipelines',
-                    sub: `${summary?.pipelinesCount ?? 0} saved recipes → restore presets`,
-                  },
-                ] as const
-              ).map((item) => {
-                const confirming = confirmClear === item.id;
-                const busy = clearingCategory === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between gap-2.5 rounded-xl bg-[#090D16]/80 border border-slate-800 p-3"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-slate-200 truncate">
-                        {item.label}
+              {/* 3. Smart Restore & Merge */}
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 space-y-3.5">
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Smart Restore &amp; Merge
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                    Upload a backup snapshot to inspect its contents before merging or overwriting.
+                  </p>
+                </div>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".json,.omnidoc-backup.json,.zip"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleBackupFileSelected(f);
+                    e.target.value = '';
+                  }}
+                />
+
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setIsDragging(true);
+                  }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setIsDragging(false);
+                    const f = e.dataTransfer.files?.[0];
+                    if (f) handleBackupFileSelected(f);
+                  }}
+                  onClick={() => fileInputRef.current?.click()}
+                  className={`rounded-xl border border-dashed p-5 text-center cursor-pointer transition-colors ${
+                    isDragging
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                      : 'border-[var(--border-strong)] bg-[var(--bg-canvas)]/70 hover:border-[var(--accent-primary)]'
+                  }`}
+                >
+                  <Upload className="w-5 h-5 text-[var(--accent-primary)] mx-auto mb-2" />
+                  <div className="text-xs font-medium text-[var(--text-primary)]">
+                    {parsingBackup
+                      ? 'Inspecting backup archive...'
+                      : 'Drop .omnidoc-backup.json (or .zip) here, or click to browse'}
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] mt-1">
+                    100% local restore — nothing leaves your browser
+                  </div>
+                </div>
+
+                {parsedBackup && (
+                  <div className="rounded-xl bg-[var(--bg-canvas)] border border-[var(--accent-border)] p-4 space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <FileCheck2 className="w-4 h-4 text-[var(--accent-status)] shrink-0" />
+                        <div className="min-w-0">
+                          <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
+                            {parsedBackup.fileName}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-muted)]">
+                            Exported{' '}
+                            {new Date(parsedBackup.preview.exportedAt).toLocaleString()}
+                          </div>
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-500 truncate">{item.sub}</div>
-                    </div>
-
-                    {confirming ? (
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={() => handleClearCategory(item.id)}
-                          disabled={busy}
-                          className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-[11px] font-semibold text-white transition-colors"
-                        >
-                          {busy ? 'Clearing...' : 'Confirm'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmClear(null)}
-                          className="px-2 py-1.5 rounded-lg bg-slate-800 text-[11px] text-slate-300 hover:text-white"
-                        >
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
                       <button
                         type="button"
-                        onClick={() => handleClearCategory(item.id)}
-                        className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-rose-500/15 border border-slate-700 hover:border-rose-500/40 text-[11px] text-slate-300 hover:text-rose-200 transition-colors"
+                        onClick={() => {
+                          setParsedBackup(null);
+                          setConfirmOverwrite(false);
+                        }}
+                        className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                       >
-                        <Trash2 className="w-3 h-3" />
                         Clear
                       </button>
-                    )}
+                    </div>
+
+                    <div className="rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-hairline)] px-3 py-2 text-xs text-[var(--text-secondary)]">
+                      Found{' '}
+                      <strong className="text-[var(--text-primary)]">{parsedBackup.preview.booksCount} Books</strong>,{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {parsedBackup.preview.highlightsCount} Highlights
+                      </strong>
+                      ,{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {parsedBackup.preview.bookmarksCount} Bookmarks
+                      </strong>
+                      ,{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {parsedBackup.preview.signaturesCount} Signatures
+                      </strong>
+                      ,{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {parsedBackup.preview.decksCount} Study Decks
+                      </strong>
+                      , and{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {parsedBackup.preview.pipelinesCount} Pipelines
+                      </strong>
+                      .
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => handleApplyRestore('merge')}
+                        disabled={applyingMode !== null}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--accent-status-soft)] hover:brightness-110 border border-[var(--accent-status-border)] text-xs font-semibold text-[var(--accent-status)] transition-all disabled:opacity-50 cursor-pointer"
+                      >
+                        <GitMerge className="w-3.5 h-3.5" />
+                        {applyingMode === 'merge'
+                          ? 'Merging...'
+                          : 'Merge with Current Workspace'}
+                      </button>
+
+                      {!confirmOverwrite ? (
+                        <button
+                          type="button"
+                          onClick={() => handleApplyRestore('overwrite')}
+                          disabled={applyingMode !== null}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/40 text-xs font-semibold text-rose-500 dark:text-rose-200 transition-colors disabled:opacity-50 cursor-pointer"
+                        >
+                          <RotateCcw className="w-3.5 h-3.5" />
+                          Overwrite &amp; Restore
+                        </button>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleApplyRestore('overwrite')}
+                            disabled={applyingMode !== null}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors disabled:opacity-50 cursor-pointer"
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            {applyingMode === 'overwrite'
+                              ? 'Overwriting...'
+                              : 'Confirm Overwrite All Local Data'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmOverwrite(false)}
+                            className="px-2.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                );
-              })}
-            </div>
-          </section>
+                )}
+              </section>
+
+              {/* 4. Selective Cache Cleanup */}
+              <section className="rounded-[20px] bg-[var(--bg-elevated)] border border-[var(--border-hairline)] p-4 space-y-3">
+                <div>
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
+                    Selective Cache Cleanup
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                    Free browser storage per category without affecting the rest of your workspace.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {(
+                    [
+                      {
+                        id: 'books' as ClearableCategory,
+                        label: 'Clear Cached Books Only',
+                        sub: `${summary?.booksCount ?? 0} books & ${
+                          (summary?.highlightsCount ?? 0) + (summary?.bookmarksCount ?? 0)
+                        } annotations`,
+                      },
+                      {
+                        id: 'decks' as ClearableCategory,
+                        label: 'Clear Flashcard Decks',
+                        sub: `${summary?.decksCount ?? 0} study decks in IndexedDB`,
+                      },
+                      {
+                        id: 'signatures' as ClearableCategory,
+                        label: 'Clear Saved Signatures',
+                        sub: `${summary?.signaturesCount ?? 0} reusable e-signatures`,
+                      },
+                      {
+                        id: 'pipelines' as ClearableCategory,
+                        label: 'Reset Workflow Pipelines',
+                        sub: `${summary?.pipelinesCount ?? 0} saved recipes → restore presets`,
+                      },
+                    ] as const
+                  ).map((item) => {
+                    const confirming = confirmClear === item.id;
+                    const busy = clearingCategory === item.id;
+                    return (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-2.5 rounded-xl bg-[var(--bg-canvas)]/80 border border-[var(--border-hairline)] p-3"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-medium text-[var(--text-primary)] truncate">
+                            {item.label}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-muted)] truncate">{item.sub}</div>
+                        </div>
+
+                        {confirming ? (
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleClearCategory(item.id)}
+                              disabled={busy}
+                              className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-[11px] font-semibold text-white transition-colors cursor-pointer"
+                            >
+                              {busy ? 'Clearing...' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmClear(null)}
+                              className="px-2 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleClearCategory(item.id)}
+                            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-rose-500/15 border border-[var(--border-hairline)] hover:border-rose-500/40 text-[11px] text-[var(--text-secondary)] hover:text-rose-500 dark:hover:text-rose-200 transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                            Clear
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             </>
           )}
         </div>
@@ -1178,3 +1179,4 @@ export const VaultBackupModal: React.FC<VaultBackupModalProps> = ({
     </div>
   );
 };
+

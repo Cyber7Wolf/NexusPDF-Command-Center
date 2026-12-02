@@ -506,27 +506,27 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
   );
 
   return (
-    <div className="flex flex-col h-full bg-[#090D16] overflow-hidden">
+    <div className="flex flex-col h-full bg-[var(--bg-canvas)] overflow-hidden">
       {/* Top Bar */}
-      <header className="shrink-0 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 bg-[#080d18]/90 backdrop-blur-md border-b border-slate-800/80">
+      <header className="shrink-0 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 nx-glass border-b border-[var(--border-hairline)]">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-medium text-slate-200 whitespace-nowrap"
+            className="lg:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap"
           >
             Menu
           </button>
-          <h1 className="font-display text-base sm:text-lg font-semibold text-slate-50 truncate">
+          <h1 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] truncate">
             AI Document Intelligence &amp; Study Lab
           </h1>
-          <div className="hidden md:flex items-center gap-2 text-xs text-slate-400 tabular-nums whitespace-nowrap">
+          <div className="hidden md:flex items-center gap-2 text-xs text-[var(--text-muted)] tabular-nums whitespace-nowrap">
             <span aria-hidden="true">·</span>
             <span>Gemini Flash</span>
             {batchDocs.length > 0 && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-cyan-300">
+                <span className="text-[var(--accent-primary)] font-medium">
                   {batchDocs.length} / 5 file{batchDocs.length === 1 ? '' : 's'}
                 </span>
               </>
@@ -534,7 +534,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
             {primaryDoc && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="text-slate-200 truncate max-w-[180px]">
+                <span className="text-[var(--text-primary)] truncate max-w-[180px]">
                   {primaryDoc.fileName}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -549,16 +549,16 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
             <button
               type="button"
               onClick={() => primaryInputRef.current?.click()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap nx-pressable"
             >
-              <Plus className="w-3.5 h-3.5 text-cyan-400" />
+              <Plus className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Add File ({batchDocs.length}/5)
             </button>
           )}
           <button
             type="button"
             onClick={() => primaryInputRef.current?.click()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 shadow-[0_0_20px_-6px_rgba(16,185,129,0.55)]"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold whitespace-nowrap shrink-0"
           >
             <Upload className="w-3.5 h-3.5" />
             {batchDocs.length > 0 ? 'Add / Upload Files' : 'Upload Files (1–5)'}
@@ -592,10 +592,10 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                 return (
                   <div
                     key={doc.id}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs shrink-0 transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs shrink-0 nx-ease ${
                       isActive
-                        ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-200'
-                        : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:border-slate-700'
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--text-primary)]'
+                        : 'bg-[var(--bg-elevated)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                     }`}
                   >
                     <button
@@ -606,13 +606,13 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                     >
                       {doc.fileName}
                     </button>
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[10px] text-[var(--text-muted)] tabular-nums">
                       {doc.pageCount}p
                     </span>
                     <button
                       type="button"
                       onClick={() => handleRemoveBatchDoc(doc.id)}
-                      className="text-slate-500 hover:text-rose-400"
+                      className="text-[var(--text-muted)] hover:text-rose-500"
                       aria-label={`Remove ${doc.fileName}`}
                     >
                       <X className="w-3 h-3" />
@@ -646,19 +646,19 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                   primaryInputRef.current?.click();
                 }
               }}
-              className={`flex-1 cursor-pointer rounded-2xl border-2 border-dashed flex flex-col items-center justify-center p-8 text-center transition-all ${
+              className={`flex-1 cursor-pointer rounded-[20px] border-2 border-dashed flex flex-col items-center justify-center p-8 text-center nx-ease ${
                 isDragging
-                  ? 'border-emerald-400 bg-emerald-950/20 shadow-[0_0_32px_-12px_rgba(16,185,129,0.45)]'
-                  : 'border-slate-700/80 bg-slate-900/45 hover:border-emerald-500/50 hover:bg-slate-900/70'
+                  ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                  : 'border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] hover:bg-[var(--bg-elevated)]'
               }`}
             >
-              <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-300 mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-primary)] mb-4">
                 <Upload className="w-6 h-6" />
               </div>
-              <h2 className="font-display text-base font-semibold text-slate-100">
+              <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                 Drop up to 5 PDFs, scanned receipts, or chapters
               </h2>
-              <p className="text-xs text-slate-400 mt-1.5 max-w-sm leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] mt-1.5 max-w-sm leading-relaxed">
                 Supports multi-page PDFs, PNG/JPG receipts, Markdown, CSV, and TXT files. Click any citation badge on the right to jump straight to that file and highlight the exact quote.
               </p>
               <button
@@ -667,19 +667,19 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                   e.stopPropagation();
                   handleLoadSampleReport();
                 }}
-                className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 transition-colors"
+                className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
               >
-                <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                 Load Sample Multi-Page Report
               </button>
             </div>
           ) : actionMode === 'compare' && (activeDocA || compareDocB) ? (
             <div className="flex flex-col h-full gap-2.5 overflow-hidden">
               <div className="flex items-center justify-between gap-2 px-1 shrink-0">
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-[var(--text-muted)]">
                   Contract &amp; Version Viewer
                 </span>
-                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-slate-900 border border-slate-800">
+                <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
                   {[
                     { id: 'dual' as const, label: 'Side-by-Side' },
                     { id: 'a' as const, label: 'Doc A' },
@@ -689,10 +689,10 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       key={tab.id}
                       type="button"
                       onClick={() => setCompareViewerTab(tab.id)}
-                      className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium nx-ease ${
                         compareViewerTab === tab.id
-                          ? 'bg-slate-800 text-cyan-300'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {tab.label}
@@ -740,74 +740,74 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
 
         {/* RIGHT PANE: AI Intelligence Co-Pilot + Study & Quiz Lab */}
         <section
-          className="lg:col-span-6 flex flex-col h-full min-h-0 rounded-2xl bg-[#0b1220] border border-slate-800 overflow-hidden"
+          className="lg:col-span-6 flex flex-col h-full min-h-0 rounded-[20px] nx-card overflow-hidden"
           aria-label="AI document intelligence assistant"
         >
           {/* Multi-Tab AI Action Bar */}
-          <div className="shrink-0 p-3 border-b border-slate-800/90 bg-slate-900/60">
+          <div className="shrink-0 p-3 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
               <button
                 type="button"
                 onClick={() => runSummary(false)}
-                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border transition-all whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border nx-ease whitespace-nowrap ${
                   actionMode === 'summary'
-                    ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-200'
-                    : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <FileSearch className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <FileSearch className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 <span>Summary</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActionMode('qa')}
-                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border transition-all whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border nx-ease whitespace-nowrap ${
                   actionMode === 'qa'
-                    ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200'
-                    : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                    ? 'bg-[var(--accent-soft-alt)] border-[var(--accent-secondary)]/45 text-[var(--accent-secondary)]'
+                    : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <MessageSquareQuote className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <MessageSquareQuote className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" />
                 <span>Q&amp;A Cite</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => runExtractTables(false)}
-                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border transition-all whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border nx-ease whitespace-nowrap ${
                   actionMode === 'tables'
-                    ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200'
-                    : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                    ? 'bg-[var(--accent-soft-alt)] border-[var(--accent-secondary)]/45 text-[var(--accent-secondary)]'
+                    : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-[var(--accent-secondary)] shrink-0" />
                 <span>Tables X-Ray</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActionMode('compare')}
-                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border transition-all whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border nx-ease whitespace-nowrap ${
                   actionMode === 'compare'
-                    ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-200'
-                    : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <GitCompare className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <GitCompare className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 <span>Compare</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActionMode('study')}
-                className={`col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border transition-all whitespace-nowrap ${
+                className={`col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-medium border nx-ease whitespace-nowrap ${
                   actionMode === 'study'
-                    ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-200'
-                    : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <GraduationCap className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                <GraduationCap className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
                 <span>Study Lab</span>
               </button>
             </div>
@@ -815,8 +815,8 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
 
           {/* Offline Banner */}
           {!isOnline && actionMode !== 'study' && (
-            <div className="mx-4 mt-4 p-3.5 rounded-xl bg-amber-950/35 border border-amber-500/40 flex items-start gap-2.5 text-xs text-amber-200 shrink-0">
-              <WifiOff className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="mx-4 mt-4 p-3.5 rounded-xl bg-[var(--accent-status-soft)] border border-[var(--accent-status-border)] flex items-start gap-2.5 text-xs text-[var(--text-primary)] shrink-0">
+              <WifiOff className="w-4 h-4 text-[var(--accent-status)] shrink-0 mt-0.5" />
               <div>
                 Offline Mode: Local PDF &amp; Reader tools active; reconnect for Gemini AI.
               </div>
@@ -828,23 +828,23 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
             <div
               className={`mx-4 mt-4 p-3.5 rounded-xl border flex flex-col gap-2.5 text-xs shrink-0 ${
                 rateLimitSeconds !== null || errorMsg.toLowerCase().includes('limit reached')
-                  ? 'bg-amber-950/40 border-amber-500/45 text-amber-100'
-                  : 'bg-rose-950/40 border-rose-500/40 text-rose-200'
+                  ? 'bg-[var(--accent-status-soft)] border-[var(--accent-status-border)] text-[var(--text-primary)]'
+                  : 'bg-rose-500/12 border-rose-500/35 text-rose-500'
               }`}
             >
               <div className="flex items-start gap-2.5">
                 <AlertCircle
                   className={`w-4 h-4 shrink-0 mt-0.5 ${
                     rateLimitSeconds !== null || errorMsg.toLowerCase().includes('limit reached')
-                      ? 'text-amber-400'
-                      : 'text-rose-400'
+                      ? 'text-[var(--accent-status)]'
+                      : 'text-rose-500'
                   }`}
                 />
                 <div className="flex-1 leading-relaxed">{errorMsg}</div>
               </div>
               {(rateLimitSeconds !== null || errorMsg.toLowerCase().includes('limit reached')) && (
                 <div className="flex flex-wrap items-center justify-between gap-2 pl-6">
-                  <span className="font-mono text-[11px] text-amber-300">
+                  <span className="font-mono text-[11px] text-[var(--accent-status)] tabular-nums">
                     {rateLimitSeconds !== null
                       ? `Retry available in ${rateLimitSeconds}s`
                       : 'Public quota reached'}
@@ -858,7 +858,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                         })
                       )
                     }
-                    className="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-[11px] font-semibold text-cyan-200 transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--accent-soft)] hover:opacity-90 border border-[var(--accent-border)] text-[11px] font-semibold text-[var(--accent-primary)] transition-colors cursor-pointer"
                   >
                     Use Custom Gemini API Key (BYOK)
                   </button>
@@ -882,15 +882,15 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                 ) : loadingAction === 'summary' ? (
                   <AiLoadingState label="Analyzing document pages and extracting [File - Page X] citations..." />
                 ) : !summaryResult ? (
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center space-y-3">
-                    <p className="text-sm font-medium text-slate-200">
+                  <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-6 text-center space-y-3">
+                    <p className="text-sm font-medium text-[var(--text-primary)]">
                       Ready to summarize {batchDocs.length === 1 ? `"${batchDocs[0].fileName}"` : `${batchDocs.length} uploaded documents`}
                     </p>
                     <button
                       type="button"
                       disabled={!isOnline}
                       onClick={() => runSummary(true)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable disabled:opacity-40 text-xs font-semibold"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       Generate Executive Summary
@@ -900,10 +900,10 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                   <div className="space-y-6">
                     <div className="flex items-start justify-between gap-4">
                       <div className="space-y-1.5">
-                        <div className="text-xs text-cyan-400 font-medium">
+                        <div className="text-xs text-[var(--accent-primary)] font-medium">
                           {summaryResult.documentType}
                         </div>
-                        <h2 className="font-display text-lg font-semibold text-slate-50 mt-0.5">
+                        <h2 className="font-display text-lg font-semibold text-[var(--text-primary)] mt-0.5">
                           {summaryResult.title}
                         </h2>
                         <AiTransparencyBadge />
@@ -912,7 +912,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                         type="button"
                         disabled={!isOnline}
                         onClick={() => runSummary(true)}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 hover:border-slate-700 text-xs text-slate-300 shrink-0"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] text-xs text-[var(--text-secondary)] shrink-0"
                         title="Regenerate summary"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -920,26 +920,26 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       </button>
                     </div>
 
-                    <p className="text-sm text-slate-300 leading-relaxed">
+                    <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
                       {summaryResult.overview}
                     </p>
 
                     {summaryResult.keyMetrics.length > 0 && (
                       <div className="space-y-2.5">
-                        <h3 className="text-xs font-semibold text-slate-400">
+                        <h3 className="text-xs font-semibold text-[var(--text-muted)]">
                           Key Metrics
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {summaryResult.keyMetrics.map((metric, idx) => (
                             <div
                               key={idx}
-                              className="rounded-xl bg-slate-900/75 border border-slate-800 p-3.5 flex items-start justify-between gap-3"
+                              className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3.5 flex items-start justify-between gap-3"
                             >
                               <div className="min-w-0">
-                                <div className="text-xs text-slate-400 truncate">
+                                <div className="text-xs text-[var(--text-muted)] truncate">
                                   {metric.label}
                                 </div>
-                                <div className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-100">
+                                <div className="mt-1 font-mono tabular-nums text-base font-semibold text-[var(--text-primary)]">
                                   {metric.value}
                                 </div>
                               </div>
@@ -957,14 +957,14 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
 
                     {summaryResult.keyFindings.length > 0 && (
                       <div className="space-y-3">
-                        <h3 className="text-xs font-semibold text-slate-400">
+                        <h3 className="text-xs font-semibold text-[var(--text-muted)]">
                           Key Findings
                         </h3>
-                        <div className="divide-y divide-slate-800/80 rounded-xl border border-slate-800 bg-slate-900/45">
+                        <div className="divide-y divide-[var(--border-hairline)] rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
                           {summaryResult.keyFindings.map((finding, idx) => (
                             <div key={idx} className="p-4 space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <h4 className="text-sm font-semibold text-slate-100">
+                                <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                                   {finding.heading}
                                 </h4>
                                 <div className="flex flex-wrap items-center gap-1.5">
@@ -979,7 +979,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                   ))}
                                 </div>
                               </div>
-                              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                                 {finding.detail}
                               </p>
                             </div>
@@ -990,20 +990,20 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
 
                     {summaryResult.actionItems.length > 0 && (
                       <div className="space-y-2.5">
-                        <h3 className="text-xs font-semibold text-slate-400">
+                        <h3 className="text-xs font-semibold text-[var(--text-muted)]">
                           Action Items &amp; Next Steps
                         </h3>
                         <div className="space-y-2">
                           {summaryResult.actionItems.map((act, idx) => (
                             <div
                               key={idx}
-                              className="rounded-xl border border-slate-800 bg-slate-900/50 p-3.5 flex items-start justify-between gap-3"
+                              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 flex items-start justify-between gap-3"
                             >
                               <div className="space-y-1">
-                                <div className="text-xs font-medium text-emerald-300">
+                                <div className="text-xs font-medium text-[var(--accent-secondary)]">
                                   {act.priority} Priority
                                 </div>
-                                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
                                   {act.item}
                                 </p>
                               </div>
@@ -1041,15 +1041,15 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                 ) : loadingAction === 'tables' ? (
                   <AiLoadingState label="Running X-Ray on tables, schedules, and receipt line items..." />
                 ) : !tablesResult ? (
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-6 text-center space-y-3">
-                    <p className="text-sm font-medium text-slate-200">
+                  <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-6 text-center space-y-3">
+                    <p className="text-sm font-medium text-[var(--text-primary)]">
                       Ready to extract tables &amp; line-items from {batchDocs.length} file{batchDocs.length === 1 ? '' : 's'}
                     </p>
                     <button
                       type="button"
                       disabled={!isOnline}
                       onClick={() => runExtractTables(true)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
                     >
                       <FileSpreadsheet className="w-3.5 h-3.5" />
                       Run Table &amp; Invoice X-Ray
@@ -1059,10 +1059,10 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                   <div className="space-y-5">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="space-y-1.5">
-                        <h2 className="font-display text-base font-semibold text-slate-100">
+                        <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">
                           Extracted Tables ({tablesResult.tables.length})
                         </h2>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                           {tablesResult.summaryNote}
                         </p>
                         <AiTransparencyBadge compact />
@@ -1072,7 +1072,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                           type="button"
                           disabled={!isOnline}
                           onClick={() => runExtractTables(true)}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-xs text-slate-300 hover:border-slate-700"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
                         >
                           <RefreshCw className="w-3 h-3" />
                           Re-scan
@@ -1087,7 +1087,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                   `${baseFileStem}-tables.xlsx`
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
                             >
                               <FileSpreadsheet className="w-3.5 h-3.5" />
                               .XLSX
@@ -1101,7 +1101,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                   'text/csv;charset=utf-8'
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] hover:bg-[var(--accent-soft-alt)] text-[var(--accent-primary)] text-xs font-semibold nx-ease"
                             >
                               <Download className="w-3.5 h-3.5" />
                               .CSV
@@ -1115,9 +1115,9 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                   'application/json'
                                 )
                               }
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease"
                             >
-                              <FileJson className="w-3.5 h-3.5 text-cyan-400" />
+                              <FileJson className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                               .JSON
                             </button>
                           </>
@@ -1126,18 +1126,18 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                     </div>
 
                     {tablesResult.tables.length === 0 ? (
-                      <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 text-center text-xs text-slate-400">
+                      <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-6 text-center text-xs text-[var(--text-secondary)]">
                         No structured tables or invoice grids were detected.
                       </div>
                     ) : (
                       tablesResult.tables.map((table, idx) => (
                         <div
                           key={idx}
-                          className="rounded-xl border border-slate-800 bg-slate-900/55 overflow-hidden"
+                          className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)]/50 overflow-hidden"
                         >
-                          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-slate-800 bg-slate-900/90">
+                          <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <span className="text-sm font-semibold text-slate-100 truncate">
+                              <span className="text-sm font-semibold text-[var(--text-primary)] truncate">
                                 {table.tableName}
                               </span>
                               <PageJumpBadge
@@ -1156,7 +1156,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                     `${table.tableName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.xlsx`
                                   )
                                 }
-                                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-[11px] font-medium text-slate-200 transition-colors"
+                                className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] hover:text-[var(--accent-primary)] text-[11px] font-medium text-[var(--text-primary)] nx-ease"
                               >
                                 XLSX
                               </button>
@@ -1169,7 +1169,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                     'text/csv;charset=utf-8'
                                   )
                                 }
-                                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 text-[11px] font-medium text-slate-200 transition-colors"
+                                className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--accent-border)] hover:text-[var(--accent-primary)] text-[11px] font-medium text-[var(--text-primary)] nx-ease"
                               >
                                 CSV
                               </button>
@@ -1182,7 +1182,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                     'application/json'
                                   )
                                 }
-                                className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-200 transition-colors"
+                                className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] nx-ease"
                               >
                                 JSON
                               </button>
@@ -1192,27 +1192,27 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                           <div className="overflow-x-auto">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="border-b border-slate-800 bg-slate-950/60">
+                                <tr className="border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
                                   {table.headers.map((h, hIdx) => (
                                     <th
                                       key={hIdx}
-                                      className="px-3.5 py-2.5 font-semibold text-slate-300 whitespace-nowrap"
+                                      className="px-3.5 py-2.5 font-semibold text-[var(--text-secondary)] whitespace-nowrap"
                                     >
                                       {h}
                                     </th>
                                   ))}
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-slate-800/70">
+                              <tbody className="divide-y divide-[var(--border-hairline)]">
                                 {table.rows.map((row, rIdx) => (
                                   <tr
                                     key={rIdx}
-                                    className="hover:bg-slate-800/40 transition-colors"
+                                    className="hover:bg-[var(--bg-subtle)]/70 nx-ease"
                                   >
                                     {row.map((cell, cIdx) => (
                                       <td
                                         key={cIdx}
-                                        className="px-3.5 py-2.5 text-slate-200 font-mono tabular-nums whitespace-nowrap"
+                                        className="px-3.5 py-2.5 text-[var(--text-primary)] font-mono tabular-nums whitespace-nowrap"
                                       >
                                         {cell}
                                       </td>
@@ -1235,15 +1235,15 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
               <div className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {/* Document A Slot */}
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2">
+                  <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-cyan-300">
+                      <span className="text-xs font-semibold text-[var(--accent-primary)]">
                         Document A (Baseline)
                       </span>
                       <button
                         type="button"
                         onClick={() => compareAInputRef.current?.click()}
-                        className="text-xs text-slate-300 hover:text-cyan-300 underline"
+                        className="text-xs text-[var(--text-secondary)] hover:text-[var(--accent-primary)] underline"
                       >
                         {activeDocA ? 'Replace' : 'Choose File'}
                       </button>
@@ -1260,9 +1260,9 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       />
                     </div>
                     {activeDocA ? (
-                      <div className="text-xs text-slate-200 truncate" title={activeDocA.fileName}>
+                      <div className="text-xs text-[var(--text-primary)] truncate" title={activeDocA.fileName}>
                         {activeDocA.fileName} ·{' '}
-                        <span className="text-slate-400 font-mono tabular-nums">
+                        <span className="text-[var(--text-muted)] font-mono tabular-nums">
                           {activeDocA.pageCount}p
                         </span>
                       </div>
@@ -1270,7 +1270,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       <button
                         type="button"
                         onClick={() => compareAInputRef.current?.click()}
-                        className="w-full py-3 rounded-lg border border-dashed border-slate-700 text-xs text-slate-400 hover:border-cyan-500/50 hover:text-slate-200"
+                        className="w-full py-3 rounded-xl border border-dashed border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
                       >
                         Upload Document A
                       </button>
@@ -1278,15 +1278,15 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                   </div>
 
                   {/* Document B Slot */}
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 space-y-2">
+                  <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-emerald-300">
+                      <span className="text-xs font-semibold text-[var(--accent-secondary)]">
                         Document B (Revision)
                       </span>
                       <button
                         type="button"
                         onClick={() => compareBInputRef.current?.click()}
-                        className="text-xs text-slate-300 hover:text-emerald-300 underline"
+                        className="text-xs text-[var(--text-secondary)] hover:text-[var(--accent-secondary)] underline"
                       >
                         {compareDocB ? 'Replace' : 'Choose File'}
                       </button>
@@ -1303,9 +1303,9 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       />
                     </div>
                     {compareDocB ? (
-                      <div className="text-xs text-slate-200 truncate" title={compareDocB.fileName}>
+                      <div className="text-xs text-[var(--text-primary)] truncate" title={compareDocB.fileName}>
                         {compareDocB.fileName} ·{' '}
-                        <span className="text-slate-400 font-mono tabular-nums">
+                        <span className="text-[var(--text-muted)] font-mono tabular-nums">
                           {compareDocB.pageCount}p
                         </span>
                       </div>
@@ -1313,7 +1313,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       <button
                         type="button"
                         onClick={() => compareBInputRef.current?.click()}
-                        className="w-full py-3 rounded-lg border border-dashed border-slate-700 text-xs text-slate-400 hover:border-emerald-500/50 hover:text-slate-200"
+                        className="w-full py-3 rounded-xl border border-dashed border-[var(--border-strong)] text-xs text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]"
                       >
                         Upload Document B to Compare
                       </button>
@@ -1325,7 +1325,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                   type="button"
                   disabled={!activeDocA || !compareDocB || loadingAction === 'compare' || !isOnline}
                   onClick={runCompare}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold"
                 >
                   {loadingAction === 'compare' ? (
                     <>
@@ -1342,23 +1342,23 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
 
                 {compareResult && (
                   <div className="space-y-4">
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-2.5">
+                    <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-display text-sm font-semibold text-slate-100">
+                        <h3 className="font-display text-sm font-semibold text-[var(--text-primary)]">
                           Comparison Verdict
                         </h3>
                         <AiTransparencyBadge compact />
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed">
                         {compareResult.summary}
                       </p>
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                         {compareResult.similarityOverview}
                       </p>
                     </div>
 
                     <div className="space-y-3">
-                      <h3 className="text-xs font-semibold text-slate-400">
+                      <h3 className="text-xs font-semibold text-[var(--text-secondary)]">
                         Clause-by-Clause Redline ({compareResult.differences.length})
                       </h3>
 
@@ -1368,39 +1368,39 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                         const isRemoved = /removed|deleted/i.test(diff.category);
 
                         const cardTint = isAddedRisk
-                          ? 'border-rose-500/40 bg-rose-950/15'
+                          ? 'border-rose-500/40 bg-rose-500/10'
                           : isChangedNum
-                            ? 'border-amber-500/40 bg-amber-950/15'
+                            ? 'border-[var(--accent-status-border)] bg-[var(--accent-status-soft)]'
                             : isRemoved
-                              ? 'border-cyan-500/40 bg-cyan-950/15'
-                              : 'border-slate-800 bg-slate-900/50';
+                              ? 'border-[var(--accent-border)] bg-[var(--accent-soft)]'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)]';
 
                         const categoryColor = isAddedRisk
-                          ? 'text-rose-300'
+                          ? 'text-rose-500'
                           : isChangedNum
-                            ? 'text-amber-300'
+                            ? 'text-[var(--accent-status)]'
                             : isRemoved
-                              ? 'text-cyan-300'
-                              : 'text-emerald-300';
+                              ? 'text-[var(--accent-primary)]'
+                              : 'text-[var(--accent-secondary)]';
 
                         return (
-                          <div key={idx} className={`rounded-xl border p-4 space-y-3 ${cardTint}`}>
+                          <div key={idx} className={`rounded-[20px] border p-4 space-y-3 ${cardTint}`}>
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <h4 className="text-sm font-semibold text-slate-100">
+                              <h4 className="text-sm font-semibold text-[var(--text-primary)]">
                                 {diff.topic}
                               </h4>
                               <div className="flex items-center gap-2 text-xs">
                                 <span className={`font-semibold ${categoryColor}`}>
                                   {diff.category}
                                 </span>
-                                <span aria-hidden="true">·</span>
+                                <span aria-hidden="true" className="text-[var(--text-muted)]">·</span>
                                 <span
                                   className={
                                     /high|major/i.test(diff.severity)
-                                      ? 'text-rose-400 font-semibold'
+                                      ? 'text-rose-500 font-semibold'
                                       : /medium|moderate/i.test(diff.severity)
-                                        ? 'text-amber-300 font-semibold'
-                                        : 'text-emerald-300 font-medium'
+                                        ? 'text-[var(--accent-status)] font-semibold'
+                                        : 'text-[var(--accent-primary)] font-medium'
                                   }
                                 >
                                   {diff.severity}
@@ -1409,9 +1409,9 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                              <div className="rounded-lg bg-slate-950/80 border border-slate-800 p-3 space-y-1.5">
+                              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3 space-y-1.5">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-medium text-cyan-300">Doc A</span>
+                                  <span className="font-medium text-[var(--accent-primary)]">Doc A</span>
                                   <PageJumpBadge
                                     page={diff.docAPage}
                                     label={`A p.${diff.docAPage}`}
@@ -1424,27 +1424,27 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                     }
                                   />
                                 </div>
-                                <p className="text-slate-300 leading-relaxed">
+                                <p className="text-[var(--text-secondary)] leading-relaxed">
                                   {diff.docAExcerpt}
                                 </p>
                               </div>
 
-                              <div className="rounded-lg bg-slate-950/80 border border-slate-800 p-3 space-y-1.5">
+                              <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-3 space-y-1.5">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-medium text-emerald-300">Doc B</span>
+                                  <span className="font-medium text-[var(--accent-secondary)]">Doc B</span>
                                   <PageJumpBadge
                                     page={diff.docBPage}
                                     label={`B p.${diff.docBPage}`}
                                     onJump={(pg) => jumpToPageB(pg, diff.docBExcerpt)}
                                   />
                                 </div>
-                                <p className="text-slate-300 leading-relaxed">
+                                <p className="text-[var(--text-secondary)] leading-relaxed">
                                   {diff.docBExcerpt}
                                 </p>
                               </div>
                             </div>
 
-                            <p className="text-xs text-slate-300 leading-relaxed">
+                            <p className="text-xs text-[var(--text-primary)] leading-relaxed">
                               {diff.analysis}
                             </p>
                           </div>
@@ -1469,10 +1469,10 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                 ) : (
                   <div className="flex flex-col flex-1 gap-4">
                     {qaMessages.length === 0 && (
-                      <div className="rounded-xl border border-slate-800 bg-slate-900/45 p-4 space-y-3">
-                        <p className="text-xs text-slate-300">
+                      <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 space-y-3">
+                        <p className="text-xs text-[var(--text-secondary)]">
                           Ask any question across{' '}
-                          <span className="font-semibold text-slate-100">
+                          <span className="font-semibold text-[var(--text-primary)]">
                             {batchDocs.length === 1
                               ? batchDocs[0].fileName
                               : `${batchDocs.length} uploaded files`}
@@ -1489,7 +1489,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                               key={prompt}
                               type="button"
                               onClick={() => handleAskQuestion(prompt)}
-                              className="px-3 py-1.5 rounded-lg border border-slate-700/80 bg-slate-950/70 hover:border-emerald-500/50 text-xs text-slate-300 hover:text-emerald-200 transition-colors text-left"
+                              className="px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-xs text-[var(--text-secondary)] hover:text-[var(--accent-primary)] nx-ease text-left"
                             >
                               {prompt}
                             </button>
@@ -1502,45 +1502,45 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                       {qaMessages.map((msg) => (
                         <div
                           key={msg.id}
-                          className={`rounded-xl p-4 ${
+                          className={`rounded-[20px] p-4 ${
                             msg.role === 'user'
-                              ? 'bg-slate-800/70 border border-slate-700/70 ml-6'
+                              ? 'bg-[var(--bg-subtle)] border border-[var(--border-strong)] ml-6'
                               : msg.error
-                                ? 'bg-rose-950/35 border border-rose-500/40 mr-2'
-                                : 'bg-slate-900/70 border border-slate-800 mr-2'
+                                ? 'bg-rose-500/10 border border-rose-500/40 mr-2'
+                                : 'bg-[var(--bg-surface)] border border-[var(--border-hairline)] mr-2'
                           }`}
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span className="text-[11px] font-medium text-slate-400">
+                            <span className="text-[11px] font-medium text-[var(--text-muted)]">
                               {msg.role === 'user' ? 'Your Question' : 'Grounded Answer'}
                             </span>
                             {msg.role === 'assistant' && !msg.error && (
                               <AiTransparencyBadge compact />
                             )}
                           </div>
-                          <p className="text-xs sm:text-sm text-slate-100 leading-relaxed whitespace-pre-wrap">
+                          <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap">
                             {msg.text}
                           </p>
 
                           {msg.notFound && (
-                            <p className="mt-2 text-xs text-amber-300">
+                            <p className="mt-2 text-xs text-[var(--accent-status)]">
                               Insufficient evidence found in the uploaded file(s) to verify a complete answer.
                             </p>
                           )}
 
                           {msg.citations && msg.citations.length > 0 && (
-                            <div className="mt-3 pt-3 border-t border-slate-800/80 space-y-2.5">
-                              <div className="text-[11px] font-semibold text-emerald-300">
+                            <div className="mt-3 pt-3 border-t border-[var(--border-hairline)] space-y-2.5">
+                              <div className="text-[11px] font-semibold text-[var(--accent-primary)]">
                                 Click-to-Verify Citations ({msg.citations.length})
                               </div>
                               {msg.citations.map((cit, cIdx) => (
                                 <div
                                   key={cIdx}
-                                  className="rounded-lg bg-slate-950/90 border border-slate-800 p-3 space-y-1.5"
+                                  className="rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] p-3 space-y-1.5"
                                 >
                                   <div className="flex items-start justify-between gap-2">
-                                    <div className="flex items-start gap-2 text-xs text-slate-200 italic leading-relaxed">
-                                      <Quote className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+                                    <div className="flex items-start gap-2 text-xs text-[var(--text-primary)] italic leading-relaxed">
+                                      <Quote className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0 mt-0.5" />
                                       <span>“{cit.exactQuote}”</span>
                                     </div>
                                     <PageJumpBadge
@@ -1557,7 +1557,7 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                                     />
                                   </div>
                                   {cit.relevance && (
-                                    <p className="text-[11px] text-slate-400 pl-5">
+                                    <p className="text-[11px] text-[var(--text-secondary)] pl-5">
                                       {cit.relevance}
                                     </p>
                                   )}
@@ -1593,19 +1593,19 @@ export const AiIntelligenceWorkspace: React.FC<AiIntelligenceWorkspaceProps> = (
                 e.preventDefault();
                 handleAskQuestion();
               }}
-              className="shrink-0 p-3.5 border-t border-slate-800 bg-slate-900/70 flex items-center gap-2.5"
+              className="shrink-0 p-3.5 border-t border-[var(--border-hairline)] bg-[var(--bg-subtle)]/70 flex items-center gap-2.5"
             >
               <input
                 type="text"
                 value={qaInput}
                 onChange={(e) => setQaInput(e.target.value)}
                 placeholder="Ask a question across your uploaded document(s)..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
               />
               <button
                 type="submit"
                 disabled={!qaInput.trim() || loadingAction === 'qa' || !isOnline}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 text-xs font-semibold transition-colors shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl nx-btn-primary nx-pressable disabled:opacity-45 disabled:cursor-not-allowed text-xs font-semibold shrink-0"
               >
                 <Send className="w-3.5 h-3.5" />
                 Ask
@@ -1645,7 +1645,7 @@ const PageJumpBadge: React.FC<PageJumpBadgeProps> = ({
     <button
       type="button"
       onClick={() => onJump(page)}
-      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/35 text-[11px] font-mono tabular-nums font-medium text-cyan-300 transition-colors whitespace-nowrap shrink-0"
+      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[var(--accent-soft)] hover:bg-[var(--accent-soft-alt)] border border-[var(--accent-border)] text-[11px] font-mono tabular-nums font-medium text-[var(--accent-primary)] nx-ease whitespace-nowrap shrink-0"
       title={`Jump viewer to ${fileName ? `${fileName} ` : ''}Page ${page}`}
     >
       <span>{displayLabel}</span>
@@ -1655,8 +1655,8 @@ const PageJumpBadge: React.FC<PageJumpBadgeProps> = ({
 };
 
 const AiLoadingState: React.FC<{ label: string }> = ({ label }) => (
-  <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-6 flex items-center gap-3 text-xs text-slate-300">
-    <Loader2 className="w-4 h-4 text-cyan-400 animate-spin shrink-0" />
+  <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-6 flex items-center gap-3 text-xs text-[var(--text-secondary)]">
+    <Loader2 className="w-4 h-4 text-[var(--accent-primary)] animate-spin shrink-0" />
     <span>{label}</span>
   </div>
 );
@@ -1667,10 +1667,10 @@ const EmptyAiPrompt: React.FC<{
   onUpload: () => void;
   onLoadSample: () => void;
 }> = ({ title, description, onUpload, onLoadSample }) => (
-  <div className="rounded-xl border border-slate-800 bg-slate-900/45 p-6 text-center space-y-4">
+  <div className="rounded-[20px] border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-6 text-center space-y-4">
     <div className="space-y-1.5">
-      <h2 className="font-display text-base font-semibold text-slate-100">{title}</h2>
-      <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+      <h2 className="font-display text-base font-semibold text-[var(--text-primary)]">{title}</h2>
+      <p className="text-xs text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
         {description}
       </p>
     </div>
@@ -1678,7 +1678,7 @@ const EmptyAiPrompt: React.FC<{
       <button
         type="button"
         onClick={onUpload}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
       >
         <Upload className="w-3.5 h-3.5" />
         Upload Files (1–5)
@@ -1686,9 +1686,9 @@ const EmptyAiPrompt: React.FC<{
       <button
         type="button"
         onClick={onLoadSample}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease"
       >
-        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+        <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
         Use Sample Report
       </button>
     </div>

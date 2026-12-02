@@ -134,7 +134,7 @@ const DEFAULT_WATERMARK_CONFIG: BatchWatermarkConfig = {
   opacity: 0.22,
   angle: -35,
   fontSize: 44,
-  color: '#06b6d4',
+  color: '#8b5cf6',
   pageRange: 'all',
 };
 
@@ -185,9 +185,9 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
   const [redoStack, setRedoStack] = useState<PdfEditorSnapshot[]>([]);
 
   // Tool Defaults
-  const [penColor, setPenColor] = useState('#06b6d4');
+  const [penColor, setPenColor] = useState('#8b5cf6');
   const [penWidth, setPenWidth] = useState(3);
-  const [shapeStrokeColor, setShapeStrokeColor] = useState('#06b6d4');
+  const [shapeStrokeColor, setShapeStrokeColor] = useState('#8b5cf6');
   const [shapeFillColor, setShapeFillColor] = useState('transparent');
   const [textColorHex, setTextColorHex] = useState('#0f172a');
   const [textFontSize, setTextFontSize] = useState(13);
@@ -1146,14 +1146,14 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
   );
 
   return (
-    <div className="flex flex-col h-full bg-[#090D16] overflow-hidden">
+    <div className="flex flex-col h-full bg-[var(--bg-canvas)] overflow-hidden">
       {/* Studio Top Bar */}
-      <header className="shrink-0 flex items-center justify-between gap-3 px-4 lg:px-6 h-14 bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800/90">
+      <header className="shrink-0 flex items-center justify-between gap-3 px-4 lg:px-6 h-14 nx-glass border-b border-[var(--border-hairline)]">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-medium text-slate-200 whitespace-nowrap"
+            className="lg:hidden px-2.5 py-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap"
           >
             Menu
           </button>
@@ -1161,7 +1161,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
             <button
               type="button"
               onClick={() => setLeftRailOpen((o) => !o)}
-              className="hidden lg:inline-flex p-1.5 rounded-lg border border-slate-800 bg-[#111827] text-slate-300 hover:text-cyan-300"
+              className="hidden lg:inline-flex p-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] nx-pressable"
               title={leftRailOpen ? 'Hide Thumbnails Rail' : 'Show Thumbnails Rail'}
               aria-label="Toggle thumbnails rail"
             >
@@ -1172,13 +1172,13 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               )}
             </button>
           )}
-          <h1 className="font-display text-sm sm:text-base font-semibold text-slate-50 truncate">
+          <h1 className="font-display text-sm sm:text-base font-semibold text-[var(--text-primary)] truncate">
             Acrobat Pro PDF Studio
           </h1>
           {pdfBytes && (
-            <div className="hidden md:flex items-center gap-2 text-xs text-slate-400 tabular-nums whitespace-nowrap">
+            <div className="hidden md:flex items-center gap-2 text-xs text-[var(--text-muted)] tabular-nums whitespace-nowrap">
               <span aria-hidden="true">·</span>
-              <span className="truncate max-w-[180px] text-slate-200">{fileName}</span>
+              <span className="truncate max-w-[180px] text-[var(--text-primary)]">{fileName}</span>
               <span aria-hidden="true">·</span>
               <span>{pageMeta.length} pages</span>
               <span aria-hidden="true">·</span>
@@ -1192,7 +1192,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
             <button
               type="button"
               onClick={() => setMobileInspectorOpen(true)}
-              className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-200 text-xs font-medium whitespace-nowrap"
+              className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)] text-xs font-medium whitespace-nowrap"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               Inspector
@@ -1201,7 +1201,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 transition-colors whitespace-nowrap"
+            className="px-3 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable whitespace-nowrap"
           >
             {pdfBytes ? 'Switch PDF' : 'Upload PDF'}
           </button>
@@ -1267,28 +1267,28 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
 
       {/* Smart Find & Replace Bar (Ctrl+F) */}
       {showFindBar && pdfBytes && (
-        <div className="shrink-0 bg-[#111827] border-b border-slate-800 px-4 py-2 flex flex-wrap items-center gap-2 text-xs">
-          <div className="flex items-center gap-1.5 bg-[#090D16] border border-slate-700 rounded-lg px-2.5 py-1 flex-1 min-w-[180px] max-w-xs">
-            <Search className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+        <div className="shrink-0 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] px-4 py-2 flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex items-center gap-1.5 bg-[var(--bg-elevated)] border border-[var(--border-strong)] rounded-lg px-2.5 py-1 flex-1 min-w-[180px] max-w-xs">
+            <Search className="w-3.5 h-3.5 text-[var(--accent-primary)] shrink-0" />
             <input
               type="text"
               autoFocus
               value={findQuery}
               onChange={(e) => setFindQuery(e.target.value)}
               placeholder="Find text across all pages..."
-              className="w-full bg-transparent text-slate-100 placeholder:text-slate-500 focus:outline-none"
+              className="w-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
             />
           </div>
-          <div className="flex items-center gap-1.5 bg-[#090D16] border border-slate-700 rounded-lg px-2.5 py-1 flex-1 min-w-[160px] max-w-xs">
+          <div className="flex items-center gap-1.5 bg-[var(--bg-elevated)] border border-[var(--border-strong)] rounded-lg px-2.5 py-1 flex-1 min-w-[160px] max-w-xs">
             <input
               type="text"
               value={replaceText}
               onChange={(e) => setReplaceText(e.target.value)}
               placeholder="Replace with..."
-              className="w-full bg-transparent text-slate-100 placeholder:text-slate-500 focus:outline-none"
+              className="w-full bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
             />
           </div>
-          <span className="font-mono tabular-nums text-[11px] text-slate-400 px-1">
+          <span className="font-mono tabular-nums text-[11px] text-[var(--text-muted)] px-1">
             {isSearching
               ? 'Scanning...'
               : searchMatches.length > 0
@@ -1302,7 +1302,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               type="button"
               disabled={searchMatches.length === 0}
               onClick={() => jumpToSearchMatch(activeMatchIdx - 1)}
-              className="p-1.5 rounded bg-slate-800 text-slate-200 disabled:opacity-35"
+              className="p-1.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] disabled:opacity-35"
               aria-label="Previous match"
             >
               <ChevronUp className="w-3.5 h-3.5" />
@@ -1311,7 +1311,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               type="button"
               disabled={searchMatches.length === 0}
               onClick={() => jumpToSearchMatch(activeMatchIdx + 1)}
-              className="p-1.5 rounded bg-slate-800 text-slate-200 disabled:opacity-35"
+              className="p-1.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] disabled:opacity-35"
               aria-label="Next match"
             >
               <ChevronDown className="w-3.5 h-3.5" />
@@ -1320,7 +1320,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               type="button"
               disabled={searchMatches.length === 0}
               onClick={handleReplaceCurrent}
-              className="px-2.5 py-1 rounded bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 hover:bg-cyan-500/30 disabled:opacity-35 font-medium"
+              className="px-2.5 py-1 rounded bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent-primary)] hover:opacity-90 disabled:opacity-35 font-medium"
             >
               Replace
             </button>
@@ -1328,7 +1328,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               type="button"
               disabled={searchMatches.length === 0}
               onClick={handleReplaceAll}
-              className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 hover:bg-emerald-500/30 disabled:opacity-35 font-medium"
+              className="px-2.5 py-1 rounded bg-[var(--accent-soft-alt)] border border-[var(--accent-secondary)]/40 text-[var(--accent-secondary)] hover:opacity-90 disabled:opacity-35 font-medium"
             >
               Replace All
             </button>
@@ -1339,7 +1339,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               setShowFindBar(false);
               setSearchMatches([]);
             }}
-            className="ml-auto p-1 text-slate-400 hover:text-slate-100"
+            className="ml-auto p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             aria-label="Close find bar"
           >
             <X className="w-4 h-4" />
@@ -1349,9 +1349,9 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
 
       {/* Scanned PDF Banner */}
       {pdfBytes && isScannedPdf && !isOcrRunning && (
-        <div className="shrink-0 bg-emerald-950/35 border-b border-emerald-500/30 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-200">
+        <div className="shrink-0 bg-[var(--accent-status-soft)] border-b border-[var(--accent-status-border)] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-primary)]">
           <div className="flex items-center gap-2">
-            <ScanText className="w-4 h-4 text-emerald-400 shrink-0" />
+            <ScanText className="w-4 h-4 text-[var(--accent-status)] shrink-0" />
             <span>
               This PDF appears to be a scanned image without selectable text. Run client-side OCR to make every line searchable and editable.
             </span>
@@ -1359,7 +1359,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
           <button
             type="button"
             onClick={handleRunOcr}
-            className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold whitespace-nowrap"
+            className="px-3 py-1 rounded-lg nx-btn-primary nx-pressable font-semibold whitespace-nowrap"
           >
             Recognize Text (OCR)
           </button>
@@ -1370,8 +1370,8 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
         <div
           className={`shrink-0 px-4 py-1.5 text-xs font-medium border-b flex items-center justify-between gap-2 ${
             errorMsg
-              ? 'bg-rose-950/40 border-rose-500/35 text-rose-200'
-              : 'bg-cyan-950/25 border-slate-800 text-cyan-200'
+              ? 'bg-rose-500/12 border-rose-500/35 text-rose-500'
+              : 'bg-[var(--accent-soft)] border-[var(--border-hairline)] text-[var(--text-primary)]'
           }`}
         >
           <span className="truncate">{errorMsg || statusMsg}</span>
@@ -1381,7 +1381,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               setErrorMsg(null);
               setStatusMsg(null);
             }}
-            className="text-slate-400 hover:text-slate-100"
+            className="text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             aria-label="Dismiss status message"
           >
             <X className="w-3.5 h-3.5" />
@@ -1392,15 +1392,15 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
       {/* Empty Dropzone or 3-Pane Acrobat Workspace */}
       {!pdfBytes ? (
         <div className="flex-1 overflow-y-auto p-6 flex flex-col items-center justify-center gap-5">
-          <div className="w-full max-w-2xl rounded-2xl border-2 border-dashed border-slate-700/80 bg-[#111827]/75 py-14 px-6 text-center space-y-5">
-            <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500/20 to-emerald-500/20 border border-cyan-500/40 flex items-center justify-center">
-              <PenTool className="w-7 h-7 text-cyan-400" />
+          <div className="w-full max-w-2xl rounded-[20px] nx-card border-2 border-dashed border-[var(--border-strong)] py-14 px-6 text-center space-y-5">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent-border)] flex items-center justify-center">
+              <PenTool className="w-7 h-7 text-[var(--accent-primary)]" />
             </div>
             <div className="space-y-1.5">
-              <h2 className="font-display text-lg font-semibold text-slate-100">
+              <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                 Acrobat Pro PDF Studio — 100% Client-Side
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed">
                 Click-to-edit existing PDF text, insert logos &amp; QR codes, highlight/underline/strikethrough, attach sticky notes, fill &amp; build AcroForms, crop, permanently black-box redact, OCR scanned PDFs, and batch stamp Bates numbers.
               </p>
             </div>
@@ -1408,7 +1408,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
               >
                 <Upload className="w-4 h-4" />
                 Upload PDF Document
@@ -1417,9 +1417,9 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
                 type="button"
                 disabled={isBusy}
                 onClick={handleLoadSampleFormPdf}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-900 hover:border-emerald-500/50 text-xs font-medium text-slate-200 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-pressable"
               >
-                <Sparkles className="w-4 h-4 text-emerald-400" />
+                <Sparkles className="w-4 h-4 text-[var(--accent-secondary)]" />
                 Load Sample Fillable PDF
               </button>
             </div>
@@ -1434,7 +1434,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
           </div>
         </div>
       ) : organizerGridOpen ? (
-        <div className="flex-1 min-h-0 flex flex-col bg-[#050811]">
+        <div className="flex-1 min-h-0 flex flex-col bg-[var(--bg-canvas)]">
           <VirtualizedThumbnailStrip
             pdfDoc={pdfDoc}
             pageMeta={pageMeta}
@@ -1455,13 +1455,13 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
         <div className="flex-1 min-h-0 flex overflow-hidden relative">
           {/* LEFT RAIL: Collapsible Page Thumbnails Strip */}
           {leftRailOpen && (
-            <aside className="hidden md:flex flex-col w-44 xl:w-48 shrink-0 bg-[#0b101d] border-r border-slate-800/90 overflow-hidden">
-              <div className="px-3 py-2 border-b border-slate-800/80 flex items-center justify-between text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
-                <span>Pages ({pageMeta.length})</span>
+            <aside className="hidden md:flex flex-col w-44 xl:w-48 shrink-0 bg-[var(--bg-sidebar)] border-r border-[var(--border-hairline)] overflow-hidden">
+              <div className="px-3 py-2 border-b border-[var(--border-hairline)] flex items-center justify-between text-[11px] font-semibold text-[var(--text-muted)] uppercase tracking-wide">
+                <span className="tabular-nums">Pages ({pageMeta.length})</span>
                 <button
                   type="button"
                   onClick={() => setOrganizerGridOpen(true)}
-                  className="text-cyan-400 hover:underline capitalize font-normal"
+                  className="text-[var(--accent-primary)] hover:underline capitalize font-normal"
                 >
                   Grid
                 </button>
@@ -1482,22 +1482,22 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
                   onDeletePage={handleDeletePage}
                 />
               </div>
-              <div className="p-2 border-t border-slate-800/80 grid grid-cols-2 gap-1.5 shrink-0">
+              <div className="p-2 border-t border-[var(--border-hairline)] grid grid-cols-2 gap-1.5 shrink-0">
                 <button
                   type="button"
                   disabled={isBusy}
                   onClick={handleInsertBlankPage}
-                  className="inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#111827] hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 disabled:opacity-40"
+                  className="inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] text-[var(--text-primary)] disabled:opacity-40 nx-pressable"
                   title="Insert blank page after current page"
                 >
-                  <FilePlus className="w-3 h-3 text-cyan-400" />
+                  <FilePlus className="w-3 h-3 text-[var(--accent-primary)]" />
                   Blank
                 </button>
                 <label
-                  className="inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[#111827] hover:bg-slate-800 border border-slate-800 text-[11px] text-slate-200 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1 py-1.5 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] text-[var(--text-primary)] cursor-pointer nx-pressable"
                   title="Insert pages from another PDF"
                 >
-                  <CopyPlus className="w-3 h-3 text-emerald-400" />
+                  <CopyPlus className="w-3 h-3 text-[var(--accent-secondary)]" />
                   + PDF
                   <input
                     type="file"
@@ -1559,7 +1559,7 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
           </div>
 
           {/* RIGHT RAIL: Contextual Properties & Summary Inspector (Desktop) */}
-          <aside className="hidden lg:block w-80 xl:w-[340px] shrink-0 bg-[#0d1424] border-l border-slate-800/90 overflow-hidden">
+          <aside className="hidden lg:block w-80 xl:w-[340px] shrink-0 bg-[var(--bg-surface)] border-l border-[var(--border-hairline)] overflow-hidden">
             <PdfEditorInspector
               activeTab={activeTab}
               currentPage={currentPage}
@@ -1637,18 +1637,18 @@ export const PdfAnnotateWorkspace: React.FC<PdfAnnotateWorkspaceProps> = ({
           {mobileInspectorOpen && (
             <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end">
               <div
-                className="fixed inset-0 bg-black/70"
+                className="fixed inset-0 bg-[var(--bg-backdrop)] backdrop-blur-sm"
                 onClick={() => setMobileInspectorOpen(false)}
               />
-              <div className="relative z-10 max-h-[78vh] rounded-t-2xl bg-[#0d1424] border-t border-slate-700 flex flex-col overflow-hidden">
-                <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-                  <span className="text-xs font-semibold text-cyan-300">
+              <div className="relative z-10 max-h-[78vh] rounded-t-[20px] bg-[var(--bg-surface)] border-t border-[var(--border-strong)] flex flex-col overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-hairline)]">
+                  <span className="text-xs font-semibold text-[var(--accent-primary)]">
                     Properties &amp; Batch Studio
                   </span>
                   <button
                     type="button"
                     onClick={() => setMobileInspectorOpen(false)}
-                    className="p-1 text-slate-400 hover:text-slate-100"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                     aria-label="Close inspector drawer"
                   >
                     <X className="w-4 h-4" />

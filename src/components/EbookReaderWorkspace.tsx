@@ -139,10 +139,10 @@ function paginateTextContent(rawText: string, targetChars = 2600): string[] {
 }
 
 const FORMAT_BADGE_STYLES: Record<BookRecord['format'], string> = {
-  epub: 'bg-cyan-500/15 border-cyan-500/40 text-cyan-300',
-  pdf: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
-  md: 'bg-violet-500/15 border-violet-500/40 text-violet-300',
-  txt: 'bg-slate-700/40 border-slate-600 text-slate-300',
+  epub: 'bg-[var(--bg-surface)]/90 backdrop-blur-sm border-[var(--accent-border)] text-[var(--accent-primary)]',
+  pdf: 'bg-[var(--bg-surface)]/90 backdrop-blur-sm border-[var(--accent-status-border)] text-[var(--accent-status)]',
+  md: 'bg-[var(--bg-surface)]/90 backdrop-blur-sm border-[var(--border-strong)] text-[var(--accent-secondary)]',
+  txt: 'bg-[var(--bg-surface)]/90 backdrop-blur-sm border-[var(--border-hairline)] text-[var(--text-secondary)]',
 };
 
 interface ReaderPdfMeta {
@@ -268,10 +268,10 @@ const LazyReaderPdfPage: React.FC<LazyReaderPdfPageProps> = ({
     >
       <div
         style={{ width: `${cssWidth}px`, height: `${cssHeight}px` }}
-        className="relative rounded-lg overflow-hidden shadow-2xl border border-slate-700/60 bg-slate-900"
+        className="relative rounded-xl overflow-hidden shadow-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
       >
         {!rendered && (
-          <div className="absolute inset-0 flex items-center justify-center text-xs font-mono tabular-nums text-slate-500 animate-pulse">
+          <div className="absolute inset-0 flex items-center justify-center text-xs font-mono tabular-nums text-[var(--text-muted)] animate-pulse">
             Page {pageNumber}
           </div>
         )}
@@ -1042,20 +1042,20 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
   // BOOKSHELF VIEW
   if (!activeBook) {
     return (
-      <div className="flex flex-col min-h-full bg-[#090D16]">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 bg-[#090D16]/90 backdrop-blur-md border-b border-slate-800/80">
+      <div className="flex flex-col min-h-full bg-[var(--bg-canvas)]">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-5 lg:px-7 h-16 nx-glass border-b border-[var(--border-hairline)]">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onOpenMobileMenu}
-              className="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-medium text-slate-200 whitespace-nowrap"
+              className="lg:hidden px-2.5 py-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap"
             >
               Menu
             </button>
-            <h1 className="font-display text-base sm:text-lg font-semibold text-slate-50 truncate">
-              Offline E-Book & Book Reader Studio
+            <h1 className="font-display text-base sm:text-lg font-semibold text-[var(--text-primary)] truncate">
+              Offline E-Book &amp; Book Reader Studio
             </h1>
-            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400 tabular-nums whitespace-nowrap">
+            <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--text-muted)] tabular-nums whitespace-nowrap">
               <span aria-hidden="true">·</span>
               <span>{books.length} books stored</span>
               <span aria-hidden="true">·</span>
@@ -1068,16 +1068,16 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               type="button"
               onClick={handleLoadSampleEpub}
               disabled={isImporting}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 transition-colors whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               Sample EPUB
             </button>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isImporting}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold whitespace-nowrap shrink-0"
             >
               <Upload className="w-3.5 h-3.5" />
               Import Book
@@ -1098,7 +1098,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
 
         <div className="flex-1 px-5 lg:px-7 py-6 space-y-6 max-w-[1440px] w-full mx-auto">
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-xs text-rose-200">
+            <div className="p-3.5 rounded-2xl bg-rose-500/12 border border-rose-500/35 text-xs text-rose-500">
               {errorMsg}
             </div>
           )}
@@ -1124,19 +1124,19 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                 fileInputRef.current?.click();
               }
             }}
-            className={`cursor-pointer rounded-2xl border-2 border-dashed py-10 px-6 text-center transition-all ${
+            className={`cursor-pointer rounded-[20px] border-2 border-dashed py-10 px-6 text-center nx-ease ${
               isDragging
-                ? 'border-cyan-400 bg-cyan-950/25'
-                : 'border-slate-700/80 bg-[#111827]/75 hover:border-cyan-500/50'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                : 'border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)]'
             }`}
           >
-            <BookOpen className="w-8 h-8 text-cyan-400 mx-auto mb-2.5" />
-            <p className="text-sm font-semibold text-slate-100">
+            <BookOpen className="w-8 h-8 text-[var(--accent-primary)] mx-auto mb-2.5" />
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
               {isImporting
                 ? 'Indexing book into local IndexedDB...'
                 : 'Drop .EPUB, .PDF, .MD, or .TXT books to save offline'}
             </p>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[var(--text-muted)] mt-1">
               Books, covers, reading progress, highlights, and bookmarks persist across browser reloads.
             </p>
           </div>
@@ -1147,25 +1147,25 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="h-72 rounded-2xl bg-[#111827] border border-slate-800 animate-pulse"
+                  className="h-72 rounded-[20px] nx-card animate-pulse"
                 />
               ))}
             </div>
           ) : books.length === 0 ? (
             <div className="space-y-4">
-              <div className="rounded-2xl border border-slate-800 bg-[#111827]/70 p-10 text-center space-y-3">
-                <p className="text-sm font-medium text-slate-200">
+              <div className="rounded-[20px] nx-card p-10 text-center space-y-3">
+                <p className="text-sm font-medium text-[var(--text-primary)]">
                   Your offline bookshelf is empty
                 </p>
-                <p className="text-xs text-slate-400 max-w-md mx-auto">
-                  Import an EPUB, PDF, Markdown, or TXT file from your device, or launch the built-in sample EPUB to explore Dark Neon, OLED, Sepia, Daylight, Bionic Reading, and Read-Aloud narration.
+                <p className="text-xs text-[var(--text-muted)] max-w-md mx-auto">
+                  Import an EPUB, PDF, Markdown, or TXT file from your device, or launch the built-in sample EPUB to explore Velvet Dark, OLED, Sepia, Daylight, Bionic Reading, and Read-Aloud narration.
                 </p>
                 <button
                   type="button"
                   onClick={handleLoadSampleEpub}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] nx-ease"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
                   Load Sample EPUB (Future_Tech_Guide.epub)
                 </button>
               </div>
@@ -1197,9 +1197,9 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                       setActiveBook(book);
                     }
                   }}
-                  className="group cursor-pointer rounded-2xl border border-slate-800 bg-[#111827]/90 hover:border-cyan-500/50 p-3 flex flex-col gap-3 transition-all"
+                  className="group cursor-pointer rounded-[20px] nx-card-interactive p-3.5 flex flex-col gap-3"
                 >
-                  <div className="relative aspect-[2/3] w-full rounded-xl bg-[#090D16] border border-slate-800 overflow-hidden flex items-center justify-center">
+                  <div className="relative aspect-[2/3] w-full rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] overflow-hidden flex items-center justify-center">
                     {book.coverUrl ? (
                       <img
                         src={book.coverUrl}
@@ -1208,14 +1208,14 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                       />
                     ) : (
                       <div className="p-4 text-center space-y-2">
-                        <BookOpen className="w-7 h-7 text-cyan-400 mx-auto" />
-                        <p className="font-display text-xs font-semibold text-slate-200 line-clamp-3">
+                        <BookOpen className="w-7 h-7 text-[var(--accent-primary)] mx-auto" />
+                        <p className="font-display text-xs font-semibold text-[var(--text-primary)] line-clamp-3">
                           {book.title}
                         </p>
                       </div>
                     )}
                     <span
-                      className={`absolute top-2 left-2 px-2 py-0.5 rounded border text-[10px] font-mono font-semibold uppercase ${
+                      className={`absolute top-2 left-2 px-2 py-0.5 rounded-lg border text-[10px] font-mono font-semibold uppercase ${
                         FORMAT_BADGE_STYLES[book.format]
                       }`}
                     >
@@ -1224,7 +1224,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                     <button
                       type="button"
                       onClick={(e) => handleDeleteBook(book.id, e)}
-                      className="opacity-0 group-hover:opacity-100 absolute top-2 right-2 p-1.5 rounded-lg bg-slate-950/85 border border-slate-700 text-slate-300 hover:text-rose-400 transition-opacity"
+                      className="opacity-0 group-hover:opacity-100 absolute top-2 right-2 p-1.5 rounded-lg bg-[var(--bg-surface)]/90 border border-[var(--border-strong)] text-[var(--text-muted)] hover:text-rose-500 transition-opacity"
                       aria-label={`Remove ${book.title}`}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1232,11 +1232,11 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   </div>
 
                   <div className="space-y-1 flex-1">
-                    <h3 className="text-sm font-semibold text-slate-100 line-clamp-1">
+                    <h3 className="text-sm font-semibold text-[var(--text-primary)] line-clamp-1">
                       {book.title}
                     </h3>
-                    <p className="text-xs text-slate-400 truncate">{book.author}</p>
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono tabular-nums text-slate-500">
+                    <p className="text-xs text-[var(--text-muted)] truncate">{book.author}</p>
+                    <div className="flex items-center gap-1.5 text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                       <span>{formatBytes(book.sizeBytes)}</span>
                       <span aria-hidden="true">·</span>
                       <span>{book.highlights.length} notes</span>
@@ -1244,14 +1244,17 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   </div>
 
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-slate-400">
+                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
                       <span>Progress</span>
-                      <span className="text-cyan-300">{book.progress}%</span>
+                      <span className="text-[var(--accent-primary)]">{book.progress}%</span>
                     </div>
-                    <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-1.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                       <div
-                        className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all"
-                        style={{ width: `${Math.max(4, book.progress)}%` }}
+                        className="h-full transition-all"
+                        style={{
+                          width: `${Math.max(4, book.progress)}%`,
+                          background: 'var(--accent-gradient)',
+                        }}
                       />
                     </div>
                   </div>
@@ -1273,7 +1276,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
   return (
     <div className={`flex flex-col h-full overflow-hidden ${readerShellThemeClass}`}>
       {/* Minimal Reader Header */}
-      <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 lg:px-6 py-2.5 border-b border-slate-800/70 bg-slate-950/90 backdrop-blur-md text-slate-100">
+      <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 lg:px-6 py-2.5 border-b border-[var(--border-hairline)] nx-glass text-[var(--text-primary)]">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -1281,7 +1284,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               stopSpeech();
               setActiveBook(null);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-cyan-500/50 text-xs font-medium text-slate-200 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs font-medium text-[var(--text-primary)] whitespace-nowrap nx-ease"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Bookshelf
@@ -1290,7 +1293,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
             <h1 className="font-display text-sm font-semibold truncate max-w-[200px] sm:max-w-xs">
               {activeBook.title}
             </h1>
-            <div className="text-[11px] font-mono tabular-nums text-slate-400">
+            <div className="text-[11px] font-mono tabular-nums text-[var(--text-muted)]">
               {activeBook.format === 'epub'
                 ? `${activeBook.progress}% read`
                 : `Page ${currentPage} / ${totalPages} (${activeBook.progress}%)`}
@@ -1303,10 +1306,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
         {/* Theme & Typography Controls */}
         <div className="flex flex-wrap items-center gap-2">
           {/* 4-Theme Switcher */}
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-slate-900 border border-slate-800">
+          <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
             {(
               [
-                { id: 'dark', label: 'Dark Neon' },
+                { id: 'dark', label: 'Velvet Dark' },
                 { id: 'oled', label: 'OLED' },
                 { id: 'sepia', label: 'Sepia' },
                 { id: 'daylight', label: 'Daylight' },
@@ -1316,10 +1319,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                 key={t.id}
                 type="button"
                 onClick={() => setTheme(t.id)}
-                className={`px-2 py-1 rounded-md text-[11px] font-medium transition-colors whitespace-nowrap ${
+                className={`px-2 py-1 rounded-lg text-[11px] font-medium nx-ease whitespace-nowrap ${
                   theme === t.id
-                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                    : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border border-[var(--accent-border)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)] border border-transparent'
                 }`}
               >
                 {t.label}
@@ -1328,8 +1331,8 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
           </div>
 
           {/* Font Size Slider + Readout */}
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono tabular-nums">
-            <span className="text-[11px] text-slate-400">Size</span>
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-mono tabular-nums">
+            <span className="text-[11px] text-[var(--text-muted)]">Size</span>
             <input
               type="range"
               min={13}
@@ -1337,16 +1340,16 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               value={fontSize}
               onChange={(e) => setFontSize(parseInt(e.target.value, 10))}
               aria-label="Font size slider"
-              className="w-16 sm:w-20 accent-cyan-400"
+              className="w-16 sm:w-20 accent-[var(--accent-primary)]"
             />
-            <span className="text-cyan-300 w-8 text-right">{fontSize}px</span>
-            <span className="text-slate-700">|</span>
+            <span className="text-[var(--accent-primary)] w-8 text-right">{fontSize}px</span>
+            <span className="text-[var(--border-strong)]">|</span>
             <button
               type="button"
               onClick={() =>
                 setLineSpacing((ls) => (ls === 1.4 ? 1.65 : ls === 1.65 ? 2.0 : 1.4))
               }
-              className="px-1.5 text-slate-300 hover:text-cyan-300"
+              className="px-1.5 text-[var(--text-secondary)] hover:text-[var(--accent-primary)]"
               title="Toggle line height"
             >
               {lineSpacing.toFixed(2)}×
@@ -1362,10 +1365,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                 setPdfViewMode('reflow');
               }
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border nx-ease ${
               bionicReading
-                ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
-                : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-primary)]'
+                : 'bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -1378,7 +1381,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               onClick={() =>
                 setPdfViewMode((m) => (m === 'canvas' ? 'reflow' : 'canvas'))
               }
-              className="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-800 bg-slate-900 text-slate-200 hover:border-cyan-500/50"
+              className="px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-border)] nx-ease"
             >
               {pdfViewMode === 'canvas' ? 'Text Reflow' : 'Page View'}
             </button>
@@ -1387,10 +1390,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
           <button
             type="button"
             onClick={handleAddBookmark}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-800 bg-slate-900 hover:border-cyan-500/50 text-xs text-slate-200"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] hover:border-[var(--accent-border)] text-xs text-[var(--text-primary)] nx-ease"
             title="Bookmark current location"
           >
-            <Bookmark className="w-3.5 h-3.5 text-cyan-400" />
+            <Bookmark className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
             Bookmark
           </button>
 
@@ -1400,10 +1403,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               setShowDrawer((d) => !d);
               setShowStudyLab(false);
             }}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs nx-ease ${
               showDrawer
-                ? 'border-cyan-500/50 bg-cyan-500/15 text-cyan-300'
-                : 'border-slate-800 bg-slate-900 text-slate-300'
+                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]'
             }`}
           >
             <List className="w-3.5 h-3.5" />
@@ -1416,13 +1419,13 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               setShowStudyLab((s) => !s);
               setShowDrawer(false);
             }}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-medium nx-ease ${
               showStudyLab
-                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-200'
-                : 'border-slate-800 bg-slate-900 text-slate-200 hover:border-emerald-500/40'
+                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-border)]'
             }`}
           >
-            <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
+            <GraduationCap className="w-3.5 h-3.5 text-[var(--accent-secondary)]" />
             Study &amp; Quiz Lab
           </button>
         </div>
@@ -1433,21 +1436,21 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
         activeBook.format === 'md' ||
         activeBook.format === 'txt' ||
         (activeBook.format === 'pdf' && pdfViewMode === 'reflow')) && (
-        <div className="shrink-0 flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 bg-slate-900/95 border-b border-slate-800 text-xs text-slate-200">
-          <Highlighter className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+        <div className="shrink-0 flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] text-xs text-[var(--text-primary)]">
+          <Highlighter className="w-3.5 h-3.5 text-amber-500 shrink-0" />
           <span className="truncate max-w-xs">
             {pendingEpubSelection
               ? `Selected: "${pendingEpubSelection.text.slice(0, 50)}..."`
               : 'Select passage (or click color to save excerpt):'}
           </span>
-          <div className="inline-flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2 py-1">
-            <MessageSquarePlus className="w-3.5 h-3.5 text-slate-400" />
+          <div className="inline-flex items-center gap-1.5 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-xl px-2.5 py-1">
+            <MessageSquarePlus className="w-3.5 h-3.5 text-[var(--text-muted)]" />
             <input
               type="text"
               value={highlightNoteDraft}
               onChange={(e) => setHighlightNoteDraft(e.target.value)}
               placeholder="Optional note..."
-              className="bg-transparent text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none w-32 sm:w-44"
+              className="bg-transparent text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none w-32 sm:w-44"
             />
           </div>
           <div className="flex items-center gap-1.5">
@@ -1456,12 +1459,12 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                 key={col}
                 type="button"
                 onClick={() => handleAddHighlight(col)}
-                className={`px-2.5 py-1 rounded font-medium capitalize ${
+                className={`px-2.5 py-1 rounded-lg font-medium capitalize border ${
                   col === 'yellow'
-                    ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40'
+                    ? 'bg-amber-500/15 text-amber-500 border-amber-500/35'
                     : col === 'cyan'
-                      ? 'bg-cyan-400/20 text-cyan-200 border border-cyan-400/40'
-                      : 'bg-emerald-400/20 text-emerald-200 border border-emerald-400/40'
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] border-[var(--accent-border)]'
+                      : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/35'
                 }`}
               >
                 {col}
@@ -1479,7 +1482,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => epubRenditionRef.current?.prev()}
-                className="z-10 ml-2 p-2.5 rounded-full bg-slate-900/80 border border-slate-700/70 text-slate-200 hover:border-cyan-400 transition-colors"
+                className="z-10 ml-2 p-2.5 rounded-full bg-[var(--bg-surface)]/90 border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] nx-ease"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -1491,7 +1494,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => epubRenditionRef.current?.next()}
-                className="z-10 mr-2 p-2.5 rounded-full bg-slate-900/80 border border-slate-700/70 text-slate-200 hover:border-cyan-400 transition-colors"
+                className="z-10 mr-2 p-2.5 rounded-full bg-[var(--bg-surface)]/90 border border-[var(--border-strong)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] nx-ease"
                 aria-label="Next page"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -1576,12 +1579,12 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
 
               {/* Floating Jump-to-Page Scrubber + Pinch-Zoom Readout */}
               <div className="pointer-events-none absolute bottom-3 left-0 right-0 z-20 flex justify-center px-3">
-                <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-1.5 rounded-xl bg-slate-950/90 backdrop-blur-md border border-slate-700/80 shadow-2xl text-xs text-slate-200">
+                <div className="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3.5 py-1.5 rounded-2xl nx-glass border border-[var(--border-strong)] shadow-2xl text-xs text-[var(--text-primary)]">
                   <button
                     type="button"
                     disabled={currentPage <= 1}
                     onClick={() => jumpReaderToPage(currentPage - 1)}
-                    className="p-1 text-slate-300 hover:text-cyan-300 disabled:opacity-30"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)] disabled:opacity-30"
                     aria-label="Previous page"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
@@ -1594,7 +1597,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                       value={currentPage}
                       onChange={(e) => jumpReaderToPage(parseInt(e.target.value, 10))}
                       aria-label="Jump to page scrubber"
-                      className="w-24 sm:w-40 accent-cyan-400 cursor-pointer"
+                      className="w-24 sm:w-40 accent-[var(--accent-primary)] cursor-pointer"
                     />
                   )}
                   <span className="font-mono tabular-nums text-[11px]">
@@ -1604,16 +1607,16 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                     type="button"
                     disabled={currentPage >= totalPages}
                     onClick={() => jumpReaderToPage(currentPage + 1)}
-                    className="p-1 text-slate-300 hover:text-cyan-300 disabled:opacity-30"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)] disabled:opacity-30"
                     aria-label="Next page"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
-                  <span className="text-slate-700">|</span>
+                  <span className="text-[var(--border-strong)]">|</span>
                   <button
                     type="button"
                     onClick={() => setPdfZoom((z) => Math.max(0.5, +(z - 0.15).toFixed(2)))}
-                    className="p-1 text-slate-300 hover:text-cyan-300"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                     aria-label="Zoom out"
                   >
                     <ZoomOut className="w-3.5 h-3.5" />
@@ -1624,7 +1627,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   <button
                     type="button"
                     onClick={() => setPdfZoom((z) => Math.min(3.0, +(z + 0.15).toFixed(2)))}
-                    className="p-1 text-slate-300 hover:text-cyan-300"
+                    className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-primary)]"
                     aria-label="Zoom in"
                   >
                     <ZoomIn className="w-3.5 h-3.5" />
@@ -1639,10 +1642,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   fontSize: `${fontSize}px`,
                   lineHeight: lineSpacing,
                 }}
-                className={`max-w-3xl w-full p-6 sm:p-8 rounded-2xl border ${
+                className={`max-w-3xl w-full p-6 sm:p-8 rounded-[20px] border ${
                   theme === 'daylight' || theme === 'sepia'
                     ? 'border-black/10'
-                    : 'border-slate-700/40'
+                    : 'border-white/10'
                 }`}
               >
                 <div className="whitespace-pre-wrap">
@@ -1658,7 +1661,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   type="button"
                   disabled={currentPage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 disabled:opacity-35"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] disabled:opacity-35"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   Prev
@@ -1670,7 +1673,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   type="button"
                   disabled={currentPage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-200 disabled:opacity-35"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] disabled:opacity-35"
                 >
                   Next
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -1682,15 +1685,15 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
 
         {/* Chapters, Bookmarks & Highlights Drawer */}
         {showDrawer && (
-          <aside className="w-80 max-w-[90vw] shrink-0 border-l border-slate-800 bg-[#0b1220] text-slate-100 overflow-y-auto p-4 space-y-5">
+          <aside className="w-80 max-w-[90vw] shrink-0 border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] overflow-y-auto p-4 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-sm font-semibold">
-                Highlights, Notes & TOC
+                Highlights, Notes &amp; TOC
               </h2>
               <button
                 type="button"
                 onClick={() => setShowDrawer(false)}
-                className="p-1 rounded text-slate-400 hover:text-slate-100"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 aria-label="Close notes drawer"
               >
                 <X className="w-4 h-4" />
@@ -1699,14 +1702,14 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
 
             {activeBook.format === 'epub' && epubChapters.length > 0 && (
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-slate-400">Chapters</div>
+                <div className="text-xs font-semibold text-[var(--text-muted)]">Chapters</div>
                 <div className="space-y-1">
                   {epubChapters.map((ch, idx) => (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => epubRenditionRef.current?.display(ch.href)}
-                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs text-slate-300 hover:bg-slate-800 hover:text-cyan-300 truncate"
+                      className="w-full text-left px-2.5 py-1.5 rounded-xl text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent-primary)] truncate"
                     >
                       {ch.label}
                     </button>
@@ -1716,22 +1719,22 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
             )}
 
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-slate-400">
+              <div className="text-xs font-semibold text-[var(--text-muted)]">
                 Bookmarks ({activeBook.bookmarks.length})
               </div>
               {activeBook.bookmarks.length === 0 ? (
-                <p className="text-xs text-slate-500">No bookmarks saved yet.</p>
+                <p className="text-xs text-[var(--text-muted)]">No bookmarks saved yet.</p>
               ) : (
                 <div className="space-y-1.5">
                   {activeBook.bookmarks.map((bm) => (
                     <div
                       key={bm.id}
-                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-900 border border-slate-800"
+                      className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)]"
                     >
                       <button
                         type="button"
                         onClick={() => jumpToBookmark(bm)}
-                        className="text-xs text-cyan-300 hover:underline text-left truncate"
+                        className="text-xs text-[var(--accent-primary)] hover:underline text-left truncate"
                       >
                         {bm.label}
                       </button>
@@ -1743,7 +1746,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                             bookmarks: activeBook.bookmarks.filter((x) => x.id !== bm.id),
                           })
                         }
-                        className="text-slate-500 hover:text-rose-400"
+                        className="text-[var(--text-muted)] hover:text-rose-500"
                         aria-label="Delete bookmark"
                       >
                         <Trash2 className="w-3 h-3" />
@@ -1755,11 +1758,11 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
             </div>
 
             <div className="space-y-2">
-              <div className="text-xs font-semibold text-slate-400">
-                Highlights & Notes ({activeBook.highlights.length})
+              <div className="text-xs font-semibold text-[var(--text-muted)]">
+                Highlights &amp; Notes ({activeBook.highlights.length})
               </div>
               {activeBook.highlights.length === 0 ? (
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--text-muted)]">
                   Select text while reading to save highlights.
                 </p>
               ) : (
@@ -1767,31 +1770,31 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                   {activeBook.highlights.map((hl) => (
                     <div
                       key={hl.id}
-                      className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1.5"
+                      className="p-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] space-y-1.5"
                     >
                       <div className="flex items-center gap-1.5">
                         <span
                           className={`w-2 h-2 rounded-full ${
                             hl.color === 'cyan'
-                              ? 'bg-cyan-400'
+                              ? 'bg-sky-400'
                               : hl.color === 'emerald'
                                 ? 'bg-emerald-400'
                                 : 'bg-amber-400'
                           }`}
                         />
-                        <span className="text-[10px] font-mono uppercase text-slate-400">
+                        <span className="text-[10px] font-mono uppercase text-[var(--text-muted)]">
                           {hl.color}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-200 leading-relaxed">
+                      <p className="text-xs text-[var(--text-primary)] leading-relaxed">
                         “{hl.text}”
                       </p>
                       {hl.note && (
-                        <p className="text-[11px] text-cyan-200 bg-cyan-950/40 border border-cyan-500/20 rounded px-2 py-1">
+                        <p className="text-[11px] text-[var(--accent-primary)] bg-[var(--accent-soft)] border border-[var(--accent-border)] rounded-lg px-2 py-1">
                           Note: {hl.note}
                         </p>
                       )}
-                      <div className="flex items-center justify-between text-[11px] text-slate-400">
+                      <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                         <button
                           type="button"
                           onClick={() => {
@@ -1801,7 +1804,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                               setCurrentPage(parseInt(hl.cfiOrPage, 10) || 1);
                             }
                           }}
-                          className="text-cyan-400 hover:underline"
+                          className="text-[var(--accent-primary)] hover:underline"
                         >
                           Jump to passage
                         </button>
@@ -1813,7 +1816,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
                               highlights: activeBook.highlights.filter((x) => x.id !== hl.id),
                             })
                           }
-                          className="text-slate-500 hover:text-rose-400"
+                          className="text-[var(--text-muted)] hover:text-rose-500"
                           aria-label="Delete highlight"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -1829,10 +1832,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
 
         {/* AI Study, Flashcards & Quiz Lab Drawer */}
         {showStudyLab && (
-          <aside className="w-96 max-w-[94vw] shrink-0 border-l border-slate-800 bg-[#0b1220] text-slate-100 overflow-y-auto p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <aside className="w-96 max-w-[94vw] shrink-0 border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] overflow-y-auto p-4 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-2.5">
               <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-emerald-400" />
+                <GraduationCap className="w-4 h-4 text-[var(--accent-primary)]" />
                 <h2 className="font-display text-sm font-semibold">
                   Study &amp; Quiz Lab
                 </h2>
@@ -1840,7 +1843,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => setShowStudyLab(false)}
-                className="p-1 rounded text-slate-400 hover:text-slate-100"
+                className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 aria-label="Close Study Lab"
               >
                 <X className="w-4 h-4" />
@@ -1866,10 +1869,10 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
       </div>
 
       {/* Offline Read-Aloud Audio Player Footer Bar */}
-      <footer className="shrink-0 px-4 lg:px-6 py-2.5 bg-slate-950/95 border-t border-slate-800 text-slate-100 flex flex-wrap items-center justify-between gap-3">
+      <footer className="shrink-0 px-4 lg:px-6 py-2.5 nx-glass border-t border-[var(--border-hairline)] text-[var(--text-primary)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <Volume2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span className="text-xs font-medium text-slate-200">
+          <Volume2 className="w-4 h-4 text-[var(--accent-primary)] shrink-0" />
+          <span className="text-xs font-medium text-[var(--text-primary)]">
             Offline Read-Aloud
           </span>
           <div className="flex items-center gap-1.5">
@@ -1877,7 +1880,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handlePauseSpeech}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold"
               >
                 <Pause className="w-3.5 h-3.5" />
                 Pause
@@ -1886,7 +1889,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handlePlaySpeech}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl nx-btn-primary nx-pressable text-xs font-semibold"
               >
                 <Play className="w-3.5 h-3.5" />
                 {speechStatus === 'paused' ? 'Resume' : 'Listen'}
@@ -1896,7 +1899,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={stopSpeech}
-                className="p-1.5 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-rose-400"
+                className="p-1.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[var(--text-muted)] hover:text-rose-500"
                 aria-label="Stop narration"
               >
                 <Square className="w-3.5 h-3.5" />
@@ -1910,7 +1913,7 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
             value={selectedVoiceUri}
             onChange={(e) => setSelectedVoiceUri(e.target.value)}
             aria-label="Speech voice"
-            className="max-w-[200px] px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+            className="max-w-[200px] px-2.5 py-1.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
           >
             {voices.length === 0 ? (
               <option value="">Default System Voice</option>
@@ -1923,16 +1926,16 @@ export const EbookReaderWorkspace: React.FC<EbookReaderWorkspaceProps> = ({
             )}
           </select>
 
-          <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-slate-900 border border-slate-800 font-mono tabular-nums">
+          <div className="inline-flex items-center gap-1 p-0.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-hairline)] font-mono tabular-nums">
             {[0.75, 1, 1.25, 1.5, 2, 2.5].map((rate) => (
               <button
                 key={rate}
                 type="button"
                 onClick={() => setSpeechRate(rate)}
-                className={`px-2 py-1 rounded text-[11px] ${
+                className={`px-2 py-1 rounded-lg text-[11px] ${
                   speechRate === rate
-                    ? 'bg-emerald-500/20 text-emerald-300'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent-primary)] font-semibold'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {rate}×
